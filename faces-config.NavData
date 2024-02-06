@@ -1,14 +1,1 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<Scene Scope="Project" version="2">
-    <Scope Scope="Faces Configuration Only"/>
-    <Scope Scope="Project">
-        <Node id="emailOk.xhtml" x="701" y="248" zoom="true"/>
-        <Node id="index.xhtml" x="899" y="99" zoom="true"/>
-        <Node id="email.xhtml" x="396" y="223" zoom="true"/>
-        <Node id="registrar.xhtml" x="900" y="150" zoom="true"/>
-        <Node id="*" x="699" y="26" zoom="true"/>
-        <Node id="emailFal.xhtml" x="124" y="138" zoom="true"/>
-        <Node id="templates/template.xhtml" x="902" y="46" zoom="true"/>
-    </Scope>
-    <Scope Scope="All Faces Configurations"/>
-</Scene>
+
