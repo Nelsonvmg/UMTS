@@ -483,4 +483,20 @@ public class ServiciosChartBean implements Serializable {
     public boolean isGraficaTorta() {
         return !graficaBarras;
     }
+
+    public int getActiveTabIndex() {
+        if ("demanda".equals(tipoGrafica)) {
+            return 1;
+        }
+        if ("estados".equals(tipoGrafica)) {
+            return 2;
+        }
+        if ("calificaciones".equals(tipoGrafica)) {
+            return 3;
+        }
+        if ("usuarios".equals(tipoGrafica)) {
+            return 4;
+        }
+        return 0;
+    }
 }

@@ -40,16 +40,14 @@
                                      immediate="true"/>
                 </h:panelGroup>
 
-                <div style="display:flex; gap:16px; flex-wrap:wrap; margin-bottom:14px;">
-                    <div style="background:#0f172a; color:#ffffff; padding:10px 16px; border-radius:6px; border-left:4px solid #06b6d4;">
-                        <span style="font-size:12px; color:#cbd5e1; display:block;">Total de Calificaciones</span>
-                        <strong style="font-size:20px;">#{calificacionesController.totalCalificaciones}</strong>
-                    </div>
-                    <div style="background:#0f172a; color:#ffffff; padding:10px 16px; border-radius:6px; border-left:4px solid #f59e0b;">
-                        <span style="font-size:12px; color:#cbd5e1; display:block;">Promedio General</span>
-                        <strong style="font-size:20px;">#{calificacionesController.promedioCalificacion} / 5.0 ★</strong>
-                    </div>
-                </div>
+                <p:panelGrid columns="2" layout="grid" styleClass="ui-panelgrid-blank" style="margin-bottom: 12px;">
+                    <p:panel header="Total de Calificaciones">
+                        <h:outputText value="#{calificacionesController.totalCalificaciones}" style="font-size: 1.3em; font-weight: bold;"/>
+                    </p:panel>
+                    <p:panel header="Promedio General">
+                        <h:outputText value="#{calificacionesController.promedioCalificacion} / 5.0 ★" style="font-size: 1.3em; font-weight: bold;"/>
+                    </p:panel>
+                </p:panelGrid>
 
                 <p:dataTable id="calificacionesTable"
                              var="calif"
