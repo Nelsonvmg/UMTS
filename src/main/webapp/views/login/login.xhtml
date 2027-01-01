@@ -8,8 +8,8 @@
         <h:outputStylesheet name="css/login.css"/>
     </h:head>
     <h:body>
-        <p:growl id="msj"/>
-        <h:form>
+        <p:growl id="msj" showDetail="true" life="6000"/>
+        <h:form id="loginForm">
             <p:fieldset legend="Iniciar Sesión" styleClass="login-box">
                 <h:panelGroup styleClass="close-button" >
                     <p:button outcome="/index.xhtml" 
@@ -18,6 +18,7 @@
                               styleClass="email-form-submit">
                     </p:button>
                 </h:panelGroup>
+                <p:messages id="loginMessages" showDetail="true" closable="true" style="margin-bottom: 12px;"/>
                 <h:panelGrid columns="2">
                     
                     <p:outputLabel for="txtUser" 
@@ -26,6 +27,7 @@
                     <p:inputText 
                         id="txtUser" 
                         required="true" 
+                        requiredMessage="Ingresa tu nombre de usuario."
                         value="#{managedUsuario.usuario.username}"/>
                     
                     <p:outputLabel 
@@ -35,13 +37,14 @@
                     <p:password 
                         id="txtPass" 
                         required="true" 
+                        requiredMessage="Ingresa tu contraseña."
                         value="#{managedUsuario.usuario.password}"/>
                     <div>
                         <p:commandButton 
                             action="#{managedUsuario.validar()}"
                             value="Ingresar" 
                             icon="ui-icon-key"                             
-                            update=":msj"
+                            update=":msj loginMessages txtPass"
                             styleClass="login-form-submit" />
                     </div>
 
