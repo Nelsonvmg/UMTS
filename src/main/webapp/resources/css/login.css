@@ -1,158 +1,374 @@
- /*Estilos para la vista del formulario de login*/ 
- 
-html {
-    height: 100%;
+/* Estilos modernos para la vista de Login — estética acorde a index.xhtml con luces cian animadas */
+
+* {
+    box-sizing: border-box;
 }
-body {
+
+html, body {
     margin: 0;
     padding: 0;
-    font-family: sans-serif;
-    background: linear-gradient(#141e30, #243b55);
+    min-height: 100%;
+    font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at top, #243b55 0%, #141e30 68%, #0d1522 100%);
+    background-attachment: fixed;
+    color: #fef1ec;
 }
 
-.login-box {
+.login-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+}
+
+.login-brand {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.login-brand__link {
+    text-decoration: none;
+    color: #ffffff;
+    font-family: "Poppins", "Segoe UI", Roboto, sans-serif;
+    font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-shadow: 0 2px 14px rgba(3, 233, 244, 0.28);
+    transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.login-brand__link:hover {
+    color: #03e9f4;
+    text-shadow: 0 0 12px rgba(3, 233, 244, 0.65);
+}
+
+.login-card {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    background: linear-gradient(180deg, rgba(27, 44, 67, 0.96) 0%, rgba(20, 30, 48, 0.98) 100%);
+    border: 1px solid rgba(3, 233, 244, 0.32);
+    border-radius: 14px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.68), 0 0 24px rgba(3, 233, 244, 0.12);
+    overflow: hidden;
+    padding: 28px 28px 26px;
+}
+
+/* Luces cian animadas recorriendo los 4 bordes de la tarjeta */
+.login-neon-frame {
+    pointer-events: none;
     position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 440px;
-    padding: 50px;
-    transform: translate(-50%, -50%);
-    background: #243b55;
-    box-sizing: border-box;
-    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.6);
-    border-radius: 10px;
+    inset: 0;
+    z-index: 2;
 }
-/*Inicio Brillo a botón*/
-.login-box a:hover {
-    background: #03e9f4;
-    color: #fff;
-    border-radius: 5px;
-    box-shadow: 0 0 5px #03e9f4, 0 0 25px #03e9f4, 0 0 50px #03e9f4,
-        0 0 100px #03e9f4;
-}
-/*Fin Brillo a botón*/
 
-/*inicio Auto man*/
-.login-box a span {
+.login-neon-frame span {
     position: absolute;
     display: block;
 }
 
-.login-box a span:nth-child(1) {
+.login-neon-frame span:nth-child(1) {
     top: 0;
     left: -100%;
     width: 100%;
     height: 2px;
     background: linear-gradient(90deg, transparent, #03e9f4);
-    animation: btn-anim1 1s linear infinite;
+    animation: btn-anim1 2.4s linear infinite;
 }
 
 @keyframes btn-anim1 {
     0% {
         left: -100%;
     }
-    50%,
-    100% {
+    50%, 100% {
         left: 100%;
     }
 }
 
-.login-box a span:nth-child(2) {
+.login-neon-frame span:nth-child(2) {
     top: -100%;
     right: 0;
     width: 2px;
     height: 100%;
     background: linear-gradient(180deg, transparent, #03e9f4);
-    animation: btn-anim2 1s linear infinite;
-    animation-delay: 0.25s;
+    animation: btn-anim2 2.4s linear infinite;
+    animation-delay: 0.6s;
 }
 
 @keyframes btn-anim2 {
     0% {
         top: -100%;
     }
-    50%,
-    100% {
+    50%, 100% {
         top: 100%;
     }
 }
 
-.login-box a span:nth-child(3) {
+.login-neon-frame span:nth-child(3) {
     bottom: 0;
     right: -100%;
     width: 100%;
     height: 2px;
     background: linear-gradient(270deg, transparent, #03e9f4);
-    animation: btn-anim3 1s linear infinite;
-    animation-delay: 0.5s;
+    animation: btn-anim3 2.4s linear infinite;
+    animation-delay: 1.2s;
 }
 
 @keyframes btn-anim3 {
     0% {
         right: -100%;
     }
-    50%,
-    100% {
+    50%, 100% {
         right: 100%;
     }
 }
 
-.login-box a span:nth-child(4) {
+.login-neon-frame span:nth-child(4) {
     bottom: -100%;
     left: 0;
     width: 2px;
     height: 100%;
     background: linear-gradient(360deg, transparent, #03e9f4);
-    animation: btn-anim4 1s linear infinite;
-    animation-delay: 0.75s;
+    animation: btn-anim4 2.4s linear infinite;
+    animation-delay: 1.8s;
 }
 
 @keyframes btn-anim4 {
     0% {
         bottom: -100%;
     }
-    50%,
-    100% {
+    50%, 100% {
         bottom: 100%;
     }
 }
-/*fin Auto man*/
 
+.login-card__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+}
 
-/*Brillo botón envíar*/
-.login-form-submit:hover {
+.login-card__header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.login-card__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: rgba(3, 233, 244, 0.14);
+    border: 1px solid rgba(3, 233, 244, 0.45);
+    color: #03e9f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.login-card__title {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+.login-card__subtitle {
+    margin: 3px 0 0;
+    font-size: 0.84rem;
+    color: #94a3b8;
+}
+
+.login-close-link {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #cbd5e1;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    transition: all 0.22s ease;
+}
+
+.login-close-link:hover {
     background: #03e9f4;
-    color: #fff;
-    border-radius: 5px;
-    box-shadow: 0 0 5px #03e9f4, 0 0 25px #03e9f4, 0 0 50px #03e9f4,
-        0 0 100px #03e9f4;
-}
-.ui-widget-text {    
-    color: #fef1ec;
+    border-color: #03e9f4;
+    color: #141e30;
+    box-shadow: 0 0 12px rgba(3, 233, 244, 0.65);
 }
 
-/*Botón de cierre*/
-.close-button {
+/* Mensajes de error PrimeFaces dentro de tarjeta oscura */
+.login-card .ui-messages {
+    margin: 0 0 16px !important;
+}
+
+.login-card .ui-messages-error,
+.login-card .ui-messages-warn,
+.login-card .ui-messages-info {
+    border-radius: 8px !important;
+    font-size: 0.85rem !important;
+    padding: 10px 12px !important;
+}
+
+.login-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.login-label {
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    color: #e2e8f0 !important;
+}
+
+.login-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.login-input-icon {
     position: absolute;
-    top: 0;
-    right: 0;
-    margin: 5px;
+    left: 13px;
+    color: #64748b;
+    font-size: 0.92rem;
+    pointer-events: none;
+    z-index: 2;
 }
 
-.close-button-style {
-    font-weight: bold;
-    color: white;
-    background-color: transparent;
+.login-card input.ui-inputfield {
+    width: 100% !important;
+    padding: 11px 14px 11px 38px !important;
+    font-size: 0.94rem !important;
+    color: #ffffff !important;
+    background: #0f1826 !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    outline: none !important;
+    transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.login-card input.ui-inputfield::placeholder {
+    color: #7c8ea6 !important;
+}
+
+.login-card input.ui-inputfield:focus,
+.login-card input.ui-inputfield.ui-state-focus {
+    border-color: #03e9f4 !important;
+    background: #0b1220 !important;
+    box-shadow: 0 0 0 3px rgba(3, 233, 244, 0.18) !important;
+}
+
+.login-card input.login-pass-input {
+    padding-right: 42px !important;
+}
+
+.login-eye-btn {
+    position: absolute;
+    right: 8px;
+    background: transparent;
     border: none;
+    color: #94a3b8;
     cursor: pointer;
-}
-/*Brillo botón envíar*/
-.email-form-submit:hover {
-    background: #03e9f4;
-    color: #fff;
-    border-radius: 5px;
-    box-shadow: 0 0 5px #03e9f4, 0 0 25px #03e9f4, 0 0 50px #03e9f4,
-        0 0 100px #03e9f4;
+    padding: 6px 8px;
+    font-size: 0.92rem;
+    z-index: 2;
+    transition: color 0.2s ease;
 }
 
+.login-eye-btn:hover {
+    color: #03e9f4;
+}
 
+/* Botón Ingresar estilo neón cian */
+.login-card button.login-form-submit.ui-button {
+    width: 100% !important;
+    margin-top: 6px;
+    padding: 4px 16px !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    border: 2px solid #03e9f4 !important;
+    color: #03e9f4 !important;
+    font-size: 0.96rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px;
+    text-shadow: none !important;
+    box-shadow: none !important;
+    transition: all 0.25s ease !important;
+}
+
+.login-card button.login-form-submit.ui-button .ui-button-text {
+    padding: 8px 14px !important;
+    color: inherit !important;
+}
+
+.login-card button.login-form-submit.ui-button:hover,
+.login-card button.login-form-submit.ui-button.ui-state-hover {
+    background: #03e9f4 !important;
+    color: #141e30 !important;
+    box-shadow: 0 0 8px #03e9f4, 0 0 24px rgba(3, 233, 244, 0.65) !important;
+}
+
+.login-links {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+}
+
+.login-link-forgot {
+    color: #94a3b8;
+    font-size: 0.84rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.login-link-forgot:hover {
+    color: #03e9f4;
+}
+
+.login-link-register {
+    font-size: 0.88rem;
+    color: #cbd5e1;
+}
+
+.login-link-register a {
+    color: #03e9f4;
+    font-weight: 700;
+    text-decoration: none;
+    margin-left: 4px;
+    transition: text-shadow 0.2s ease;
+}
+
+.login-link-register a:hover {
+    text-decoration: underline;
+    text-shadow: 0 0 8px rgba(3, 233, 244, 0.65);
+}
+
+.ui-growl {
+    z-index: 21000 !important;
+}
+
+@media screen and (max-width: 480px) {
+    .login-card {
+        padding: 22px 20px;
+    }
+}
