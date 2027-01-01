@@ -53,6 +53,7 @@ public class RegistroClienteController implements Serializable {
     private String apellidos;
     private String correoElectronico;
     private String password;
+    private String confirmarPassword;
 
     private boolean registroExitoso;
     private String usuarioRegistrado;
@@ -68,11 +69,12 @@ public class RegistroClienteController implements Serializable {
         String apellidosClean = trim(apellidos);
         String emailClean = trim(correoElectronico).toLowerCase(Locale.ROOT);
         String pass = password != null ? password : "";
+        String confirmPass = confirmarPassword != null ? confirmarPassword : "";
 
         if (nombresClean.isEmpty() || apellidosClean.isEmpty()
-                || emailClean.isEmpty() || pass.isEmpty()) {
+                || emailClean.isEmpty() || pass.isEmpty() || confirmPass.isEmpty()) {
             addMsg(FacesMessage.SEVERITY_ERROR, "Campos obligatorios",
-                    "Completa nombres, apellidos, correo y contraseña.");
+                    "Completa nombres, apellidos, correo, contraseña y su confirmación.");
             return null;
         }
 
@@ -86,6 +88,15 @@ public class RegistroClienteController implements Serializable {
             addMsg(FacesMessage.SEVERITY_WARN, "Contraseña muy corta",
                     "La contraseña debe tener al menos 4 caracteres.");
             this.password = null;
+            this.confirmarPassword = null;
+            return null;
+        }
+
+        if (!pass.equals(confirmPass)) {
+            addMsg(FacesMessage.SEVERITY_ERROR, "Contraseñas no coinciden",
+                    "La contraseña y su confirmación deben ser iguales.");
+            this.password = null;
+            this.confirmarPassword = null;
             return null;
         }
 
@@ -135,6 +146,7 @@ public class RegistroClienteController implements Serializable {
             this.nombreRegistrado = nombresClean + " " + apellidosClean;
             this.registroExitoso = true;
             this.password = null;
+            this.confirmarPassword = null;
 
             addMsg(FacesMessage.SEVERITY_INFO, "Cuenta creada",
                     "Tu cuenta fue creada exitosamente. Inicia sesión con '" + emailClean + "'.");
@@ -144,6 +156,7 @@ public class RegistroClienteController implements Serializable {
             addMsg(FacesMessage.SEVERITY_ERROR, "Error en el registro",
                     "No se pudo completar el registro. Verifica tus datos e intenta nuevamente.");
             this.password = null;
+            this.confirmarPassword = null;
             return null;
         }
     }
@@ -153,6 +166,7 @@ public class RegistroClienteController implements Serializable {
         this.apellidos = null;
         this.correoElectronico = null;
         this.password = null;
+        this.confirmarPassword = null;
         this.registroExitoso = false;
         this.usuarioRegistrado = null;
         this.nombreRegistrado = null;
@@ -236,6 +250,14 @@ public class RegistroClienteController implements Serializable {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public String getConfirmarPassword() {
+        return confirmarPassword;
+    }
+
+    public void setConfirmarPassword(String confirmarPassword) {
+        this.confirmarPassword = confirmarPassword;
     }
 
     public boolean isRegistroExitoso() {
