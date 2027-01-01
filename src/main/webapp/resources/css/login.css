@@ -8,7 +8,7 @@ html, body {
     margin: 0;
     padding: 0;
     min-height: 100%;
-    font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+    font-family: Arial, sans-serif;
     background: radial-gradient(circle at top, #243b55 0%, #141e30 68%, #0d1522 100%);
     background-attachment: fixed;
     color: #fef1ec;
@@ -336,8 +336,8 @@ html, body {
 }
 
 .login-link-item--accent {
-    color: #03e9f4;
-    font-weight: 700;
+    color: #fef1ec;
+    font-weight: normal;
 }
 
 .ui-growl {
