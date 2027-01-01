@@ -5,39 +5,61 @@
                 xmlns:p="http://primefaces.org/ui"
                 template="/templates/template_administrador.xhtml">
 
-    <h:head>
-        <title>Consulta De Usuarios</title>        
-    </h:head>
+    <ui:define name="head">
+        <title>Consultar Usuarios</title>
+    </ui:define>
+
     <ui:define name="bodyContent">
         <h:outputStylesheet name="css/parametros.css"/>
+
+        <h:form id="buscarUsuariosForm">
+            <p:fieldset legend="Buscar Usuarios" styleClass="my-fieldset">
+                <p:inputText value="#{usuariosController.filtroBusqueda}" placeholder="Usuario, persona, rol o estado..." style="width:280px; margin-right:8px;"/>
+                <p:commandButton value="Buscar" icon="ui-icon-search" action="#{usuariosController.buscarUsuarios}" update=":consultaUsuarios:usuariosTable" style="margin-right:6px;"/>
+                <p:commandButton value="Limpiar" icon="ui-icon-refresh" action="#{usuariosController.limpiarBusqueda}" update=":buscarUsuariosForm :consultaUsuarios:usuariosTable"/>
+            </p:fieldset>
+        </h:form>
+
         <h:form id="consultaUsuarios">
-            <p:fieldset legend="Consulta De Usuarios" styleClass="cedulas-box">
-                <h:panelGroup styleClass="close-button" >
-                    <p:button outcome="/templates/template_administrador.xhtml" 
-                              title="Cerrar"
-                              icon="ui-icon-closethick"
-                              styleClass="email-form-submit">
-                    </p:button>
+            <p:fieldset legend="Consulta de Usuarios (RF001)" styleClass="cedulas-box">
+                <h:panelGroup styleClass="close-button">
+                    <p:commandButton icon="ui-icon-closethick" action="#{usuariosController.cerrarVista}" title="Cerrar" ajax="false" immediate="true"/>
                 </h:panelGroup>
 
-                <!-- Aquí comienza el nuevo código para mostrar la tabla de usuarios -->
-                <p:dataTable var="usuario" value="#{usuariosController.listaUsuarios}"
+                <h:panelGroup style="display:block; margin-bottom:10px;">
+                    <p:commandButton value="Exportar Excel" icon="ui-icon-document" ajax="false" style="margin-right:6px;">
+                        <p:dataExporter type="xlsx" target="usuariosTable" fileName="Usuarios_UMTS"/>
+                    </p:commandButton>
+                    <p:commandButton value="Exportar PDF" icon="ui-icon-print" ajax="false">
+                        <p:dataExporter type="pdf" target="usuariosTable" fileName="Usuarios_UMTS"/>
+                    </p:commandButton>
+                </h:panelGroup>
+
+                <p:dataTable id="usuariosTable" var="usuario" value="#{usuariosController.listaUsuarios}"
                              emptyMessage="No se encontraron usuarios"
+                             paginator="true" rows="10"
                              styleClass="table-usuarios">
-                    <p:column headerText="ID">
-                        #{usuario.idUsuario}
+                    <p:column headerText="ID" style="width:60px;">
+                        <h:outputText value="#{usuario.idUsuario}"/>
                     </p:column>
                     <p:column headerText="Usuario">
-                        #{usuario.username}
+                        <h:outputText value="#{usuario.username}"/>
                     </p:column>
-                    <p:column headerText="Password">
-                        #{usuario.password.replaceAll('.','*')}
+                    <p:column headerText="Persona Asociada">
+                        <h:outputText value="#{usuariosController.obtenerNombrePersona(usuario)}"/>
                     </p:column>
-
-                    <!-- Añadir más columnas según los atributos de Usuarios -->
+                    <p:column headerText="Rol">
+                        <h:outputText value="#{usuariosController.obtenerNombreRol(usuario)}"/>
+                    </p:column>
+                    <p:column headerText="Estado" style="width:90px;">
+                        <h:outputText value="#{usuario.estado ? 'Activo' : 'Inactivo'}"/>
+                    </p:column>
+                    <p:column headerText="Última Conexión">
+                        <h:outputText value="#{usuario.fechaUltimaConexion}">
+                            <f:convertDateTime pattern="yyyy-MM-dd HH:mm"/>
+                        </h:outputText>
+                    </p:column>
                 </p:dataTable>
-                <!-- Finaliza el código nuevo -->
-
             </p:fieldset>
         </h:form>
     </ui:define>

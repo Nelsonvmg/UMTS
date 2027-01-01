@@ -11,10 +11,11 @@
     <ui:define name="bodyContent">
         <h:outputStylesheet name="css/parametros.css"/>
         <!-- Formulario para buscar rol -->
-        <h:form id="formBuscarol"> 
+        <h:form id="formBuscarol">
             <p:fieldset legend="Buscar Rol" styleClass="my-fieldset">
-                <p:inputText placeholder="Rol"/>
-                <p:commandButton value="Buscar" action="#" update="ConsultarRoles"/>
+                <p:inputText value="#{rolController.filtroBusqueda}" placeholder="Nombre o descripción del rol..." style="width:280px; margin-right:8px;"/>
+                <p:commandButton value="Buscar" icon="ui-icon-search" action="#{rolController.buscarRoles}" update=":ConsultarRoles:rolesTable" style="margin-right:6px;"/>
+                <p:commandButton value="Limpiar" icon="ui-icon-refresh" action="#{rolController.limpiarBusqueda}" update=":formBuscarol :ConsultarRoles:rolesTable"/>
             </p:fieldset>
         </h:form>
 

@@ -1,4 +1,3 @@
-
 package EJB;
 
 import Entity.Usuarios;
@@ -6,8 +5,7 @@ import java.util.List;
 import javax.ejb.Stateless;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
-import javax.persistence.Query;
-
+import javax.persistence.TypedQuery;
 
 @Stateless
 public class UsuariosFacade extends AbstractFacade<Usuarios> implements UsuariosFacadeLocal {
@@ -23,23 +21,48 @@ public class UsuariosFacade extends AbstractFacade<Usuarios> implements Usuarios
     public UsuariosFacade() {
         super(Usuarios.class);
     }
+
     @Override
     public Usuarios acceder(Usuarios us) {
-        Usuarios usuario = null;
-        String consulta = "";
-        try {
-            consulta = "SELECT DISTINCT u FROM Usuarios u LEFT JOIN FETCH u.usuariosRolesCollection ur LEFT JOIN FETCH ur.idRol WHERE u.username=?1 AND u.password=?2";
-            Query query = em.createQuery(consulta);
-            query.setParameter(1, us.getUsername());
-            query.setParameter(2, us.getPassword());
-
-            List<Usuarios> lista = query.getResultList();
-            if (!lista.isEmpty()) {
-                usuario = lista.get(0);
-            }
-        } catch (Exception e) {
-            throw e;
+        if (us == null || us.getUsername() == null || us.getPassword() == null) {
+            return null;
         }
-        return usuario;
-    }    
+        TypedQuery<Usuarios> query = em.createQuery(
+                "SELECT DISTINCT u FROM Usuarios u "
+                + "LEFT JOIN FETCH u.idCliente "
+                + "LEFT JOIN FETCH u.usuariosRolesCollection ur "
+                + "LEFT JOIN FETCH ur.idRol "
+                + "WHERE u.username = :username AND u.password = :password "
+                + "AND (u.estado IS NULL OR u.estado = TRUE)",
+                Usuarios.class);
+        query.setParameter("username", us.getUsername().trim());
+        query.setParameter("password", us.getPassword());
+        List<Usuarios> lista = query.getResultList();
+        return lista.isEmpty() ? null : lista.get(0);
+    }
+
+    @Override
+    public List<Usuarios> findAllWithRelations() {
+        TypedQuery<Usuarios> query = em.createQuery(
+                "SELECT DISTINCT u FROM Usuarios u "
+                + "LEFT JOIN FETCH u.idCliente "
+                + "LEFT JOIN FETCH u.usuariosRolesCollection ur "
+                + "LEFT JOIN FETCH ur.idRol "
+                + "ORDER BY u.idUsuario ASC",
+                Usuarios.class);
+        return query.getResultList();
+    }
+
+    @Override
+    public Usuarios findByUsername(String username) {
+        if (username == null || username.trim().isEmpty()) {
+            return null;
+        }
+        TypedQuery<Usuarios> query = em.createQuery(
+                "SELECT u FROM Usuarios u WHERE LOWER(u.username) = LOWER(:username)",
+                Usuarios.class);
+        query.setParameter("username", username.trim());
+        List<Usuarios> lista = query.getResultList();
+        return lista.isEmpty() ? null : lista.get(0);
+    }
 }

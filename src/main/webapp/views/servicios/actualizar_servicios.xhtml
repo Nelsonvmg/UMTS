@@ -1,0 +1,84 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                template="/templates/template_administrador.xhtml">
+
+    <ui:define name="head">
+        <title>Actualizar Servicios</title>
+    </ui:define>
+
+    <ui:define name="bodyContent">
+        <h:outputStylesheet name="css/parametros.css"/>
+        <p:growl id="growl" showDetail="true" life="4000"/>
+
+        <h:form id="buscarEditServForm">
+            <p:fieldset legend="Buscar Servicio a Actualizar" styleClass="my-fieldset">
+                <p:inputText value="#{serviciosController.filtroBusqueda}" placeholder="Nombre o descripción..." style="width:280px; margin-right:8px;"/>
+                <p:commandButton value="Buscar" icon="ui-icon-search" action="#{serviciosController.buscarServicios}" update=":actualizarServiciosForm:serviciosTable" style="margin-right:6px;"/>
+                <p:commandButton value="Limpiar" icon="ui-icon-refresh" action="#{serviciosController.limpiarBusqueda}" update=":buscarEditServForm :actualizarServiciosForm:serviciosTable"/>
+            </p:fieldset>
+        </h:form>
+
+        <h:form id="actualizarServiciosForm">
+            <p:fieldset legend="Actualizar Servicios (RF011)" styleClass="my-fieldset">
+                <h:panelGroup styleClass="close-button">
+                    <p:commandButton icon="ui-icon-closethick" action="#{serviciosController.cerrarVista}" title="Cerrar" ajax="false" immediate="true"/>
+                </h:panelGroup>
+
+                <p:dataTable id="serviciosTable" var="serv" value="#{serviciosController.listaServicios}"
+                             emptyMessage="No se encontraron servicios"
+                             paginator="true" rows="10">
+                    <p:column headerText="ID" style="width:60px;"><h:outputText value="#{serv.idServicio}"/></p:column>
+                    <p:column headerText="Servicio"><h:outputText value="#{serv.nombreServicio}"/></p:column>
+                    <p:column headerText="Descripción"><h:outputText value="#{serv.descripcion}"/></p:column>
+                    <p:column headerText="Precio (COP)" style="width:120px;">
+                        <h:outputText value="#{serv.precio}">
+                            <f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="0"/>
+                        </h:outputText>
+                    </p:column>
+                    <p:column headerText="Estado" style="width:100px;">
+                        <h:outputText value="#{empty serv.estado ? 'Activo' : serv.estado}"/>
+                    </p:column>
+                    <p:column headerText="Acciones" style="width:120px;">
+                        <p:commandButton value="Editar" icon="ui-icon-pencil"
+                                         actionListener="#{serviciosController.prepararEdicion(serv)}"
+                                         update=":editarServicioForm"
+                                         oncomplete="PF('editarServicioDialog').show()"/>
+                    </p:column>
+                </p:dataTable>
+            </p:fieldset>
+        </h:form>
+
+        <p:dialog header="Editar Servicio" widgetVar="editarServicioDialog" modal="true" resizable="false" dynamic="true" width="520">
+            <h:form id="editarServicioForm">
+                <p:panelGrid columns="2" style="width:100%;">
+                    <p:outputLabel for="editNomServ" value="Nombre *:" />
+                    <p:inputText id="editNomServ" value="#{serviciosController.servicioSeleccionado.nombreServicio}" required="true" style="width:100%;"/>
+
+                    <p:outputLabel for="editDescServ" value="Descripción:" />
+                    <p:inputTextarea id="editDescServ" value="#{serviciosController.servicioSeleccionado.descripcion}" rows="3" style="width:100%;"/>
+
+                    <p:outputLabel for="editPrecioServ" value="Precio (COP):" />
+                    <p:inputNumber id="editPrecioServ" value="#{serviciosController.servicioSeleccionado.precio}" decimalPlaces="0" minValue="0" style="width:100%;"/>
+
+                    <p:outputLabel for="editEstadoServ" value="Estado:" />
+                    <p:selectOneMenu id="editEstadoServ" value="#{serviciosController.servicioSeleccionado.estado}" style="width:100%;">
+                        <f:selectItem itemLabel="Activo" itemValue="Activo"/>
+                        <f:selectItem itemLabel="Inactivo" itemValue="Inactivo"/>
+                    </p:selectOneMenu>
+                </p:panelGrid>
+
+                <div style="margin-top:12px; text-align:right;">
+                    <p:commandButton value="Guardar" icon="ui-icon-disk"
+                                     action="#{serviciosController.actualizarServicio}"
+                                     update=":actualizarServiciosForm:serviciosTable :growl"
+                                     oncomplete="if (!args.validationFailed) PF('editarServicioDialog').hide();"
+                                     style="margin-right:6px;"/>
+                    <p:commandButton value="Cancelar" type="button" onclick="PF('editarServicioDialog').hide();"/>
+                </div>
+            </h:form>
+        </p:dialog>
+    </ui:define>
+</ui:composition>

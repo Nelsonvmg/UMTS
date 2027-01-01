@@ -5,26 +5,69 @@
                 xmlns:p="http://primefaces.org/ui"
                 template="/templates/template_administrador.xhtml">
 
-    <h:head>
-        <title>Eliminar Usuarios</title>
-        <h:outputStylesheet name="css/email.css"/>
-    </h:head>
+    <ui:define name="head">
+        <title>Deshabilitar Usuarios</title>
+    </ui:define>
 
     <ui:define name="bodyContent">
-        <div style="display: flex; justify-content: center; align-items: center;">
-            <h:form id="emailForm">
-                <p:fieldset legend="Eliminar Usuarios" styleClass="email-form-box">
-                    <div style="text-align: center">
+        <h:outputStylesheet name="css/parametros.css"/>
+        <p:growl id="growl" showDetail="true" life="4000"/>
 
-                        <p:panelGrid columns="2" styleClass="email-field">
-                           
-                        </p:panelGrid>
+        <h:form id="buscarDeshabForm">
+            <p:fieldset legend="Buscar Usuario" styleClass="my-fieldset">
+                <p:inputText value="#{usuariosController.filtroBusqueda}" placeholder="Usuario, persona, rol o estado..." style="width:280px; margin-right:8px;"/>
+                <p:commandButton value="Buscar" icon="ui-icon-search" action="#{usuariosController.buscarUsuarios}" update=":deshabilitarUsuariosForm:usuariosTable" style="margin-right:6px;"/>
+                <p:commandButton value="Limpiar" icon="ui-icon-refresh" action="#{usuariosController.limpiarBusqueda}" update=":buscarDeshabForm :deshabilitarUsuariosForm:usuariosTable"/>
+            </p:fieldset>
+        </h:form>
 
-                    </div> 
-                </p:fieldset>
-            </h:form>
-        </div>
+        <h:form id="deshabilitarUsuariosForm">
+            <p:fieldset legend="Deshabilitar / Habilitar Usuarios (RF004)" styleClass="cedulas-box">
+                <h:panelGroup styleClass="close-button">
+                    <p:commandButton icon="ui-icon-closethick" action="#{usuariosController.cerrarVista}" title="Cerrar" ajax="false" immediate="true"/>
+                </h:panelGroup>
+
+                <p:dataTable id="usuariosTable" var="usuario" value="#{usuariosController.listaUsuarios}"
+                             emptyMessage="No se encontraron usuarios"
+                             paginator="true" rows="10"
+                             styleClass="table-usuarios">
+                    <p:column headerText="ID" style="width:60px;">
+                        <h:outputText value="#{usuario.idUsuario}"/>
+                    </p:column>
+                    <p:column headerText="Usuario">
+                        <h:outputText value="#{usuario.username}"/>
+                    </p:column>
+                    <p:column headerText="Persona">
+                        <h:outputText value="#{usuariosController.obtenerNombrePersona(usuario)}"/>
+                    </p:column>
+                    <p:column headerText="Rol">
+                        <h:outputText value="#{usuariosController.obtenerNombreRol(usuario)}"/>
+                    </p:column>
+                    <p:column headerText="Estado" style="width:90px;">
+                        <h:outputText value="#{usuario.estado ? 'Activo' : 'Inactivo'}"/>
+                    </p:column>
+                    <p:column headerText="Acciones" style="width:150px;">
+                        <p:commandButton value="Deshabilitar" icon="ui-icon-cancel"
+                                         actionListener="#{usuariosController.prepararDeshabilitar(usuario)}"
+                                         oncomplete="PF('confirmDeshabDialog').show()"
+                                         rendered="#{usuario.estado}"/>
+                        <p:commandButton value="Reactivar" icon="ui-icon-check"
+                                         action="#{usuariosController.habilitarUsuario(usuario)}"
+                                         update=":deshabilitarUsuariosForm:usuariosTable :growl"
+                                         rendered="#{not usuario.estado}"/>
+                    </p:column>
+                </p:dataTable>
+
+                <p:confirmDialog widgetVar="confirmDeshabDialog" header="Confirmación"
+                                 message="¿Está seguro que desea deshabilitar este usuario? No podrá iniciar sesión hasta ser reactivado."
+                                 severity="alert">
+                    <p:commandButton value="Sí, deshabilitar"
+                                     action="#{usuariosController.deshabilitarUsuario}"
+                                     update=":deshabilitarUsuariosForm:usuariosTable :growl"
+                                     oncomplete="PF('confirmDeshabDialog').hide()"/>
+                    <p:commandButton value="Cancelar" type="button" onclick="PF('confirmDeshabDialog').hide()"/>
+                </p:confirmDialog>
+            </p:fieldset>
+        </h:form>
     </ui:define>
 </ui:composition>
-
-

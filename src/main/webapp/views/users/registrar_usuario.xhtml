@@ -5,40 +5,47 @@
                 xmlns:p="http://primefaces.org/ui"
                 template="/templates/template_administrador.xhtml">
 
-    <h:head>
-        <title>Registro De Usuarios</title>        
-    </h:head>
+    <ui:define name="head">
+        <title>Registro de Usuarios</title>
+    </ui:define>
+
     <ui:define name="bodyContent">
         <h:outputStylesheet name="css/parametros.css"/>
         <h:form id="registroUsuariosForm">
-            <p:fieldset legend="Registro De Usuarios" styleClass="my-fieldset">
-
-                <!-- Botón para cerrar o volver -->
+            <p:fieldset legend="Registro de Usuarios (RF002)" styleClass="my-fieldset">
                 <h:panelGroup styleClass="close-button">
-                    <p:commandButton icon="ui-icon-closethick" action="#{rolController.cerrarVista}" title="Cerrar" ajax="false" immediate="true"/>
+                    <p:commandButton icon="ui-icon-closethick" action="#{usuariosController.cerrarVista}" title="Cerrar" ajax="false" immediate="true"/>
                 </h:panelGroup>
 
-                <!-- Componente para mostrar mensajes -->
-                <p:messages id="messages" closable="true" showDetail="true" />
+                <p:messages id="messagesCreateUser" closable="true" showDetail="true"/>
 
-                <!-- Formulario crear un nuevo usuario -->
                 <p:panel header="Crear Usuario">
-                    <p:messages id="messagesCreateUser" closable="true" showDetail="true" />
+                    <p:panelGrid columns="2" style="width:100%; max-width:650px;">
+                        <p:outputLabel for="username" value="Nombre de usuario *:" />
+                        <p:inputText id="username" value="#{usuariosController.usuarioSeleccionado.username}" required="true" requiredMessage="Ingrese el nombre de usuario" style="width:100%;"/>
 
-                    <!-- Campos de usuario -->
-                    <p:panelGrid columns="2">
-                        <p:outputLabel value="Nombre de usuario:" />
-                        <p:inputText value="#{usuariosController.usuarioSeleccionado.username}" />
+                        <p:outputLabel for="password" value="Contraseña *:" />
+                        <p:password id="password" value="#{usuariosController.usuarioSeleccionado.password}" required="true" requiredMessage="Ingrese la contraseña" style="width:100%;"/>
 
-                        <p:outputLabel value="Contraseña:" />
-                        <p:password value="#{usuariosController.usuarioSeleccionado.password}" />
+                        <p:outputLabel for="confirmarPassword" value="Confirmar contraseña *:" />
+                        <p:password id="confirmarPassword" value="#{usuariosController.confirmarPassword}" required="true" requiredMessage="Confirme la contraseña" style="width:100%;"/>
 
-                        <p:outputLabel value="Confirmar Contraseña:" />
-                        <p:password value="#{usuariosController.confirmarPassword}" />
+                        <p:outputLabel for="rolSelect" value="Rol asignado *:" />
+                        <p:selectOneMenu id="rolSelect" value="#{usuariosController.idRolSeleccionado}" required="true" requiredMessage="Seleccione un rol" style="width:100%;">
+                            <f:selectItem itemLabel="-- Seleccione un rol --" itemValue="#{null}" noSelectionOption="true"/>
+                            <f:selectItems value="#{usuariosController.listaRolesDisponibles}" var="r" itemLabel="#{r.nombreRol}" itemValue="#{r.idRol}"/>
+                        </p:selectOneMenu>
+
+                        <p:outputLabel for="personaSelect" value="Persona asociada:" />
+                        <p:selectOneMenu id="personaSelect" value="#{usuariosController.idPersonaSeleccionada}" style="width:100%;">
+                            <f:selectItem itemLabel="-- Sin asociar --" itemValue="#{null}" noSelectionOption="true"/>
+                            <f:selectItems value="#{usuariosController.listaPersonasDisponibles}" var="per" itemLabel="#{per.nombres} #{per.apellidos} (#{per.numeroDocumento})" itemValue="#{per.idCliente}"/>
+                        </p:selectOneMenu>
                     </p:panelGrid>
 
-                    <!-- Botones de acción -->
-                    <p:commandButton value="Crear Usuario" action="#{usuariosController.crearUsuario}" update="messagesCreateUser" process="@form" immediate="false"/>
+                    <div style="margin-top:12px;">
+                        <p:commandButton value="Crear Usuario" icon="ui-icon-disk" action="#{usuariosController.crearUsuario}" update="@form" process="@form"/>
+                    </div>
                 </p:panel>
             </p:fieldset>
         </h:form>

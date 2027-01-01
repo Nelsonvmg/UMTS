@@ -2,6 +2,14 @@
 
 All notable updates to the **UMTS** repository are documented in this file.
 
+## [25.2.0] - 2026-12-31 (Módulo 1 — Configuración Central Completo: RF001–RF015)
+### Added
+- **Users Management (`RF001`–`RF004`):** Complete search, Excel/PDF export, role & persona assignment on creation, full edit modal (optional password update), and soft-disable/reactivation preventing disabled users from signing in.
+- **Technicians & Photos (`RF005`–`RF007`):** Dedicated technicians query/filter view with export, CSV/Excel (`.xlsx`) bulk importer with duplicate protection and downloadable template, and direct server photo upload (`UploadsServlet`) + inline URL editing.
+- **Services Catalog (`RF009`–`RF012`):** Full CRUD (`ServiciosController` + 4 JSF views) for creating, searching/exporting, updating, and soft-disabling/reactivating technical services.
+- **Roles Management (`RF008`, `RF013`–`RF015`):** Active search filtering, safe logical disable with assigned-user validation, and role reactivation.
+- **Security:** Role-aware admin session guard (`PlantillaController.verificarSesionAdmin`) enforced across admin templates and `eclipselink.target-database=MySQL` portability fix for MySQL 8 and H2 2.2.
+
 ## [25.1.1] - 2026-12-31 (International Portfolio Standardization)
 ### Changed
 - Promoted international English `README.md` as primary repository documentation and retained Spanish documentation in `README.es.md`.

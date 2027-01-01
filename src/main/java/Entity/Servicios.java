@@ -55,6 +55,9 @@ public class Servicios implements Serializable {
     // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
     @Column(name = "precio")
     private BigDecimal precio;
+    @Size(max = 255)
+    @Column(name = "estado")
+    private String estado = "Activo";
     @OneToMany(mappedBy = "idServicio")
     private Collection<SolicitudesServicio> solicitudesServicioCollection;
 
@@ -100,6 +103,14 @@ public class Servicios implements Serializable {
 
     public void setPrecio(BigDecimal precio) {
         this.precio = precio;
+    }
+
+    public String getEstado() {
+        return estado;
+    }
+
+    public void setEstado(String estado) {
+        this.estado = estado;
     }
 
     @XmlTransient

@@ -1,0 +1,42 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                template="/templates/template_administrador.xhtml">
+
+    <ui:define name="head">
+        <title>Registrar Servicios</title>
+    </ui:define>
+
+    <ui:define name="bodyContent">
+        <h:outputStylesheet name="css/parametros.css"/>
+
+        <h:form id="registroServiciosForm">
+            <p:fieldset legend="Registro de Servicios (RF009)" styleClass="my-fieldset">
+                <h:panelGroup styleClass="close-button">
+                    <p:commandButton icon="ui-icon-closethick" action="#{serviciosController.cerrarVista}" title="Cerrar" ajax="false" immediate="true"/>
+                </h:panelGroup>
+
+                <p:messages id="messages" closable="true" showDetail="true"/>
+
+                <p:panel header="Nuevo Servicio Técnico">
+                    <p:panelGrid columns="2" style="width:100%; max-width:650px;">
+                        <p:outputLabel for="nombreServicio" value="Nombre del Servicio *:" />
+                        <p:inputText id="nombreServicio" value="#{serviciosController.servicioSeleccionado.nombreServicio}" required="true" requiredMessage="El nombre del servicio es obligatorio" style="width:100%;"/>
+
+                        <p:outputLabel for="descripcion" value="Descripción *:" />
+                        <p:inputTextarea id="descripcion" value="#{serviciosController.servicioSeleccionado.descripcion}" required="true" requiredMessage="La descripción es obligatoria" rows="4" style="width:100%;"/>
+
+                        <p:outputLabel for="precio" value="Precio Base (COP):" />
+                        <p:inputNumber id="precio" value="#{serviciosController.servicioSeleccionado.precio}" decimalPlaces="0" minValue="0" style="width:100%;"/>
+                    </p:panelGrid>
+
+                    <div style="margin-top:12px;">
+                        <p:commandButton value="Guardar Servicio" icon="ui-icon-disk" action="#{serviciosController.registrarServicio}" update="@form"/>
+                    </div>
+                </p:panel>
+            </p:fieldset>
+        </h:form>
+    </ui:define>
+</ui:composition>

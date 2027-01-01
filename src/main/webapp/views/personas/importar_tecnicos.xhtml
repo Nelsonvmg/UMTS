@@ -6,18 +6,45 @@
                 template="/templates/template_administrador.xhtml">
 
     <ui:define name="head">
-        <title>Importar Tecnicos</title>
+        <title>Importar Técnicos</title>
     </ui:define>
 
     <ui:define name="bodyContent">
         <h:outputStylesheet name="css/parametros.css"/>
-        
-            <h:form enctype="multipart/form-data">
-        <p:messages showDetail="true" showSummary="false" />
-        <p:outputLabel for="fileUpload" value="Seleccionar archivo CSV:" /><br />
-        <p:fileUpload id="fileUpload" value="#{importarController.file}" mode="simple" skinSimple="true" /><br />
-        <p:commandButton value="Importar Datos" action="#{importarController.importarCSV}" ajax="false" />
-        
-    </h:form>
+
+        <h:form id="importarForm" enctype="multipart/form-data">
+            <p:fieldset legend="Importación Masiva de Técnicos (RF006)" styleClass="my-fieldset">
+                <h:panelGroup styleClass="close-button">
+                    <p:commandButton icon="ui-icon-closethick" action="#{importarController.cerrarVista}" title="Cerrar" ajax="false" immediate="true"/>
+                </h:panelGroup>
+
+                <p:messages id="importMsgs" showDetail="true" closable="true"/>
+
+                <p:panel header="Formato de Archivo (CSV o Excel .xlsx)">
+                    <p>Columnas esperadas en la primera fila (encabezado):
+                        <code>nombres, apellidos, tipo_documento, numero_documento, tipo_telefono, numero_telefono, estado, foto_url</code>
+                    </p>
+                    <p:commandButton value="Descargar Plantilla CSV" icon="ui-icon-arrowthick-1-s" ajax="false" style="margin-bottom:12px;">
+                        <p:fileDownload value="#{importarController.plantillaCsv}"/>
+                    </p:commandButton>
+                    <br/>
+                    <p:outputLabel for="fileUpload" value="Seleccionar archivo CSV o Excel (.xlsx): " />
+                    <p:fileUpload id="fileUpload" value="#{importarController.file}" mode="simple" skinSimple="true" allowTypes="/(\.|\/)(csv|xlsx|xls)$/"/>
+                    <br/><br/>
+                    <p:commandButton value="Importar Datos" icon="ui-icon-arrowthick-1-n" action="#{importarController.importarCSV}" ajax="false"/>
+                </p:panel>
+
+                <p:dataTable id="importadosTable" var="p" value="#{importarController.importadosRecientes}"
+                             rendered="#{not empty importarController.importadosRecientes}"
+                             style="margin-top:14px;">
+                    <f:facet name="header">Registros Importados en esta Sesión</f:facet>
+                    <p:column headerText="Nombres"><h:outputText value="#{p.nombres}"/></p:column>
+                    <p:column headerText="Apellidos"><h:outputText value="#{p.apellidos}"/></p:column>
+                    <p:column headerText="Documento"><h:outputText value="#{p.tipoDocumento} #{p.numeroDocumento}"/></p:column>
+                    <p:column headerText="Teléfono"><h:outputText value="#{p.numeroTelefono}"/></p:column>
+                    <p:column headerText="Estado"><h:outputText value="#{p.estado ? 'Activo' : 'Inactivo'}"/></p:column>
+                </p:dataTable>
+            </p:fieldset>
+        </h:form>
     </ui:define>
 </ui:composition>

@@ -5,26 +5,95 @@
                 xmlns:p="http://primefaces.org/ui"
                 template="/templates/template_administrador.xhtml">
 
-    <h:head>
-        <title>Consulta De *****</title>        
-    </h:head>
+    <ui:define name="head">
+        <title>Modificar Usuarios</title>
+    </ui:define>
+
     <ui:define name="bodyContent">
         <h:outputStylesheet name="css/parametros.css"/>
-        <h:form id="consultaUsuarios">
-            <p:fieldset legend="Consulta De ****" styleClass="cedulas-box">
-                <h:panelGroup styleClass="close-button" >
-                    <p:button outcome="/templates/template_administrador.xhtml" 
-                              title="Cerrar"
-                              icon="ui-icon-closethick"
-                              styleClass="email-form-submit">
-                    </p:button>
-                </h:panelGroup>
+        <p:growl id="growl" showDetail="true" life="4000"/>
 
-                <!-- Aquí comienza el nuevo código para mostrar la tabla de usuarios -->
-                
-                <!-- Finaliza el código nuevo -->
-
+        <h:form id="buscarEditarUsuarioForm">
+            <p:fieldset legend="Buscar Usuario a Modificar" styleClass="my-fieldset">
+                <p:inputText value="#{usuariosController.filtroBusqueda}" placeholder="Usuario, persona o rol..." style="width:280px; margin-right:8px;"/>
+                <p:commandButton value="Buscar" icon="ui-icon-search" action="#{usuariosController.buscarUsuarios}" update=":actualizarUsuariosForm:usuariosTable" style="margin-right:6px;"/>
+                <p:commandButton value="Limpiar" icon="ui-icon-refresh" action="#{usuariosController.limpiarBusqueda}" update=":buscarEditarUsuarioForm :actualizarUsuariosForm:usuariosTable"/>
             </p:fieldset>
         </h:form>
+
+        <h:form id="actualizarUsuariosForm">
+            <p:fieldset legend="Modificar Usuarios (RF003)" styleClass="cedulas-box">
+                <h:panelGroup styleClass="close-button">
+                    <p:commandButton icon="ui-icon-closethick" action="#{usuariosController.cerrarVista}" title="Cerrar" ajax="false" immediate="true"/>
+                </h:panelGroup>
+
+                <p:dataTable id="usuariosTable" var="usuario" value="#{usuariosController.listaUsuarios}"
+                             emptyMessage="No se encontraron usuarios"
+                             paginator="true" rows="10"
+                             styleClass="table-usuarios">
+                    <p:column headerText="ID" style="width:60px;">
+                        <h:outputText value="#{usuario.idUsuario}"/>
+                    </p:column>
+                    <p:column headerText="Usuario">
+                        <h:outputText value="#{usuario.username}"/>
+                    </p:column>
+                    <p:column headerText="Persona">
+                        <h:outputText value="#{usuariosController.obtenerNombrePersona(usuario)}"/>
+                    </p:column>
+                    <p:column headerText="Rol">
+                        <h:outputText value="#{usuariosController.obtenerNombreRol(usuario)}"/>
+                    </p:column>
+                    <p:column headerText="Estado" style="width:90px;">
+                        <h:outputText value="#{usuario.estado ? 'Activo' : 'Inactivo'}"/>
+                    </p:column>
+                    <p:column headerText="Acciones" style="width:120px;">
+                        <p:commandButton value="Editar" icon="ui-icon-pencil"
+                                         actionListener="#{usuariosController.prepararEdicion(usuario)}"
+                                         update=":editarUsuarioForm"
+                                         oncomplete="PF('editarUsuarioDialog').show()"/>
+                    </p:column>
+                </p:dataTable>
+            </p:fieldset>
+        </h:form>
+
+        <p:dialog header="Editar Usuario" widgetVar="editarUsuarioDialog" modal="true" resizable="false" dynamic="true" width="520">
+            <h:form id="editarUsuarioForm">
+                <p:messages id="editMsgs" closable="true" showDetail="true"/>
+                <p:panelGrid columns="2" style="width:100%;">
+                    <p:outputLabel for="editUsername" value="Usuario *:" />
+                    <p:inputText id="editUsername" value="#{usuariosController.usuarioSeleccionado.username}" required="true" style="width:100%;"/>
+
+                    <p:outputLabel for="editNewPass" value="Nueva contraseña (opcional):" />
+                    <p:password id="editNewPass" value="#{usuariosController.nuevoPassword}" style="width:100%;"/>
+
+                    <p:outputLabel for="editConfPass" value="Confirmar contraseña:" />
+                    <p:password id="editConfPass" value="#{usuariosController.confirmarPassword}" style="width:100%;"/>
+
+                    <p:outputLabel for="editRol" value="Rol:" />
+                    <p:selectOneMenu id="editRol" value="#{usuariosController.idRolSeleccionado}" style="width:100%;">
+                        <f:selectItem itemLabel="-- Seleccione un rol --" itemValue="#{null}" noSelectionOption="true"/>
+                        <f:selectItems value="#{usuariosController.listaRolesDisponibles}" var="r" itemLabel="#{r.nombreRol}" itemValue="#{r.idRol}"/>
+                    </p:selectOneMenu>
+
+                    <p:outputLabel for="editPersona" value="Persona asociada:" />
+                    <p:selectOneMenu id="editPersona" value="#{usuariosController.idPersonaSeleccionada}" style="width:100%;">
+                        <f:selectItem itemLabel="-- Sin asociar --" itemValue="#{null}" noSelectionOption="true"/>
+                        <f:selectItems value="#{usuariosController.listaPersonasDisponibles}" var="per" itemLabel="#{per.nombres} #{per.apellidos} (#{per.numeroDocumento})" itemValue="#{per.idCliente}"/>
+                    </p:selectOneMenu>
+
+                    <p:outputLabel for="editEstado" value="Activo:" />
+                    <p:selectBooleanCheckbox id="editEstado" value="#{usuariosController.usuarioSeleccionado.estado}"/>
+                </p:panelGrid>
+
+                <div style="margin-top:12px; text-align:right;">
+                    <p:commandButton value="Guardar Cambios" icon="ui-icon-disk"
+                                     action="#{usuariosController.actualizarUsuario}"
+                                     update=":actualizarUsuariosForm:usuariosTable :growl editMsgs"
+                                     oncomplete="if (!args.validationFailed) PF('editarUsuarioDialog').hide();"
+                                     style="margin-right:6px;"/>
+                    <p:commandButton value="Cancelar" type="button" onclick="PF('editarUsuarioDialog').hide();"/>
+                </div>
+            </h:form>
+        </p:dialog>
     </ui:define>
 </ui:composition>

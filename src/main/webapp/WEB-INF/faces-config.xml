@@ -116,6 +116,24 @@
             <to-view-id>/views/rutas/consultar_rutas.xhtml</to-view-id>
         </navigation-case>
         
+        <!-- Crud Servicios (RF009-RF012) -->
+        <navigation-case>
+            <from-outcome>registro_servicio</from-outcome>
+            <to-view-id>/views/servicios/registrar_servicios.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>consultar_servicio</from-outcome>
+            <to-view-id>/views/servicios/consultar_servicios.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>editar_servicio</from-outcome>
+            <to-view-id>/views/servicios/actualizar_servicios.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>deshabilitar_servicio</from-outcome>
+            <to-view-id>/views/servicios/deshabilitar_servicios.xhtml</to-view-id>
+        </navigation-case>
+
         <navigation-case>
             <from-outcome>consulta_cedulas</from-outcome>
             <to-view-id>/views/personas/consultar_personas.xhtml</to-view-id>

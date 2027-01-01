@@ -1,10 +1,11 @@
-
 package EJB;
 
 import Entity.UsuariosRoles;
+import java.util.List;
 import javax.ejb.Stateless;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
+import javax.persistence.TypedQuery;
 
 @Stateless
 public class UsuariosRolesFacade extends AbstractFacade<UsuariosRoles> implements UsuariosRolesFacadeLocal {
@@ -20,5 +21,30 @@ public class UsuariosRolesFacade extends AbstractFacade<UsuariosRoles> implement
     public UsuariosRolesFacade() {
         super(UsuariosRoles.class);
     }
-    
+
+    @Override
+    public List<UsuariosRoles> findByUsuario(Integer idUsuario) {
+        TypedQuery<UsuariosRoles> query = em.createQuery(
+                "SELECT ur FROM UsuariosRoles ur LEFT JOIN FETCH ur.idRol WHERE ur.idUsuario.idUsuario = :idUsuario",
+                UsuariosRoles.class);
+        query.setParameter("idUsuario", idUsuario);
+        return query.getResultList();
+    }
+
+    @Override
+    public void deleteByUsuario(Integer idUsuario) {
+        em.createQuery("DELETE FROM UsuariosRoles ur WHERE ur.idUsuario.idUsuario = :idUsuario")
+                .setParameter("idUsuario", idUsuario)
+                .executeUpdate();
+    }
+
+    @Override
+    public long countByRol(Integer idRol) {
+        Long count = em.createQuery(
+                "SELECT COUNT(ur) FROM UsuariosRoles ur WHERE ur.idRol.idRol = :idRol",
+                Long.class)
+                .setParameter("idRol", idRol)
+                .getSingleResult();
+        return count != null ? count : 0L;
+    }
 }

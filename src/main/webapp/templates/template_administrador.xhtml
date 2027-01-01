@@ -7,6 +7,7 @@
       xmlns:p="http://primefaces.org/ui">
 
     <h:head>        
+        <f:event type="preRenderView" listener="#{plantillaController.verificarSesionAdmin}" />
         <!-- Código para cerrar sesión -->
         <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
         <meta http-equiv="Pragma" content="no-cache" />
@@ -107,22 +108,28 @@
                         <p:submenu label="Maestro Usuarios">
                             <p:menuitem value="Registrar" outcome="registro_usuario" icon="ui-icon-disk" />
                             <p:menuitem value="Actualizar" outcome="editar_usuario" icon="ui-icon-pencil" />
-                            <p:menuitem value="Eliminar" outcome="eliminar_usuario" icon="ui-icon-trash" />
+                            <p:menuitem value="Deshabilitar" outcome="eliminar_usuario" icon="ui-icon-cancel" />
                             <p:menuitem value="Consultar" outcome="consultar_usuario" icon="ui-icon-search" />
                         </p:submenu>
                         <p:submenu label="Maestro Roles">
                             <p:menuitem value="Registrar" outcome="registro_rol" icon="ui-icon-disk" />
                             <p:menuitem value="Actualizar" outcome="editar_rol" icon="ui-icon-pencil" />
-                            <p:menuitem value="Eliminar" outcome="eliminar_rol" icon="ui-icon-trash" />
+                            <p:menuitem value="Eliminar / Deshabilitar" outcome="eliminar_rol" icon="ui-icon-trash" />
                             <p:menuitem value="Consultar" outcome="consultar_rol" icon="ui-icon-search" />
                         </p:submenu>
-                        <p:submenu label="Maestro Personas">
-                            <p:menuitem value="Registrar" outcome="registro_personas" icon="ui-icon-disksave" />
-                            <p:menuitem value="Actualizar" outcome="editar_personas" icon="ui-icon-pencil" />
-                            <p:menuitem value="Eliminar" outcome="eliminar_personas" icon="ui-icon-trash" />
-                            <p:menuitem value="Consultar" outcome="consultar_personas" icon="ui-icon-search" />
-                            <p:menuitem value="Importar Técnicos" outcome="importar_tecnicos" icon="ui-icon-search" />
-                            <p:menuitem value="Subir Fotos Técnicos" outcome="ficha_tecnicos" icon="ui-icon-search" />
+                        <p:submenu label="Maestro Servicios">
+                            <p:menuitem value="Registrar" outcome="registro_servicio" icon="ui-icon-disk" />
+                            <p:menuitem value="Actualizar" outcome="editar_servicio" icon="ui-icon-pencil" />
+                            <p:menuitem value="Deshabilitar" outcome="deshabilitar_servicio" icon="ui-icon-cancel" />
+                            <p:menuitem value="Consultar" outcome="consultar_servicio" icon="ui-icon-search" />
+                        </p:submenu>
+                        <p:submenu label="Maestro Personas y Técnicos">
+                            <p:menuitem value="Consultar Técnicos" outcome="consultar_Técnicos" icon="ui-icon-person" />
+                            <p:menuitem value="Importar Técnicos" outcome="importar_tecnicos" icon="ui-icon-arrowthick-1-n" />
+                            <p:menuitem value="Subir Fotos Técnicos" outcome="ficha_tecnicos" icon="ui-icon-image" />
+                            <p:menuitem value="Registrar Persona" outcome="registro_personas" icon="ui-icon-disk" />
+                            <p:menuitem value="Actualizar Persona" outcome="editar_personas" icon="ui-icon-pencil" />
+                            <p:menuitem value="Consultar Personas" outcome="consultar_personas" icon="ui-icon-search" />
                         </p:submenu>
                     </p:panelMenu>    
                 </h:form>
