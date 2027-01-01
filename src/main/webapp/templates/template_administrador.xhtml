@@ -223,10 +223,31 @@
                         stateful="false">
                         <p:submenu label="Gráficas" 
                                    styleClass="cierre-form-session">
-                            <p:menuitem value="Servicios Registrados" 
-                                        outcome="grafica_servicio" 
-                                        icon="ui-icon-contact"
-                                        styleClass="cierre-form-session"/>
+                            <p:menuitem value="Tarifas por Servicio"
+                                        outcome="grafica_servicio"
+                                        icon="ui-icon-tag">
+                                <f:param name="tipo" value="tarifas"/>
+                            </p:menuitem>
+                            <p:menuitem value="Demanda por Servicio"
+                                        outcome="grafica_servicio"
+                                        icon="ui-icon-cart">
+                                <f:param name="tipo" value="demanda"/>
+                            </p:menuitem>
+                            <p:menuitem value="Estado de Órdenes"
+                                        outcome="grafica_servicio"
+                                        icon="ui-icon-clock">
+                                <f:param name="tipo" value="estados"/>
+                            </p:menuitem>
+                            <p:menuitem value="Calificaciones"
+                                        outcome="grafica_servicio"
+                                        icon="ui-icon-star">
+                                <f:param name="tipo" value="calificaciones"/>
+                            </p:menuitem>
+                            <p:menuitem value="Usuarios por Rol"
+                                        outcome="grafica_servicio"
+                                        icon="ui-icon-person">
+                                <f:param name="tipo" value="usuarios"/>
+                            </p:menuitem>
                         </p:submenu>
                         <p:submenu label="Maestro Usuarios">
                             <p:menuitem value="Registrar" outcome="registro_usuario" icon="ui-icon-disk" />

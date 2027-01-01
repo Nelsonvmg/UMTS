@@ -5,43 +5,215 @@
                 xmlns:p="http://primefaces.org/ui"
                 template="/templates/template_administrador.xhtml">
 
+    <f:metadata>
+        <f:viewParam name="tipo" value="#{serviciosChartBean.tipoGrafica}"/>
+        <f:viewAction action="#{serviciosChartBean.cargarGraficaSeleccionada}"/>
+    </f:metadata>
+
     <ui:define name="head">
-        <title>Gráficas de Servicios</title>
+        <title>#{serviciosChartBean.tituloVista}</title>
     </ui:define>
 
     <ui:define name="bodyContent">
-        <h:outputStylesheet name="css/graficar.css"/>
-        <h:form id="graficar">
-            <p:fieldset legend="Estadísticas y Gráficas de Servicios" styleClass="grafica-box">
-                <h:panelGroup styleClass="close-button">
-                    <p:commandButton icon="ui-icon-closethick"
-                                     action="#{serviciosChartBean.cerrarVista}"
-                                     title="Cerrar"
-                                     ajax="false"
-                                     immediate="true"/>
-                </h:panelGroup>
+        <h:outputStylesheet name="css/parametros.css"/>
+        <style type="text/css">
+            .umts-chart-page {
+                max-width: 1020px;
+                margin: 20px auto 32px auto;
+                padding: 0 16px;
+            }
+            .umts-chart-card {
+                background: #ffffff;
+                border-radius: 12px;
+                box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+                overflow: hidden;
+                border: 1px solid rgba(148, 163, 184, 0.28);
+            }
+            .umts-chart-card__header {
+                background: linear-gradient(135deg, #1e293b 0%, #243b55 100%);
+                padding: 16px 24px;
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 16px;
+                border-bottom: 3px solid #06b6d4;
+            }
+            .umts-chart-card__eyebrow {
+                display: inline-block;
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 0.9px;
+                text-transform: uppercase;
+                color: #38bdf8;
+                margin-bottom: 4px;
+            }
+            .umts-chart-card__title {
+                margin: 0 0 4px 0;
+                font-size: 20px;
+                font-weight: 700;
+                color: #ffffff;
+            }
+            .umts-chart-card__subtitle {
+                margin: 0;
+                font-size: 13px;
+                color: #cbd5e1;
+            }
+            .umts-chart-card__body {
+                padding: 20px 24px 24px 24px;
+            }
+            .umts-kpi-strip {
+                display: flex;
+                gap: 14px;
+                flex-wrap: wrap;
+                margin-bottom: 18px;
+                align-items: stretch;
+            }
+            .umts-kpi-box {
+                flex: 1 1 180px;
+                background: #f8fafc;
+                border: 1px solid #e2e8f0;
+                border-left: 4px solid #06b6d4;
+                border-radius: 8px;
+                padding: 10px 14px;
+            }
+            .umts-kpi-box--blue {
+                border-left-color: #2563eb;
+            }
+            .umts-kpi-box--amber {
+                border-left-color: #f59e0b;
+            }
+            .umts-kpi-box__label {
+                display: block;
+                font-size: 12px;
+                color: #64748b;
+                font-weight: 600;
+            }
+            .umts-kpi-box__val {
+                display: block;
+                font-size: 18px;
+                font-weight: 700;
+                color: #0f172a;
+                margin-top: 2px;
+            }
+            .umts-chart-toolbar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 8px;
+                margin-bottom: 14px;
+            }
+            .umts-chart-tabs {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+            .umts-chart-tab {
+                display: inline-block;
+                padding: 6px 12px;
+                border-radius: 999px;
+                font-size: 12.5px;
+                font-weight: 600;
+                text-decoration: none;
+                background: #f1f5f9;
+                color: #334155;
+                border: 1px solid #cbd5e1;
+                transition: all 0.15s ease;
+            }
+            .umts-chart-tab:hover {
+                background: #e2e8f0;
+                color: #0f172a;
+            }
+            .umts-chart-tab--active {
+                background: #0284c7;
+                color: #ffffff !important;
+                border-color: #0284c7;
+            }
+            .umts-chart-canvas-wrap {
+                background: #ffffff;
+                border: 1px solid #e2e8f0;
+                border-radius: 10px;
+                padding: 16px 20px;
+                overflow: hidden;
+            }
+        </style>
 
-                <div style="margin-bottom: 12px;">
-                    <p:commandButton value="Actualizar Gráficas"
-                                     icon="ui-icon-refresh"
-                                     action="#{serviciosChartBean.cargarModelos}"
-                                     update="panelPrecio panelDemanda"/>
+        <div class="umts-chart-page">
+            <h:form id="graficar">
+                <div class="umts-chart-card">
+                    <div class="umts-chart-card__header">
+                        <div>
+                            <span class="umts-chart-card__eyebrow">Configuración Central · Analítica e Indicadores</span>
+                            <h2 class="umts-chart-card__title">#{serviciosChartBean.tituloVista}</h2>
+                            <p class="umts-chart-card__subtitle">#{serviciosChartBean.subtituloVista}</p>
+                        </div>
+                        <p:commandButton icon="ui-icon-closethick"
+                                         action="#{serviciosChartBean.cerrarVista}"
+                                         title="Cerrar y volver al panel"
+                                         ajax="false"
+                                         immediate="true"/>
+                    </div>
+
+                    <div class="umts-chart-card__body">
+                        <div class="umts-chart-toolbar">
+                            <div class="umts-chart-tabs">
+                                <h:link outcome="grafica_servicio" value="Tarifas"
+                                        styleClass="umts-chart-tab #{serviciosChartBean.tipoGrafica eq 'tarifas' ? 'umts-chart-tab--active' : ''}">
+                                    <f:param name="tipo" value="tarifas"/>
+                                </h:link>
+                                <h:link outcome="grafica_servicio" value="Demanda"
+                                        styleClass="umts-chart-tab #{serviciosChartBean.tipoGrafica eq 'demanda' ? 'umts-chart-tab--active' : ''}">
+                                    <f:param name="tipo" value="demanda"/>
+                                </h:link>
+                                <h:link outcome="grafica_servicio" value="Estado Órdenes"
+                                        styleClass="umts-chart-tab #{serviciosChartBean.tipoGrafica eq 'estados' ? 'umts-chart-tab--active' : ''}">
+                                    <f:param name="tipo" value="estados"/>
+                                </h:link>
+                                <h:link outcome="grafica_servicio" value="Calificaciones"
+                                        styleClass="umts-chart-tab #{serviciosChartBean.tipoGrafica eq 'calificaciones' ? 'umts-chart-tab--active' : ''}">
+                                    <f:param name="tipo" value="calificaciones"/>
+                                </h:link>
+                                <h:link outcome="grafica_servicio" value="Usuarios por Rol"
+                                        styleClass="umts-chart-tab #{serviciosChartBean.tipoGrafica eq 'usuarios' ? 'umts-chart-tab--active' : ''}">
+                                    <f:param name="tipo" value="usuarios"/>
+                                </h:link>
+                            </div>
+                            <p:commandButton value="Actualizar"
+                                             icon="ui-icon-refresh"
+                                             action="#{serviciosChartBean.cargarGraficaSeleccionada}"
+                                             update="@form"/>
+                        </div>
+
+                        <div class="umts-kpi-strip">
+                            <div class="umts-kpi-box">
+                                <span class="umts-kpi-box__label">#{serviciosChartBean.kpi1Label}</span>
+                                <span class="umts-kpi-box__val">#{serviciosChartBean.kpi1Valor}</span>
+                            </div>
+                            <div class="umts-kpi-box umts-kpi-box--blue">
+                                <span class="umts-kpi-box__label">#{serviciosChartBean.kpi2Label}</span>
+                                <span class="umts-kpi-box__val">#{serviciosChartBean.kpi2Valor}</span>
+                            </div>
+                            <div class="umts-kpi-box umts-kpi-box--amber">
+                                <span class="umts-kpi-box__label">#{serviciosChartBean.kpi3Label}</span>
+                                <span class="umts-kpi-box__val">#{serviciosChartBean.kpi3Valor}</span>
+                            </div>
+                        </div>
+
+                        <h:panelGroup id="panelGrafica" layout="block" styleClass="umts-chart-canvas-wrap">
+                            <p:chart type="bar"
+                                     model="#{serviciosChartBean.barModel}"
+                                     responsive="true"
+                                     rendered="#{serviciosChartBean.graficaBarras}"
+                                     style="width: 100%; height: 430px;"/>
+                            <p:chart type="pie"
+                                     model="#{serviciosChartBean.pieModel}"
+                                     responsive="true"
+                                     rendered="#{serviciosChartBean.graficaTorta}"
+                                     style="width: 100%; height: 430px;"/>
+                        </h:panelGroup>
+                    </div>
                 </div>
-
-                <h:panelGroup id="panelPrecio" layout="block" style="margin-bottom: 24px; background: #ffffff; padding: 14px 20px; border-radius: 8px; overflow: hidden;">
-                    <p:chart type="bar"
-                             model="#{serviciosChartBean.serviciosModel}"
-                             responsive="true"
-                             style="width: 100%; height: 420px;"/>
-                </h:panelGroup>
-
-                <h:panelGroup id="panelDemanda" layout="block" style="background: #ffffff; padding: 14px 20px; border-radius: 8px; overflow: hidden;">
-                    <p:chart type="bar"
-                             model="#{serviciosChartBean.solicitudesModel}"
-                             responsive="true"
-                             style="width: 100%; height: 380px;"/>
-                </h:panelGroup>
-            </p:fieldset>
-        </h:form>
+            </h:form>
+        </div>
     </ui:define>
 </ui:composition>
