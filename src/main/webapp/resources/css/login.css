@@ -29,7 +29,7 @@ html, body {
     max-width: 470px;
 }
 
-/* Pestaña superior "Iniciar Sesión" (forma clásica de fieldset, estilo oscuro moderno) */
+/* Pestaña superior "Iniciar Sesión" con estilo gris clásico manteniendo el icono actual */
 .login-legend {
     position: absolute;
     top: -19px;
@@ -39,28 +39,29 @@ html, body {
     align-items: center;
     gap: 8px;
     padding: 7px 18px;
-    background: #1b2c43;
-    border: 1px solid rgba(3, 233, 244, 0.55);
-    border-radius: 8px;
-    color: #ffffff;
+    background: linear-gradient(180deg, #f3f3f3 0%, #dcdcdc 52%, #c6c6c6 100%);
+    border: 1px solid #a8a8a8;
+    border-radius: 4px;
+    color: #2f2f2f;
     font-size: 1rem;
     font-weight: 700;
-    letter-spacing: 0.4px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 0 12px rgba(3, 233, 244, 0.22);
+    letter-spacing: 0.2px;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
 }
 
 .login-legend i {
-    color: #03e9f4;
+    color: #334155;
     font-size: 0.95rem;
 }
 
 .login-card {
     position: relative;
     width: 100%;
-    background: linear-gradient(180deg, rgba(36, 59, 85, 0.95) 0%, rgba(20, 30, 48, 0.98) 100%);
-    border: 1px solid rgba(3, 233, 244, 0.35);
-    border-radius: 12px;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.68), 0 0 22px rgba(3, 233, 244, 0.14);
+    background: #243b55;
+    border: 1px solid #a8a8a8;
+    border-radius: 10px;
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.6);
     overflow: hidden;
     padding: 46px 32px 26px;
 }
@@ -153,31 +154,32 @@ html, body {
     }
 }
 
-/* Botón cerrar en esquina superior derecha, sin superponerse a los campos */
+/* Botón cerrar con los colores celeste/gris de la imagen, sin superponerse a los campos */
 .login-close-link {
     position: absolute;
     top: 12px;
     right: 12px;
     z-index: 4;
-    width: 30px;
-    height: 30px;
-    border-radius: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    background: rgba(15, 24, 38, 0.55);
-    color: #cbd5e1;
+    width: 32px;
+    height: 28px;
+    border-radius: 4px;
+    border: 1px solid #7aa6c4;
+    background: linear-gradient(180deg, #dfeef7 0%, #b7d3e6 55%, #9ec1da 100%);
+    color: #1e3a52;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     font-size: 0.9rem;
+    box-shadow: 0 1px 6px rgba(158, 193, 218, 0.45);
     transition: all 0.22s ease;
 }
 
 .login-close-link:hover {
     background: #03e9f4;
     border-color: #03e9f4;
-    color: #141e30;
-    box-shadow: 0 0 12px rgba(3, 233, 244, 0.7);
+    color: #ffffff;
+    box-shadow: 0 0 8px #03e9f4, 0 0 20px rgba(3, 233, 244, 0.7);
 }
 
 /* Mensajes PrimeFaces */
@@ -260,7 +262,7 @@ html, body {
     color: #03e9f4;
 }
 
-/* Fila del botón Ingresar alineada con la columna derecha como el original */
+/* Fila del botón Ingresar con los colores gris clásico de la imagen */
 .login-submit-row {
     display: grid;
     grid-template-columns: 112px minmax(0, 1fr);
@@ -273,15 +275,15 @@ html, body {
 .login-card button.login-form-submit.ui-button {
     min-width: 145px;
     padding: 2px 14px !important;
-    border-radius: 6px !important;
-    background: transparent !important;
-    border: 2px solid #03e9f4 !important;
-    color: #03e9f4 !important;
+    border-radius: 5px !important;
+    background: linear-gradient(180deg, #f4f4f4 0%, #dcdcdc 55%, #c6c6c6 100%) !important;
+    border: 1px solid #a8a8a8 !important;
+    color: #333333 !important;
     font-size: 0.92rem !important;
     font-weight: 700 !important;
-    letter-spacing: 0.4px;
-    text-shadow: none !important;
-    box-shadow: none !important;
+    letter-spacing: 0.3px;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
     transition: all 0.25s ease !important;
 }
 
@@ -291,19 +293,21 @@ html, body {
 }
 
 .login-card button.login-form-submit.ui-button .ui-icon {
-    filter: brightness(0) saturate(100%) invert(82%) sepia(61%) saturate(2633%) hue-rotate(138deg) brightness(103%) contrast(98%);
+    filter: none !important;
 }
 
 .login-card button.login-form-submit.ui-button:hover,
 .login-card button.login-form-submit.ui-button.ui-state-hover {
     background: #03e9f4 !important;
-    color: #141e30 !important;
+    border-color: #03e9f4 !important;
+    color: #ffffff !important;
+    text-shadow: none !important;
     box-shadow: 0 0 8px #03e9f4, 0 0 24px rgba(3, 233, 244, 0.7) !important;
 }
 
 .login-card button.login-form-submit.ui-button:hover .ui-icon,
 .login-card button.login-form-submit.ui-button.ui-state-hover .ui-icon {
-    filter: brightness(0) saturate(100%) invert(10%) sepia(25%) saturate(1352%) hue-rotate(183deg) brightness(92%) contrast(96%);
+    filter: brightness(0) invert(1) !important;
 }
 
 /* Enlaces inferiores lado a lado como el login original */
