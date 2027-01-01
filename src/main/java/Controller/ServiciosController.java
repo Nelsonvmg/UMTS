@@ -46,12 +46,14 @@ public class ServiciosController implements Serializable {
             return;
         }
         String q = filtroBusqueda.trim().toLowerCase(Locale.ROOT);
+        String qNum = q.startsWith("#") ? q.substring(1) : q;
         List<Servicios> filtrados = new ArrayList<>();
         for (Servicios s : todos) {
+            String idTxt = s.getIdServicio() != null ? String.valueOf(s.getIdServicio()) : "";
             String nombre = s.getNombreServicio() != null ? s.getNombreServicio().toLowerCase(Locale.ROOT) : "";
             String desc = s.getDescripcion() != null ? s.getDescripcion().toLowerCase(Locale.ROOT) : "";
             String est = s.getEstado() != null ? s.getEstado().toLowerCase(Locale.ROOT) : "activo";
-            if (nombre.contains(q) || desc.contains(q) || est.contains(q)) {
+            if (idTxt.contains(qNum) || nombre.contains(q) || desc.contains(q) || est.contains(q)) {
                 filtrados.add(s);
             }
         }

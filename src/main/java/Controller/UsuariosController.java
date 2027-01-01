@@ -68,13 +68,19 @@ public class UsuariosController implements Serializable {
             return;
         }
         String q = filtroBusqueda.trim().toLowerCase(Locale.ROOT);
+        String qNum = q.startsWith("#") ? q.substring(1) : q;
         List<Usuarios> filtrados = new ArrayList<>();
         for (Usuarios u : todos) {
+            String idTxt = u.getIdUsuario() != null ? String.valueOf(u.getIdUsuario()) : "";
             String uname = u.getUsername() != null ? u.getUsername().toLowerCase(Locale.ROOT) : "";
             String persona = obtenerNombrePersona(u).toLowerCase(Locale.ROOT);
+            String doc = (u.getIdCliente() != null && u.getIdCliente().getNumeroDocumento() != null)
+                    ? u.getIdCliente().getNumeroDocumento().toLowerCase(Locale.ROOT) : "";
             String rol = obtenerNombreRol(u).toLowerCase(Locale.ROOT);
             String estadoTxt = Boolean.TRUE.equals(u.getEstado()) ? "activo" : "inactivo";
-            if (uname.contains(q) || persona.contains(q) || rol.contains(q) || estadoTxt.contains(q)) {
+            if (idTxt.equals(qNum) || idTxt.contains(qNum)
+                    || uname.contains(q) || persona.contains(q)
+                    || doc.contains(q) || rol.contains(q) || estadoTxt.contains(q)) {
                 filtrados.add(u);
             }
         }

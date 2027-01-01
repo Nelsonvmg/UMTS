@@ -54,11 +54,13 @@ public class RolController implements Serializable {
             return origen;
         }
         String q = filtroBusqueda.trim().toLowerCase(Locale.ROOT);
+        String qNum = q.startsWith("#") ? q.substring(1) : q;
         List<Roles> filtrados = new ArrayList<>();
         for (Roles r : origen) {
+            String idTxt = r.getIdRol() != null ? String.valueOf(r.getIdRol()) : "";
             String nombre = r.getNombreRol() != null ? r.getNombreRol().toLowerCase(Locale.ROOT) : "";
             String desc = r.getDescripcion() != null ? r.getDescripcion().toLowerCase(Locale.ROOT) : "";
-            if (nombre.contains(q) || desc.contains(q)) {
+            if (idTxt.contains(qNum) || nombre.contains(q) || desc.contains(q)) {
                 filtrados.add(r);
             }
         }

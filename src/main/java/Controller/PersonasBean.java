@@ -109,11 +109,13 @@ public class PersonasBean implements Serializable {
                 resultado.add(p);
                 continue;
             }
+            String idTxt = p.getIdCliente() != null ? String.valueOf(p.getIdCliente()) : "";
+            String qNum = q.startsWith("#") ? q.substring(1) : q;
             String nom = p.getNombres() != null ? p.getNombres().toLowerCase(Locale.ROOT) : "";
             String ape = p.getApellidos() != null ? p.getApellidos().toLowerCase(Locale.ROOT) : "";
             String doc = p.getNumeroDocumento() != null ? p.getNumeroDocumento().toLowerCase(Locale.ROOT) : "";
             String tel = p.getNumeroTelefono() != null ? p.getNumeroTelefono().toLowerCase(Locale.ROOT) : "";
-            if (nom.contains(q) || ape.contains(q) || doc.contains(q) || tel.contains(q) || rol.toLowerCase(Locale.ROOT).contains(q)) {
+            if (idTxt.contains(qNum) || nom.contains(q) || ape.contains(q) || doc.contains(q) || tel.contains(q) || rol.toLowerCase(Locale.ROOT).contains(q)) {
                 resultado.add(p);
             }
         }

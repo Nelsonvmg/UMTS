@@ -92,16 +92,18 @@ public class CalificacionesController implements Serializable {
             return;
         }
         String q = filtroBusqueda.trim().toLowerCase(Locale.ROOT);
+        String qNum = q.startsWith("#") ? q.substring(1) : q;
         List<FeedbackServicio> filtrados = new ArrayList<>();
         for (FeedbackServicio f : todasLasCalificaciones) {
+            String idTxt = f.getIdFeedback() != null ? String.valueOf(f.getIdFeedback()) : "";
             String servicio = obtenerNombreServicio(f).toLowerCase(Locale.ROOT);
             String cliente = obtenerNombreCliente(f).toLowerCase(Locale.ROOT);
             String comentario = f.getComentario() != null ? f.getComentario().toLowerCase(Locale.ROOT) : "";
             String calif = f.getCalificacion() != null ? String.valueOf(f.getCalificacion()) : "";
             String solId = (f.getIdSolicitud() != null && f.getIdSolicitud().getIdSolicitud() != null)
                     ? String.valueOf(f.getIdSolicitud().getIdSolicitud()) : "";
-            if (servicio.contains(q) || cliente.contains(q) || comentario.contains(q)
-                    || calif.equals(q) || solId.contains(q)) {
+            if (idTxt.contains(qNum) || servicio.contains(q) || cliente.contains(q) || comentario.contains(q)
+                    || calif.equals(qNum) || solId.contains(qNum)) {
                 filtrados.add(f);
             }
         }
