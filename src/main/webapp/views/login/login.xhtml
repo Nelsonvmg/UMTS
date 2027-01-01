@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Login</title>
+        <h:outputStylesheet name="css/login.css"/>
+    </h:head>
+    <h:body>
+        <p:growl id="msj"/>
+        <h:form>
+            <p:fieldset legend="Iniciar Sesión" styleClass="login-box">
+                <h:panelGroup styleClass="close-button" >
+                    <p:button outcome="/index.xhtml" 
+                              title="Cerrar"
+                              icon="ui-icon-closethick"
+                              styleClass="email-form-submit">
+                    </p:button>
+                </h:panelGroup>
+                <h:panelGrid columns="2">
+                    
+                    <p:outputLabel for="txtUser" 
+                                   value="Usuario"
+                                   styleClass="ui-widget-text"/>
+                    <p:inputText 
+                        id="txtUser" 
+                        required="true" 
+                        value="#{managedUsuario.usuario.username}"/>
+                    
+                    <p:outputLabel 
+                        for="txtPass" 
+                        value="Contraseña"
+                        styleClass="ui-widget-text"/>
+                    <p:password 
+                        id="txtPass" 
+                        required="true" 
+                        value="#{managedUsuario.usuario.password}"/>
+                    <div>
+                        <p:commandButton 
+                            action="#{managedUsuario.validar()}"
+                            value="Ingresar" 
+                            icon="ui-icon-key"                             
+                            update=":msj"
+                            styleClass="login-form-submit" />
+                    </div>
+
+                    <a href="#">                  
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>                        
+                        <h:link outcome="/views/404/404.xhtml" 
+                                value="¿Olvidaste tu contraseña?"                               
+                                style="text-decoration: none;
+                                padding: 5px 5px;
+                                font-size: 0.8em;
+                                color: #fef1ec;" /><!-- Falta enrutar a la vista corres´pondiente -->                            
+                        <h:link outcome="/views/404/404.xhtml"
+                                value="Regístrate"
+                                style="text-decoration: none;
+                                padding: 5px 5px;
+                                font-size: 0.8em;
+                                color: #fef1ec;" /><!-- Falta enrutar a la vista corres´pondiente -->
+                    </a>
+                </h:panelGrid>
+            </p:fieldset>
+        </h:form>
+    </h:body>
+</html>

@@ -1,0 +1,13 @@
+
+.ui-widget {
+    font-size: 14px !important;
+}
+
+.ui-layout-unit.ui-layout-center,
+.ui-layout-unit.ui-layout-center .ui-layout-unit-content {
+    background: linear-gradient(#141e30, #243b55) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+

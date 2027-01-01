@@ -1,0 +1,23 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                template="/templates/template_administrador.xhtml">
+
+    <ui:define name="head">
+        <title>Importar Tecnicos</title>
+    </ui:define>
+
+    <ui:define name="bodyContent">
+        <h:outputStylesheet name="css/parametros.css"/>
+        
+            <h:form enctype="multipart/form-data">
+        <p:messages showDetail="true" showSummary="false" />
+        <p:outputLabel for="fileUpload" value="Seleccionar archivo CSV:" /><br />
+        <p:fileUpload id="fileUpload" value="#{importarController.file}" mode="simple" skinSimple="true" /><br />
+        <p:commandButton value="Importar Datos" action="#{importarController.importarCSV}" ajax="false" />
+        
+    </h:form>
+    </ui:define>
+</ui:composition>

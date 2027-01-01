@@ -1,0 +1,36 @@
+/* Estilo para el fieldset del formulario */
+.my-fieldset {
+    margin: 10px 0;
+    padding: 15px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+/* Estilo para los labels del formulario */
+h:outputLabel {
+    display: block;
+    margin: 5px 0;
+    font-weight: bold;
+}
+
+/* Estilo para los input y textos del formulario */
+h:outputText, p:inputText {
+    width: 100%;
+    max-width: 400px; /* Ajusta según tus necesidades */
+    margin-bottom: 10px;
+}
+
+/* Estilo para el botón de búsqueda */
+p:commandButton {
+    display: block;
+    margin-top: 10px;
+}
+
+/* Estilo para reducir el tamaño de la imagen */
+p:graphicImage {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto; /* Centra la imagen */
+    max-height: 5px; /* Ajusta según tus necesidades */
+}

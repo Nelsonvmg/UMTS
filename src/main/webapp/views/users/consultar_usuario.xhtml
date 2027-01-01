@@ -1,0 +1,44 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                template="/templates/template_administrador.xhtml">
+
+    <h:head>
+        <title>Consulta De Usuarios</title>        
+    </h:head>
+    <ui:define name="bodyContent">
+        <h:outputStylesheet name="css/parametros.css"/>
+        <h:form id="consultaUsuarios">
+            <p:fieldset legend="Consulta De Usuarios" styleClass="cedulas-box">
+                <h:panelGroup styleClass="close-button" >
+                    <p:button outcome="/templates/template_administrador.xhtml" 
+                              title="Cerrar"
+                              icon="ui-icon-closethick"
+                              styleClass="email-form-submit">
+                    </p:button>
+                </h:panelGroup>
+
+                <!-- Aquí comienza el nuevo código para mostrar la tabla de usuarios -->
+                <p:dataTable var="usuario" value="#{usuariosController.listaUsuarios}"
+                             emptyMessage="No se encontraron usuarios"
+                             styleClass="table-usuarios">
+                    <p:column headerText="ID">
+                        #{usuario.idUsuario}
+                    </p:column>
+                    <p:column headerText="Usuario">
+                        #{usuario.username}
+                    </p:column>
+                    <p:column headerText="Password">
+                        #{usuario.password.replaceAll('.','*')}
+                    </p:column>
+
+                    <!-- Añadir más columnas según los atributos de Usuarios -->
+                </p:dataTable>
+                <!-- Finaliza el código nuevo -->
+
+            </p:fieldset>
+        </h:form>
+    </ui:define>
+</ui:composition>

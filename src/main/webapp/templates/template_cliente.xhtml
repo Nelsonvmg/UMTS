@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='UTF-8' ?> 
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <h:head>        
+        <!-- Código para cerrar sesión -->
+        <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+        <meta http-equiv="Pragma" content="no-cache" />
+        <meta http-equiv="Expires" content="0" />
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />        
+        <h:outputStylesheet name="css/template_administrador.css"/>  
+        <h:outputStylesheet name="css/index.css"/>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" type="text/css" />
+    </h:head>
+
+    <h:body>
+        <p:layout fullPage="true">
+
+            <p:layoutUnit 
+                position="north"
+                resizable="true"
+                size="140">
+                <div class="main-header__container">
+                    <h1 class="main-header__title">UM Technical Services</h1>
+                    <h:form >
+                        <p:commandButton action="#{menuController.cerrarSesion}"
+                                         icon="ui-icon-power" 
+                                         title="Cerrar Sesión" 
+                                         ajax="false"
+                                         styleClass="cierre-form-session" />
+                    </h:form>
+                </div>                
+            </p:layoutUnit>
+
+            <p:layoutUnit 
+                position="south" 
+                closable="true" 
+                resizable="true">
+                Inferior
+                <h:form id="pollform">
+                    <p:outputLabel value="Fecha: " />
+                    <p:outputLabel id="tiempo" value="#{serverTimeBean.time}"/>
+                    <p:poll 
+                        interval="1" listener="#{serverTimeBean.updateTime()}"                            
+                        update="tiempo"/>
+                </h:form>
+            </p:layoutUnit>
+
+            <p:layoutUnit 
+                position="east" 
+                resizable="true"
+                header="Componentes del Sistema" 
+                size="208">
+                <h:form id="informacionForm">
+                    <p:panelMenu style="width: 200px"
+                                 stateful="false"> 
+                        <p:submenu label="Fidelización - Pqrs" 
+                                   styleClass="cierre-form-session"
+                                   expanded="false">
+                            <p:menuitem value="Envío Masivo Email" 
+                                        outcome="email" 
+                                        icon="ui-icon-mail-closed"
+                                        styleClass="cierre-form-session"/>
+                        </p:submenu>                        
+                    </p:panelMenu>
+                </h:form>
+            </p:layoutUnit>
+
+
+            <p:layoutUnit 
+                position="west" 
+                resizable="true" 
+                header="Parámetros del Sistema" 
+                size="208">
+                <p:growl showDetail="true"/>
+                <h:form 
+                    id="menuFrm" 
+                    style="width: 800px;
+                    margin: 0 auto;">
+                    <p:panelMenu 
+                        style="width: 200px" 
+                        stateful="false">
+                        <p:submenu label="Consultar Cédulas" 
+                                   styleClass="cierre-form-session">
+                            <p:menuitem value="Consultar Cédulas" 
+                                        outcome="consulta_cedulas" 
+                                        icon="ui-icon-contact"
+                                        styleClass="cierre-form-session"/>
+                        </p:submenu>
+                        <p:submenu label="Maestro Usuarios">
+                            <p:menuitem value="Registrar" outcome="registro_usuario" icon="ui-icon-disk" />
+                            <p:menuitem value="Actualizar" outcome="editar_usuario" icon="ui-icon-pencil" />
+                            <p:menuitem value="Eliminar" outcome="eliminar_usuario" icon="ui-icon-trash" />
+                            <p:menuitem value="Consultar" outcome="consultar_usuario" icon="ui-icon-search" />
+                        </p:submenu>
+                        <p:submenu label="Maestro Roles">
+                            <p:menuitem value="Registrar" outcome="registro_rol" icon="ui-icon-disk" />
+                            <p:menuitem value="Actualizar" outcome="editar_rol" icon="ui-icon-pencil" />
+                            <p:menuitem value="Eliminar" outcome="eliminar_rol" icon="ui-icon-trash" />
+                            <p:menuitem value="Consultar" outcome="consultar_rol" icon="ui-icon-search" />
+                        </p:submenu>
+                        <p:submenu label="Maestro Personas">
+                            <p:menuitem value="Registrar" outcome="registro_personas" icon="ui-icon-disksave" />
+                            <p:menuitem value="Actualizar" outcome="editar_personas" icon="ui-icon-pencil" />
+                            <p:menuitem value="Eliminar" outcome="eliminar_personas" icon="ui-icon-trash" />
+                            <p:menuitem value="Consultar" outcome="consultar_personas" icon="ui-icon-search" />
+                            <p:menuitem value="Importar Técnicos" outcome="ficha_tecnicos" icon="ui-icon-search" />
+                            <p:menuitem value="Subir Fotos Técnicos" outcome="ficha_tecnicos" icon="ui-icon-search" />
+                        </p:submenu>
+                    </p:panelMenu>    
+                </h:form>
+            </p:layoutUnit>
+            <p:layoutUnit position="center" 
+                          style="
+                          background: linear-gradient(#141e30, #243b55) !important;">
+                <ui:insert name="bodyContent" />
+            </p:layoutUnit>
+        </p:layout>
+
+    </h:body>
+</html>

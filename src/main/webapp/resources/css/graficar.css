@@ -1,0 +1,62 @@
+/*Estilos para la vista del formulario de correos masivos*/
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    background: linear-gradient(#141e30, #243b55);
+}
+
+.grafica-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1000px;
+    padding: 60px;
+    transform: translate(-50%, -50%);
+    background: #243b55;
+    box-sizing: border-box;
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.6);
+    border-radius: 10px;
+}
+
+/*Inicio Brillo a botón*/
+.grafica-box a:hover {
+    background: #03e9f4;
+    color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 0 5px #03e9f4, 0 0 25px #03e9f4, 0 0 50px #03e9f4,
+        0 0 100px #03e9f4;
+}
+
+/*Brillo botón envíar*/
+.email-form-submit:hover {
+    background: #03e9f4;
+    color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 0 5px #03e9f4, 0 0 25px #03e9f4, 0 0 50px #03e9f4,
+        0 0 100px #03e9f4;
+}
+
+.custom-file-upload {
+    width: 100%; /* O cualquier otro tamaño que prefieras */
+}
+
+/*Botón de cierre*/
+.close-button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 5px;
+}
+
+.close-button-style {
+    font-weight: bold;
+    color: white;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+.ui-widget-text {    
+    color: #fef1ec;
+}

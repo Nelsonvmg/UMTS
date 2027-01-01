@@ -1,0 +1,171 @@
+/*Estilos para la vista del formulario de correos masivos*/
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(#141e30, #243b55);
+}
+.bold-text {
+    font-weight: 700; /* Esto aplicará la variante en negrita */
+}
+
+@font-face {
+    font-family: 'Poppins-Bold';
+    src: url('../css/email.css') format('truetype');
+}
+
+.emails-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 440px;
+    padding: 50px;
+    transform: translate(-50%, -50%);
+    background: #243b55;
+    box-sizing: border-box;
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.6);
+    border-radius: 10px;
+}
+
+/*Inicio Brillo a botón*/
+.emails-box a:hover {
+    background: #03e9f4;
+    color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 0 5px #03e9f4, 0 0 25px #03e9f4, 0 0 50px #03e9f4,
+        0 0 100px #03e9f4;
+}
+/*Fin Brillo a botón*/
+/*inicio Auto man*/
+/*.emails-box a span {
+    position: absolute;
+    display: block;
+}
+
+.emails-box a span:nth-child(1) {
+    top: 0;
+    left: -50%;
+    width: 50%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #03e9f4);
+    animation: btn-anim1 1s linear infinite;
+}
+
+@keyframes btn-anim1 {
+    0% {
+        left: -50%;
+    }
+    50%,
+    100% {
+        left: 50%;
+    }
+}
+
+.emails-box a span:nth-child(2) {
+    top: -50%;
+    right: 0;
+    width: 2px;
+    height: 50%;
+    background: linear-gradient(180deg, transparent, #03e9f4);
+    animation: btn-anim2 1s linear infinite;
+    animation-delay: 0.25s;
+}
+
+@keyframes btn-anim2 {
+    0% {
+        top: -50%;
+    }
+    50%,
+    100% {
+        top: 50%;
+    }
+}
+
+.emails-box a span:nth-child(3) {
+    bottom: 0;
+    right: -50%;
+    width: 50%;
+    height: 2px;
+    background: linear-gradient(270deg, transparent, #03e9f4);
+    animation: btn-anim3 1s linear infinite;
+    animation-delay: 0.5s;
+}
+
+@keyframes btn-anim3 {
+    0% {
+        right: -50%;
+    }
+    50%,
+    100% {
+        right: 50%;
+    }
+}
+
+.emails-box a span:nth-child(4) {
+    bottom: -50%;
+    left: 0;
+    width: 2px;
+    height: 50%;
+    background: linear-gradient(360deg, transparent, #03e9f4);
+    animation: btn-anim4 1s linear infinite;
+    animation-delay: 0.75s;
+}
+
+@keyframes btn-anim4 {
+    0% {
+        bottom: -40%;
+    }
+    50%,
+    100% {
+        bottom: 54%;
+    }
+}*/
+/*fin Auto man*/
+
+/*Brillo botón envíar*/
+.email-form-submit:hover {
+    background: #03e9f4;
+    color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 0 5px #03e9f4, 0 0 25px #03e9f4, 0 0 50px #03e9f4,
+        0 0 100px #03e9f4;
+}
+
+.custom-file-upload {
+    width: 100%; /* O cualquier otro tamaño que prefieras */
+}
+
+/*Botón de cierre*/
+.close-button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 5px;
+}
+
+.close-button-style {
+    font-weight: bold;
+    color: white;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+.ui-widget-text {    
+    color: #fef1ec;
+}
+
+.ui-fileupload-filename {
+    display: inline-block !important; /* Asegura que se muestre en una línea */
+    white-space: nowrap !important;   /* Evita que el texto se envuelva */
+    vertical-align: middle !important; /* Alinea verticalmente en caso de ser necesario */
+    height: auto !important;           /* Asegura que el contenedor tenga la altura correcta */
+    line-height: normal !important;    /* Normaliza el interlineado */
+    transform: none !important;        /* Anula cualquier transformación aplicada */
+    writing-mode: horizontal-tb !important; /* Fuerza el modo de escritura horizontal */
+    direction: ltr !important;         /* Asegura que el texto se muestre de izquierda a derecha */
+}
+
+
+
+

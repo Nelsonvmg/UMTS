@@ -1,0 +1,66 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                template="/templates/template_administrador.xhtml">
+
+    <h:head>
+        <title>Deshabilitar Roles</title>        
+    </h:head>
+    <ui:define name="bodyContent">
+        <h:outputStylesheet name="css/parametros.css"/>
+
+        <!-- Formulario para buscar rol -->
+        <h:form id="formBuscarol"> 
+            <p:fieldset legend="Buscar Rol" styleClass="my-fieldset">
+                <p:inputText placeholder="Rol"/>
+                <p:commandButton value="Buscar" action="#" update="DeshabilitarRoles"/>
+            </p:fieldset>
+        </h:form>
+
+        <!-- Formulario para listar Roles --> 
+        <h:form id="DeshabilitarRoles">
+            <p:fieldset legend="Deshabilitar Roles" styleClass="consultar-roles-fieldset">
+
+                <!-- Botón para cerrar o volver -->
+                <h:panelGroup styleClass="close-button">
+                    <p:commandButton icon="ui-icon-closethick" action="#{rolController.cerrarVista}" title="Cerrar" ajax="false"/>
+                </h:panelGroup>
+
+                <!-- Tabla para listar roles -->
+                <p:dataTable id="rolesTable" var="rol" value="#{rolController.listaRolesActivos}" 
+                             emptyMessage="No se encontraron roles"
+                             styleClass="table-roles">
+                    <p:column headerText="Nombre del Rol">
+                        #{rol.nombreRol}
+                    </p:column>
+                    <p:column headerText="Descripción del Rol">
+                        #{rol.descripcion}
+                    </p:column>
+                    <p:column headerText="Estado del Rol">
+                        #{rol.estado ? 'Activo' : 'Inactivo'}
+                    </p:column>
+                    <p:column headerText="Acciones">
+                        <p:commandButton value="Eliminar" 
+                                         actionListener="#{rolController.prepararEliminacion(rol)}"
+                                         oncomplete="PF('confirmDialog').show();"
+                                         rendered="#{rol.estado}" />
+
+                    </p:column>
+                </p:dataTable>
+                <!-- ConfirmDialog para la eliminación -->
+                <p:confirmDialog id="confirmDialog" message="¿Está seguro que desea eliminar este rol?"
+                                 header="Confirmación" severity="alert" widgetVar="confirmDialog">
+                    <p:commandButton value="Sí" oncomplete="PF('confirmDialog').hide()" 
+                                     action="#{rolController.eliminarRolLogicoConfirmado()}" 
+                                     update=":DeshabilitarRoles:rolesTable :DeshabilitarRoles:messages"/>
+                    <p:commandButton value="No" type="button" onclick="PF('confirmDialog').hide()" />
+                </p:confirmDialog>
+
+                <!-- Growl para mensajes -->
+                <p:growl id="messages" showDetail="true" />
+            </p:fieldset>
+        </h:form>
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,46 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                template="/templates/template_administrador.xhtml">
+
+    <h:head>
+        <title>Registro De Usuarios</title>        
+    </h:head>
+    <ui:define name="bodyContent">
+        <h:outputStylesheet name="css/parametros.css"/>
+        <h:form id="registroUsuariosForm">
+            <p:fieldset legend="Registro De Usuarios" styleClass="my-fieldset">
+
+                <!-- Botón para cerrar o volver -->
+                <h:panelGroup styleClass="close-button">
+                    <p:commandButton icon="ui-icon-closethick" action="#{rolController.cerrarVista}" title="Cerrar" ajax="false" immediate="true"/>
+                </h:panelGroup>
+
+                <!-- Componente para mostrar mensajes -->
+                <p:messages id="messages" closable="true" showDetail="true" />
+
+                <!-- Formulario crear un nuevo usuario -->
+                <p:panel header="Crear Usuario">
+                    <p:messages id="messagesCreateUser" closable="true" showDetail="true" />
+
+                    <!-- Campos de usuario -->
+                    <p:panelGrid columns="2">
+                        <p:outputLabel value="Nombre de usuario:" />
+                        <p:inputText value="#{usuariosController.usuarioSeleccionado.username}" />
+
+                        <p:outputLabel value="Contraseña:" />
+                        <p:password value="#{usuariosController.usuarioSeleccionado.password}" />
+
+                        <p:outputLabel value="Confirmar Contraseña:" />
+                        <p:password value="#{usuariosController.confirmarPassword}" />
+                    </p:panelGrid>
+
+                    <!-- Botones de acción -->
+                    <p:commandButton value="Crear Usuario" action="#{usuariosController.crearUsuario}" update="messagesCreateUser" process="@form" immediate="false"/>
+                </p:panel>
+            </p:fieldset>
+        </h:form>
+    </ui:define>
+</ui:composition>

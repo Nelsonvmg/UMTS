@@ -1,0 +1,12 @@
+.git/
+.gitignore
+.env*
+src/
+target/
+README.md
+pom.xml
+nb-configuration.xml
+faces-config.NavData
+tomee/logs/*
+tomee/temp/*
+tomee/work/*

@@ -1,0 +1,81 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                template="/templates/template_administrador.xhtml"
+                xmlns:c="http://xmlns.jcp.org/jsp/jstl/core">
+
+    <ui:define name="head">
+        <title>Actualizar Personas</title>
+    </ui:define>
+
+    <ui:define name="bodyContent">
+        <h:outputStylesheet name="css/parametros.css"/>
+        <h:form id="form">
+            <p:fieldset legend="Actualizar Personas" styleClass="my-fieldset">
+                <p:dataTable var="persona" value="#{personasBean.personasList}" id="personasTable"
+                             emptyMessage="No se encontraron registros" 
+                             paginator="true" rows="10" 
+                             paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,15"> <!-- Agregar filteredValue -->
+
+                    <p:column headerText="Nombres">
+                        <p:cellEditor>
+                            <f:facet name="output"><h:outputText value="#{persona.nombres}" /></f:facet>    
+                            <f:facet name="input"><h:inputText value="#{persona.nombres}" style="width:100%" /></f:facet>
+                        </p:cellEditor>    
+                    </p:column>
+                    <p:column headerText="Apellidos">
+                        <p:cellEditor>
+                            <f:facet name="output"><h:outputText value="#{persona.apellidos}" /></f:facet>
+                            <f:facet name="input"><h:inputText value="#{persona.apellidos}" style="width:100%" /></f:facet>
+                        </p:cellEditor>
+                    </p:column>    
+                    <p:column headerText="Número de Documento">
+                        <p:cellEditor>    
+                            <f:facet name="output"><h:outputText value="#{persona.numeroDocumento}" /></f:facet>
+                            <f:facet name="input"><h:inputText value="#{persona.numeroDocumento}" style="width:100%" /></f:facet>
+                        </p:cellEditor>        
+                    </p:column>
+                    <p:column headerText="Clase de Documento">
+                        <p:cellEditor>    
+                            <f:facet name="output"><h:outputText value="#{persona.tipoDocumento}" /></f:facet>
+                            <f:facet name="input"><h:inputText value="#{persona.tipoDocumento}" style="width:100%" /></f:facet>
+                        </p:cellEditor>  
+                    </p:column>
+                    <p:column headerText="Clase de Telefono">
+                        <p:cellEditor>    
+                            <f:facet name="output"><h:outputText value="#{persona.tipoTelefono}" /></f:facet>
+                            <f:facet name="input"><h:inputText value="#{persona.tipoTelefono}" style="width:100%" /></f:facet>
+                        </p:cellEditor>
+                    </p:column>
+                    <p:column headerText="Número de Telefono">
+                        <p:cellEditor>    
+                            <f:facet name="output"><h:outputText value="#{persona.numeroTelefono}" /></f:facet>
+                            <f:facet name="input"><h:inputText value="#{persona.numeroTelefono}" style="width:100%" /></f:facet>
+                        </p:cellEditor>    
+                    </p:column>
+                    <p:column headerText="Enlace Foto">
+                        <p:cellEditor>    
+                            <f:facet name="output"><h:outputText value="#{persona.fotoUrl}" /></f:facet>
+                            <f:facet name="input"><h:inputText value="#{persona.fotoUrl}" style="width:100%" /></f:facet>
+                        </p:cellEditor> 
+                    </p:column>
+                    <p:column headerText="Fotografía">
+                        <p:graphicImage value="#{persona.fotoUrl}" style="width: 50px; height: 50px;" />
+                    </p:column>
+                    <p:column headerText="Editar">
+                        <p:commandButton value="  " icon="ui-icon-pencil"
+                                         onclick="PF('personasTableWV').showRowEditors(#{personasTable.rowIndex});return false;"/>
+                        <p:commandButton value="  " icon="ui-icon-disk"
+                                         onclick="PF();return false;"/>
+                    </p:column>
+                    <!-- Continúa con las columnas restantes -->
+                </p:dataTable>
+
+
+            </p:fieldset>
+        </h:form>
+    </ui:define>
+</ui:composition>

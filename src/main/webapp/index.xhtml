@@ -1,0 +1,255 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+
+    <head>
+        <title>UM Technical Services-Inicio</title>
+        <link rel="stylesheet" href="resources/css/index.css" type="text/css" /> 
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" type="text/css" />
+    </head>
+
+    <h:body>
+        <header class="main-header">
+            <div class="main-header__container">
+                <h1 class="main-header__title">UM Technical Services</h1>
+
+                <span class="icon-menu" id="btn-menu"><i class="fas fa-bars"></i></span>
+
+                <nav class="main-nav" id="main-nav">
+                    <ul class="menu">
+                        <li class="menu__item user-menu">
+                            <a href="https://api.whatsapp.com/send?phone=573133966943" 
+                               target="_blank" 
+                               class="main-header__link">
+                                <i class="fas fa-phone-alt" 
+                                   style="font-size: 30px;
+                                   margin-right: 10px;">                                       
+                                </i>CONTÁCTENOS
+                            </a>
+                        </li>
+
+                        <li class="menu__item user-menu">
+                            <h:link 
+                                outcome="views/login/login.xhtml" 
+                                class="main-header__link">
+                                <span class="icon-span">
+                                    <i class="fas fa-wrench" 
+                                       style="font-size: 30px;
+                                       margin-right: 10px;">
+                                    </i>
+                                </span>
+                                SOLICITA TU SERVICIO TÉCNICO
+                            </h:link>
+                        </li>
+
+                        <li class="menu__item user-menu">
+                            <a href="javascript:void(0);" 
+                               class="main-header__link" 
+                               onclick="scriptRegistro()">
+                                <i class="fas fa-user-plus" 
+                                   style="font-size: 30px;
+                                   margin-right: 10px;">                                       
+                                </i>REGÍSTRATE
+                            </a>
+                        </li>
+
+                        <li class="menu__item user-menu">
+                            <h:link 
+                                outcome="views/login/login.xhtml" 
+                                class="main-header__link">
+                                <span class="icon-span">
+                                    <i class="fas fa-user" 
+                                       style="font-size: 30px;
+                                       margin-right: 10px;">
+                                    </i>
+                                </span>
+                                SESIÓN
+                            </h:link>
+                        </li>
+                    </ul>
+                </nav>
+            </div>         
+        </header>
+
+        <div class="popup" id="myPopup">
+            <h:form>
+                <h:outputLabel for="Usuario" value="Usuario:" />
+                <p:inputText id="Usuario" required="true" value="#{loginBean.usuario}" />
+                <h:outputLabel for="Password" value="Contraseña:" />
+                <p:password id="Password" required="true" value="#{loginBean.password}" />
+                <p:commandButton value="Iniciar sesión" action="#{loginBean.iniciarSesion}" />
+                <p:commandButton value="Cerrar" onclick="closePopup()" type="button" />
+            </h:form>
+        </div>
+
+        <a href="https://api.whatsapp.com/send?phone=573133966943" 
+           target="_blank" 
+           class="main-header__link">
+            <i class="fab fa-whatsapp whatsapp-icon">
+                    
+                </i>
+        </a>
+
+        <!-- Slider (puedes usar p:carousel o implementar tu propia lógica) -->
+        <div class="container-slider">
+            <div class="slider" id="slider">
+                <div class="slider__section">
+                    <img src="https://i.postimg.cc/h4QZbttZ/14.jpg" 
+                         alt="" 
+                         class="slider__img" />
+                    <div class="slider__content">
+                        <h2 class="slider__title">Diagnóstico Integral de Impresoras</h2>
+                        <p class="slider__txt">Detectamos cada detalle.</p>
+                        <br></br>
+                        <h:link outcome="views/login/login.xhtml" 
+                                value="Contáctenos"
+                                class="main-header__link" 
+                                style="font-size: 30px;
+                                border: 2px solid #03e9f4;
+                                padding: 5px;
+                                display: inline-block;" />
+                    </div>
+                </div>
+                <div class="slider__section">
+                    <img src="https://i.postimg.cc/7YgBdt7g/15.jpg" 
+                         alt="" 
+                         class="slider__img" />
+                    <div class="slider__content">
+                        <h2 class="slider__title">Mantenimiento Preventivo</h2>
+                        <p class="slider__txt">Previniendo hoy, aseguramos mañana.</p>
+                        <br></br>
+                        <h:link outcome="views/login/login.xhtml" value="Contáctenos"
+                                class="main-header__link" 
+                                style="font-size: 30px;
+                                border: 2px solid #03e9f4;
+                                padding: 5px;
+                                display: inline-block;" />
+                    </div>
+                </div>
+                <div class="slider__section">
+                    <img src="https://i.postimg.cc/BbFhqMzf/16.jpg" 
+                         alt="" 
+                         class="slider__img" />
+                    <div class="slider__content">
+                        <h2 class="slider__title">Actualización y Optimización de Hardware y Software</h2>
+                        <p class="slider__txt">Evolucionando tu equipo al siguiente nivel.</p>
+                        <br></br>
+                        <h:link outcome="views/login/login.xhtml" value="Contáctenos"
+                                class="main-header__link" 
+                                style="font-size: 30px;
+                                border: 2px solid #03e9f4;
+                                padding: 5px;
+                                display: inline-block;" />
+                    </div>
+                </div>
+                <div class="slider__section">
+                    <img src="https://i.postimg.cc/3JMSLQy8/17.jpg" 
+                         alt="" 
+                         class="slider__img" />
+                    <div class="slider__content">
+                        <h2 class="slider__title">Servicio a Domicilio</h2>
+                        <p class="slider__txt">La solución técnica, sin salir de casa.</p>
+                        <br></br>
+                        <h:link outcome="views/login/login.xhtml" value="Contáctenos"
+                                class="main-header__link" 
+                                style="font-size: 30px;
+                                border: 2px solid #03e9f4;
+                                padding: 5px;
+                                display: inline-block;" />
+                    </div>
+                </div>
+            </div>
+            <div class="slider__btn slider__btn--right" id="btn-right">&#62;</div>
+            <div class="slider__btn slider__btn--left" id="btn-left">&#60;</div>
+        </div>       
+        <!-- Slider (puedes usar p:carousel o implementar tu propia lógica) -->
+
+
+        <footer class="main-footer">
+            <div class="footer__section">
+                <h2 class="footer__title">Acerca de Nosotros</h2>
+                <p class="footer__txt">En UM Technical Services, somos 
+                    especialistas en el mantenimiento y reparación de 
+                    impresoras. Con un equipo de profesionales altamente 
+                    capacitados, estamos dedicados a garantizar que cada 
+                    equipo que llega a nuestras manos funcione a su máximo 
+                    potencial. A través de los años, hemos consolidado nuestra 
+                    reputación gracias al compromiso, la eficiencia y la pasión 
+                    con la que abordamos cada proyecto
+                </p>
+                <h2 class="footer__title">Contactenos</h2>
+                <a href="https://api.whatsapp.com/send?phone=573133966943" 
+                   target="_blank" 
+                   class="footer__txt"
+                   style="text-decoration: none;
+                   color: blue;">
+                    <i class="fab fa-whatsapp" 
+                       style="margin-right: 5px;">                           
+                    </i>
+                    Telefono: +57 313 396 6943
+                </a>
+                <p class="footer__txt">Email: dimetrix1883@hotmail.com</p>
+            </div>
+            <div class="footer__section">
+                <h2 class="footer__title">Ubicación</h2>
+                <p class="footer__txt">Diagonal 45 Sur # 20 - 36, Bogotá, Colombia</p>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3977.1115494213964!2d-74.12771332616437!3d4.573977242745476!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f9f3343ecfacd%3A0xf19f36a5bd99003a!2sDg.%2045%20Sur%20%2320-36%2C%20Bogot%C3%A1!5e0!3m2!1ses-419!2sco!4v1698957167928!5m2!1ses-419!2sco" 
+                        width="350" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="footer__section">
+                <h2 class="footer__title">Misión</h2>
+                <p class="footer__txt">Proporcionar soluciones técnicas de alta 
+                    calidad para el mantenimiento y reparación de impresoras, 
+                    superando las expectativas de nuestros clientes y contribuyendo 
+                    al óptimo desempeño de sus equipos, garantizando la continuidad
+                    de sus operaciones.
+                </p>
+                <h2 class="footer__title">Visión</h2>
+                <p class="footer__txt">Ser reconocidos como líderes en el mercado
+                    de mantenimiento y reparación de impresoras, expandiendo 
+                    nuestra red de servicios a nivel nacional y posicionándonos 
+                    como la primera elección para clientes que buscan soluciones 
+                    duraderas y confiables..
+                </p>
+            </div>
+            <div class="footer__section">
+                <h2 class="footer__title">Valores:</h2>
+                <p class="footer__txt">Integridad: Actuamos con honestidad y 
+                    transparencia, construyendo relaciones de confianza con 
+                    nuestros clientes y colaboradores.
+                </p>
+                <p class="footer__txt">Compromiso: Nos dedicamos a ofrecer 
+                    soluciones rápidas y efectivas, entendiendo la importancia 
+                    de cada equipo para nuestros clientes.
+                </p>
+                <p class="footer__txt">Innovación: Estamos en constante búsqueda
+                    de las últimas tecnologías y mejores prácticas para garantizar
+                    un servicio de vanguardia.
+                </p>
+                <p class="footer__txt">Calidad: Nos esforzamos por brindar un 
+                    trabajo que cumpla con los más altos estándares de excelencia.
+                </p>
+            </div>
+            <p class="copy">© 2023 UM Technical Services. Todos los derechos 
+                reservados| Design by Nelsonvmg
+            </p>
+        </footer>
+
+
+        <script type="text/javascript">
+            function openPopup() {
+                document.getElementById('myPopup').style.display = 'block';
+            }
+            function closePopup() {
+                document.getElementById('myPopup').style.display = 'none';
+            }
+        </script>
+
+
+        <script type="text/javascript" src="resources/js/popup_registro.js"></script>
+        <script type="text/javascript" src="resources/js/slider.js"></script>
+
+
+    </h:body>
+</html>

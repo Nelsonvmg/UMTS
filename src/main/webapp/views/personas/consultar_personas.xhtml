@@ -1,0 +1,66 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                template="/templates/template_administrador.xhtml">
+
+    <ui:define name="head">
+        <title>Consultar Personas</title>
+    </ui:define>
+
+    <ui:define name="bodyContent">
+        <h:outputStylesheet name="css/parametros.css"/>
+        <!-- Formulario para buscar técnico -->
+        <h:form id="formBuscarPersona">
+            <p:fieldset legend="Buscar Técnico" styleClass="my-fieldset">
+                <p:inputText placeholder="Nombres, Apellidos o Número de Documento"/>
+                <p:commandButton value="Buscar" action="#" update="panelPersona"/>
+            </p:fieldset>
+        </h:form>
+
+        <!-- Formulario para listar personas -->
+        <h:form id="panelPersona">
+            <p:fieldset legend="Consultar Personas" styleClass="my-fieldset">
+                <p:dataTable var="persona" value="#{personasBean.personasList}" id="personasTable"
+                             emptyMessage="No se encontraron registros" 
+                             paginator="true" rows="10" 
+                             paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,15">
+                    <p:column headerText="Nombres">
+                        #{persona.nombres}
+                    </p:column>
+                    <p:column headerText="Apellidos">
+                        #{persona.apellidos}
+                    </p:column>
+                    <p:column headerText="Correo Electronico">
+                        #{persona.correoPrincipal}
+                    </p:column>
+                    <p:column headerText="Clase de Documento">
+                        #{persona.tipoDocumento}
+                    </p:column>
+                    <p:column headerText="Número de Documento">
+                        #{persona.numeroDocumento}
+                    </p:column>
+                    <p:column headerText="Clase de Telefono">
+                        #{persona.tipoTelefono}
+                    </p:column>
+                    <p:column headerText="Número de Telefono">
+                        #{persona.numeroTelefono}
+                    </p:column>
+                    <p:column headerText="Url Fotografia">
+                        #{persona.fotoUrl}
+                    </p:column>                    
+                    <p:column headerText="Estado">
+                        #{persona.estado ? 'Activo' : 'Inactivo'}
+                    </p:column>  
+                    <p:column headerText="Fotografía">
+                        <p:graphicImage value="#{persona.fotoUrl}" style="width: 50px; height: 50px;" />
+                    </p:column>
+                </p:dataTable>
+
+                <p:commandButton value="Subir y Registrar" action="#{personasBean.registrarPersona}" ajax="false"/>
+            </p:fieldset>
+        </h:form>
+    </ui:define>
+</ui:composition>

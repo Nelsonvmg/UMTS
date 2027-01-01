@@ -1,0 +1,125 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                template="/templates/template_administrador.xhtml">
+
+    <h:head>
+        <title>Emails</title>        
+    </h:head>
+
+    <ui:define name="bodyContent">        
+        <h:outputStylesheet name="css/email.css"/>
+        <h:form id="emailForm">
+            <p:fieldset legend="Formulario de Emails" styleClass="emails-box">
+                <h:panelGroup styleClass="close-button" >
+                    <p:button outcome="/templates/template_administrador.xhtml" 
+                              title="Cerrar"
+                              icon="ui-icon-closethick"
+                              styleClass="email-form-submit">
+                    </p:button>
+                </h:panelGroup>
+                <h:panelGrid columns="2">
+                    <div>
+                        <p:message for="from" style="color:red"/>
+                        <p:outputLabel for="from"
+                                       value="DE: "
+                                       styleClass="ui-widget-text"/>
+                        <p:inputText
+                            id="from"
+                            required="true" 
+                            value="#{emailJSFManagedBean.from}"
+                            validator="#{emailJSFManagedBean.validateEmail}"
+                            size="50" /> 
+                    </div>
+                    <div>
+                        <p:message for="to" style="color:red"/>
+                        <p:outputLabel for="to" 
+                                       value="PARA: "
+                                       styleClass="ui-widget-text"/>
+                        <p:inputText 
+                            id="to"
+                            required="true"
+                            value="#{emailJSFManagedBean.to}"                                    
+                            validator="#{emailJSFManagedBean.validateEmail}"
+                            size="50" />                           
+                    </div>
+                    <div>
+                        <p:message for="subject" style="color:red"/>
+                        <p:outputLabel for="subject"
+                                       value="ASUNTO:"
+                                       styleClass="ui-widget-text"/>
+                        <p:inputText 
+                            id="subject"
+                            required="true" 
+                            value="#{emailJSFManagedBean.subject}"
+                            validatorMessage="Requiere el Asunto"
+                            size="50" />
+                    </div> 
+                    <div>
+                        <p:message for="from" style="color:red"/>
+                        <p:outputLabel value="MENSAJE: "
+                                       styleClass="ui-widget-text" />
+                        <p:inputTextarea id="descr" 
+                                         cols="50"                                     
+                                         value="#{emailJSFManagedBean.descr}"                                     
+                                         styleClass="custom-file-upload" />                    
+                    </div>
+                    <p:message for="from" style="color:red"/>
+                    <p:outputLabel value="ARCHIVO: " 
+                                   style="display: block;
+                                   margin: auto;"
+                                   styleClass="ui-widget-text"/>
+                    <p:fileUpload value="#{emailJSFManagedBean.uploadedFile}" 
+                                  mode="advanced" 
+                                  auto="false" 
+                                  sizeLimit="50000000" 
+                                  listener="#{emailJSFManagedBean.handleFileUpload}"
+                                  update="messages fileName"
+                                  label="Seleccionar"
+                                  uploadLabel="Subir"
+                                  cancelLabel="Cancelar"
+                                  styleClass="email-form-submit">                        
+                    </p:fileUpload>
+
+                    <h:outputText id="fileName" value="#{emailJSFManagedBean.uploadedFileName}"
+                                  rendered="#{not empty emailJSFManagedBean.uploadedFileName}"
+                                  style="display: block; 
+                                  white-space: nowrap;
+                                  writing-mode: horizontal-tb !important" />
+
+
+                    <div style="text-align: center">
+                        <p:growl id="messages" showDetail="true" life="3000" />                            
+                        <p:commandButton 
+                            action="#{emailJSFManagedBean.submitEmail}"
+                            oncomplete="PF('widgetVarDelDialogo').hide(); resetForm()"
+                            value="Enviar"
+                            icon="ui-icon-envelope" 
+                            id="submit" 
+                            update="messages"
+                            styleClass="email-form-submit"/>
+                    </div> 
+                    <a href="#">                  
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span> 
+                    </a> 
+
+                </h:panelGrid>
+
+            </p:fieldset>
+        </h:form>
+    </ui:define>
+    <script>
+        function resetForm() {
+            // Aquí, 'myForm' es el ID de tu formulario
+            // Reemplaza 'myForm' con el ID real de tu formulario
+            PF('emailForm').reset();
+        }
+    </script>
+</ui:composition>
+
+

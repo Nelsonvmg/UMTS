@@ -1,1 +1,39 @@
-
+<?xml version="1.0" encoding="UTF-8"?>
+<Scene Scope="Project" version="2">
+    <Scope Scope="Faces Configuration Only"/>
+    <Scope Scope="Project">
+        <Node id="views/personas/registrar_personas.xhtml" x="1110" y="400" zoom="true"/>
+        <Node id="views/personas/consultar_personas.xhtml" x="900" y="450" zoom="true"/>
+        <Node id="views/frontend/frontend_administrador.xhtml" x="400" y="450" zoom="true"/>
+        <Node id="views/rutas/actualizar_rutas.xhtml" x="400" y="600" zoom="true"/>
+        <Node id="views/users/eliminar_usuario.xhtml" x="1150" y="300" zoom="true"/>
+        <Node id="views/login/login.xhtml" x="650" y="300" zoom="true"/>
+        <Node id="views/roles/consultar_roles.xhtml" x="1400" y="300" zoom="true"/>
+        <Node id="views/email/email.xhtml" x="413" y="-49" zoom="true"/>
+        <Node id="views/roles/registrar_roles.xhtml" x="150" y="450" zoom="true"/>
+        <Node id="views/tecnicos/consultar_tecnicos.xhtml" x="650" y="750" zoom="true"/>
+        <Node id="views/frontend/frontend_cliente.xhtml" x="150" y="750" zoom="true"/>
+        <Node id="views/users/registrar_usuario.xhtml" x="1400" y="150" zoom="true"/>
+        <Node id="views/users/actualizar_usuario.xhtml" x="374" y="97" zoom="true"/>
+        <Node id="views/tecnicos/eliminar_tecnicos.xhtml" x="1900" y="150" zoom="true"/>
+        <Node id="views/personas/eliminar_personas.xhtml" x="1650" y="150" zoom="true"/>
+        <Node id="views/tecnicos/actualizar_tecnicos.xhtml" x="1650" y="300" zoom="true"/>
+        <Node id="views/roles/actualizar_roles.xhtml" x="150" y="900" zoom="true"/>
+        <Node id="views/rutas/eliminar_rutas.xhtml" x="150" y="1050" zoom="true"/>
+        <Node id="templates/template_cliente.xhtml" x="650" y="600" zoom="true"/>
+        <Node id="index.xhtml" x="114" y="-93" zoom="true"/>
+        <Node id="views/personas/importar_tecnicos.xhtml" x="400" y="750" zoom="true"/>
+        <Node id="views/personas/actualizar_personas.xhtml" x="900" y="300" zoom="true"/>
+        <Node id="index.xhtml?faces-redirect=true" x="400" y="300" zoom="true"/>
+        <Node id="views/rutas/consultar_rutas.xhtml" x="1400" y="450" zoom="true"/>
+        <Node id="*" x="1097" y="-134" zoom="true"/>
+        <Node id="views/roles/eliminar_roles.xhtml" x="900" y="600" zoom="true"/>
+        <Node id="views/tecnicos/registrar_tecnicos.xhtml" x="150" y="300" zoom="true"/>
+        <Node id="views/404/404.xhtml" x="150" y="600" zoom="true"/>
+        <Node id="templates/template_administrador.xhtml" x="89" y="170" zoom="true"/>
+        <Node id="views/personas/ficha_tecnicos.xhtml" x="1150" y="150" zoom="true"/>
+        <Node id="views/rutas/registrar_rutas.xhtml" x="400" y="900" zoom="true"/>
+        <Node id="views/users/consultar_usuario.xhtml" x="650" y="450" zoom="true"/>
+    </Scope>
+    <Scope Scope="All Faces Configurations"/>
+</Scene>

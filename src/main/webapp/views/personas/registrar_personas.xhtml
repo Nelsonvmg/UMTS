@@ -1,0 +1,160 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                template="/templates/template_administrador.xhtml"
+                xmlns:c="http://xmlns.jcp.org/jsp/jstl/core">
+
+    <ui:define name="head">
+        <title>Registro de Personas</title>
+    </ui:define>
+
+    <ui:define name="bodyContent">
+        <p:messages id="messages" closable="true"/>
+        <h:outputStylesheet name="css/parametros.css"/>
+        <h:form id="form">
+            <p:fieldset legend="Registro de Personas" styleClass="my-fieldset">
+                <h:panelGrid columns="6" cellpadding="5">
+
+                    <h:outputLabel for="nombres" value="Nombres:" />
+                    <p:inputText id="nombres" value="#{personasBean.nuevaPersona.nombres}" 
+                                 required="true" requiredMessage="Los Nombres son requeridos"/>
+
+                    <h:outputLabel for="apellidos" value="Apellidos:" />
+                    <p:inputText id="apellidos" value="#{personasBean.nuevaPersona.apellidos}" 
+                                 required="true" requiredMessage="Los Apellidos son requeridos"/>
+
+                    <h:outputLabel for="correoElectronico" value="Correo Electrónico:" />
+                    <p:inputText id="correoElectronico" value="#{personasBean.correoElectronico}" 
+                                 required="true" requiredMessage="El Correo Electrónico es requerido"
+                                 validatorMessage="Ingresa una Dirección de Correo Válida.">
+                        <f:validateRegex pattern="^[\w.%+-]+@[\w.-]+\.[a-zA-Z]{2,6}$" />
+                    </p:inputText>
+
+                    <h:outputLabel for="tipoDocumento" value="Clase de Documento:" />
+                    <p:selectOneMenu id="tipoDocumento" value="#{personasBean.nuevaPersona.tipoDocumento}" 
+                                     required="true" requiredMessage="La Clase de Documento es requerida">
+                        <f:selectItem itemValue=" " itemLabel="Seleccione una Clase..." />
+                        <f:selectItem itemValue="C.C." itemLabel="Cedula" />
+                        <f:selectItem itemValue="C.Ext" itemLabel="Cedula Extranjeria" />
+                        <f:selectItem itemValue="Pasaporte" itemLabel="Pasaporte" />
+                    </p:selectOneMenu>
+
+                    <h:outputLabel for="numeroDocumento" value="Número de Documento:" />
+                    <p:inputText id="numeroDocumento" value="#{personasBean.nuevaPersona.numeroDocumento}" 
+                                 required="true" requiredMessage="El Número de Documento es requerido"
+                                 validatorMessage="Ingresa un Número de Documento Valido."
+                                 maxlength="10">
+                        <f:validateRegex pattern="\d{1,10}" />
+                    </p:inputText>
+
+                    <h:outputLabel for="tipoTelefono" value="Clase de Teléfono:" />
+                    <p:selectOneMenu id="tipoTelefono" value="#{personasBean.nuevaPersona.tipoTelefono}" 
+                                     required="true" requiredMessage="La Clase de Teléfono es requerida">
+                        <f:selectItem itemValue=" " itemLabel="Seleccione una Clase..." />
+                        <f:selectItem itemValue="Celular" itemLabel="Celular" />
+                        <f:selectItem itemValue="Fijo" itemLabel="Fijo" />
+                    </p:selectOneMenu>
+
+                    <h:outputLabel for="numeroTelefono" value="Número de Teléfono:" />
+                    <p:inputText id="numeroTelefono" value="#{personasBean.nuevaPersona.numeroTelefono}" 
+                                 required="true" requiredMessage="El Número de Teléfono es requerido"
+                                 validatorMessage="Ingresa un Número de Teléfono Valido."
+                                 maxlength="10">
+                        <f:validateRegex pattern="^[0-9]{1,10}$" />
+                    </p:inputText>
+
+                    <h:outputLabel for="fotoUrl" value="Tipo de Persona:" />
+                    <p:selectOneMenu  id="fotoUrl" value="#{personasBean.nuevaPersona.fotoUrl}" 
+                                      required="true" requiredMessage="La Asignación es requerido">
+                        <f:selectItem itemValue=" " itemLabel="Seleccione uno..." />
+                        <f:selectItem itemValue="Cliente" itemLabel="Cliente" />
+                        <f:selectItem itemValue="Empleado" itemLabel="Empleado" />
+                    </p:selectOneMenu>
+
+                    <h:outputLabel for="localidad" value="Localidad:" />
+                    <p:selectOneMenu id="localidad" value="#{personasBean.nuevaDireccion.localidad}" 
+                                     required="true" requiredMessage="El Tipo de localidad es requerido">
+                        <f:selectItem itemValue=" " itemLabel="Seleccione Localidad...." />
+                        <f:selectItem itemValue="Usaquén" itemLabel="Usaquén" />
+                        <f:selectItem itemValue="Chapinero" itemLabel="Chapinero" />
+                        <f:selectItem itemValue="Santa Fe" itemLabel="Santa Fe" />
+                        <f:selectItem itemValue="San Cristóbal" itemLabel="San Cristóbal" />
+                        <f:selectItem itemValue="Usme" itemLabel="Usme" />
+                        <f:selectItem itemValue="Tunjuelito Comercial" itemLabel="Tunjuelito" />
+                        <f:selectItem itemValue="Bosa" itemLabel="Bosa" />
+                        <f:selectItem itemValue="Kennedy" itemLabel="Kennedy" />
+                        <f:selectItem itemValue="Fontibón" itemLabel="Fontibón" />
+                        <f:selectItem itemValue="Engativá" itemLabel="Engativá" />
+                        <f:selectItem itemValue="Suba" itemLabel="Suba" />
+                        <f:selectItem itemValue="Barrios Unidos" itemLabel="Barrios Unidos" />
+                        <f:selectItem itemValue="Teusaquillo" itemLabel="Teusaquillo" />
+                        <f:selectItem itemValue="Los Mártires" itemLabel="Los Mártires" />
+                        <f:selectItem itemValue="Antonio Nariño" itemLabel="Antonio Nariño" />
+                        <f:selectItem itemValue="Puente Aranda" itemLabel="Puente Aranda" />
+                        <f:selectItem itemValue="La Candelaria" itemLabel="La Candelaria" />
+                        <f:selectItem itemValue="Rafael Uribe Uribe" itemLabel="Rafael Uribe Uribe" />
+                        <f:selectItem itemValue="Ciudad Bolívar" itemLabel="Ciudad Bolívar" />
+                        <f:selectItem itemValue="Sumapaz" itemLabel="Sumapaz" />
+                    </p:selectOneMenu> 
+
+                    <h:outputLabel for="barrio" value="Barrio:" />
+                    <p:inputText id="barrio" value="#{personasBean.nuevaDireccion.barrio}" 
+                                 required="true" requiredMessage="El Barrio es requerido"/>
+
+                    <h:outputLabel for="direccion" value="Dirección:" />
+                    <p:inputText id="direccion" value="#{personasBean.nuevaDireccion.direccion}" 
+                                 required="true" requiredMessage="La Dirección es requerida" />
+
+                    <h:outputLabel for="tipoUbicacion" value="Tipo de Residencia:" />
+                    <p:selectOneMenu id="tipoubicacion" value="#{personasBean.nuevaDireccion.tipoUbicacion}" 
+                                     required="true" requiredMessage="El Tipo de Ubicación es requerido">
+                        <f:selectItem itemValue=" " itemLabel="Seleccione un Tipo........" />
+                        <f:selectItem itemValue="Casa" itemLabel="Casa" />
+                        <f:selectItem itemValue="Conjunto Residencial" itemLabel="Conjunto Residencial" />
+                        <f:selectItem itemValue="Centro Comercial" itemLabel="Centro Comercial" />
+                        <f:selectItem itemValue="Edificio Residencial" itemLabel="Edificio residencial" />
+                        <f:selectItem itemValue="Edificio Comercial" itemLabel="Edificio comercial" />
+                        <f:selectItem itemValue="Galería Comercial" itemLabel="Galería Comercial" />
+                    </p:selectOneMenu>
+
+                    <h:outputLabel for="PisoNumero" value="Número de Piso:" />
+                    <p:inputText id="pisonumero" value="#{personasBean.nuevaDireccion.manzana}" 
+                                 required="true" requiredMessage="El nombre del lugar es requerido" />
+
+                    <h:outputLabel for="nombreLugar" value="Nombre del Lugar:" />
+                    <p:inputText id="nombreLugar" value="#{personasBean.nuevaDireccion.nombreLugar}" 
+                                 required="true" requiredMessage="El nombre del lugar es requerido" />
+
+                    <h:outputLabel for="Bloque" value="Bloque:" />
+                    <p:inputText id="bloque" value="#{personasBean.nuevaDireccion.bloque}" 
+                                 required="true" requiredMessage="El nombre del lugar es requerido" />
+
+                    <h:outputLabel for="Apartamento" value="Número del Apartamento:" />
+                    <p:inputText id="apartamento" value="#{personasBean.nuevaDireccion.apartamento}" 
+                                 required="true" requiredMessage="El nombre del lugar es requerido" />
+
+                    <h:outputLabel for="Interior" value="Interior:" />
+                    <p:inputText id="interior" value="#{personasBean.nuevaDireccion.interior}" 
+                                 required="true" requiredMessage="El nombre del lugar es requerido" />
+
+                    <h:outputLabel for="Oficina" value="Número de la Oficina:" />
+                    <p:inputText id="numerooficina" value="#{personasBean.nuevaDireccion.numeroOficina}" 
+                                 required="true" requiredMessage="El nombre del lugar es requerido" />
+                    
+                     <h:outputLabel for="Local" value="Número del Local:" />
+                     <p:inputText id="numerolocal" value="#{personasBean.nuevaDireccion.numeroLocal}" 
+                                 required="true" requiredMessage="El nombre del lugar es requerido" />
+
+                      <h:outputLabel for="IndicaciónAdicional" value="Indicación Adicional:" />
+                      <p:inputText id="indicacionadicional" value="#{personasBean.nuevaDireccion.informacionAdicional}" />
+                     
+                </h:panelGrid>
+                <p:commandButton value="Registrar" action="#{personasBean.registrarPersona}" 
+                                 update="messages" icon="ui-icon-disk" />
+
+            </p:fieldset>
+        </h:form>
+    </ui:define>
+</ui:composition>

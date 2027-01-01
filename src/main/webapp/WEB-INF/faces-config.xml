@@ -1,0 +1,149 @@
+<?xml version='1.0' encoding='UTF-8'?>
+
+<faces-config version="2.2"
+              xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-facesconfig_2_2.xsd">
+
+    <navigation-rule>
+        <from-view-id>*</from-view-id>
+        
+        <!-- Regla de navegación para email -->
+        <navigation-case>
+            <from-outcome>email</from-outcome>
+            <to-view-id>/views/email/email.xhtml</to-view-id>
+        </navigation-case>
+        
+        <!-- Regla de navegación para Gráficas -->
+        <navigation-case>
+            <from-outcome>grafica_servicio</from-outcome>
+            <to-view-id>/views/graficas/grafica_servicio.xhtml</to-view-id>
+            <redirect />
+        </navigation-case>
+                
+        <!-- Reglas de navegación Parametros -->
+        <!-- Crud usuarios -->
+        <navigation-case>
+            <from-outcome>registro_usuario</from-outcome>
+            <to-view-id>/views/users/registrar_usuario.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>editar_usuario</from-outcome>
+            <to-view-id>/views/users/actualizar_usuario.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>eliminar_usuario</from-outcome>
+            <to-view-id>/views/users/eliminar_usuario.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>consultar_usuario</from-outcome>
+            <to-view-id>/views/users/consultar_usuario.xhtml</to-view-id>
+        </navigation-case>
+        <!-- Crud roles -->
+        <navigation-case>
+            <from-outcome>registro_rol</from-outcome>
+            <to-view-id>/views/roles/registrar_roles.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>editar_rol</from-outcome>
+            <to-view-id>/views/roles/actualizar_roles.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>eliminar_rol</from-outcome>
+            <to-view-id>/views/roles/eliminar_roles.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>consultar_rol</from-outcome>
+            <to-view-id>/views/roles/consultar_roles.xhtml</to-view-id>
+        </navigation-case>
+        <!-- Crud personas -->
+        <navigation-case>
+            <from-outcome>registro_personas</from-outcome>
+            <to-view-id>/views/personas/registrar_personas.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>editar_personas</from-outcome>
+            <to-view-id>/views/personas/actualizar_personas.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>eliminar_personas</from-outcome>
+            <to-view-id>/views/personas/eliminar_personas.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>consultar_personas</from-outcome>
+            <to-view-id>/views/personas/consultar_personas.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>ficha_tecnicos</from-outcome>
+            <to-view-id>/views/personas/ficha_tecnicos.xhtml</to-view-id>
+        </navigation-case>
+                <navigation-case>
+            <from-outcome>importar_tecnicos</from-outcome>
+            <to-view-id>/views/personas/importar_tecnicos.xhtml</to-view-id>
+        </navigation-case>
+        <!-- Crud Técnicos -->
+        <navigation-case>
+            <from-outcome>registro_Técnicos</from-outcome>
+            <to-view-id>/views/tecnicos/registrar_tecnicos.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>editar_Técnicos</from-outcome>
+            <to-view-id>/views/tecnicos/actualizar_tecnicos.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>eliminar_Técnicos</from-outcome>
+            <to-view-id>/views/tecnicos/eliminar_tecnicos.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>consultar_Técnicos</from-outcome>
+            <to-view-id>/views/tecnicos/consultar_tecnicos.xhtml</to-view-id>
+        </navigation-case>
+        <!-- Crud Rutas -->
+        <navigation-case>
+            <from-outcome>registro_Rutas</from-outcome>
+            <to-view-id>/views/rutas/registrar_rutas.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>editar_Rutas</from-outcome>
+            <to-view-id>/views/rutas/actualizar_rutas.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>eliminar_Rutas</from-outcome>
+            <to-view-id>/views/rutas/eliminar_rutas.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>consultar_Rutas</from-outcome>
+            <to-view-id>/views/rutas/consultar_rutas.xhtml</to-view-id>
+        </navigation-case>
+        
+        <navigation-case>
+            <from-outcome>consulta_cedulas</from-outcome>
+            <to-view-id>/views/personas/consultar_personas.xhtml</to-view-id>
+        </navigation-case>
+
+        <!-- Reglas de navegación Cerrar sesion -->        
+        <navigation-case>
+            <from-outcome>cerrarSesion</from-outcome>
+            <to-view-id>/index.xhtml?faces-redirect=true</to-view-id>
+        </navigation-case>
+    </navigation-rule>    
+    <application>
+        <!-- Configuración del componente FileUpload -->
+        <context-param>
+            <param-name>primefaces.UPLOADER</param-name>
+            <param-value>auto</param-value>
+        </context-param>
+
+        <!-- Configuración del tema de PrimeFaces -->
+        <context-param>
+            <param-name>primefaces.THEME</param-name>
+            <param-value>omega</param-value> <!-- Cambia 'omega' por tu tema deseado -->
+        </context-param>
+    </application>
+    
+    <!-- Convertidor para Roles -->
+    <converter>
+        <converter-id>rolConverter</converter-id>
+        <converter-class>Converter.RolConverter</converter-class>
+    </converter>
+</faces-config>

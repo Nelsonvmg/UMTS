@@ -1,0 +1,28 @@
+# Maven / Java build outputs
+target/
+*.war
+*.jar
+*.ear
+*.class
+
+# Local runtime & deployment bundles
+tomee/
+datastore/
+*.log
+*.mv.db
+*.trace.db
+
+# Credentials, secrets & environment files
+.env
+.env.*
+client_secret*.json
+!src/main/resources/client_secret.example.json
+.firebaserc
+
+# IDE & OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+nbactions.xml
