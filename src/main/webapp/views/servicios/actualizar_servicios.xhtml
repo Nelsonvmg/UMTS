@@ -64,7 +64,7 @@
                     <p:inputNumber id="editPrecioServ" value="#{serviciosController.servicioSeleccionado.precio}" decimalPlaces="0" minValue="0" style="width:100%;"/>
 
                     <p:outputLabel for="editEstadoServ" value="Estado:" />
-                    <p:selectOneMenu id="editEstadoServ" value="#{serviciosController.servicioSeleccionado.estado}" style="width:100%;">
+                    <p:selectOneMenu id="editEstadoServ" value="#{serviciosController.servicioSeleccionado.estado}" appendTo="@(body)" style="width:100%;">
                         <f:selectItem itemLabel="Activo" itemValue="Activo"/>
                         <f:selectItem itemLabel="Inactivo" itemValue="Inactivo"/>
                     </p:selectOneMenu>

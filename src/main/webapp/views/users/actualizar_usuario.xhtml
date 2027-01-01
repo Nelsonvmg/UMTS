@@ -70,13 +70,13 @@
                     <p:password id="editConfPass" value="#{usuariosController.confirmarPassword}" style="width:100%;"/>
 
                     <p:outputLabel for="editRol" value="Rol:" />
-                    <p:selectOneMenu id="editRol" value="#{usuariosController.idRolSeleccionado}" style="width:100%;">
+                    <p:selectOneMenu id="editRol" value="#{usuariosController.idRolSeleccionado}" appendTo="@(body)" style="width:100%;">
                         <f:selectItem itemLabel="-- Seleccione un rol --" itemValue="#{null}" noSelectionOption="true"/>
                         <f:selectItems value="#{usuariosController.listaRolesDisponibles}" var="r" itemLabel="#{r.nombreRol}" itemValue="#{r.idRol}"/>
                     </p:selectOneMenu>
 
                     <p:outputLabel for="editPersona" value="Persona asociada:" />
-                    <p:selectOneMenu id="editPersona" value="#{usuariosController.idPersonaSeleccionada}" style="width:100%;">
+                    <p:selectOneMenu id="editPersona" value="#{usuariosController.idPersonaSeleccionada}" appendTo="@(body)" style="width:100%;">
                         <f:selectItem itemLabel="-- Sin asociar --" itemValue="#{null}" noSelectionOption="true"/>
                         <f:selectItems value="#{usuariosController.listaPersonasDisponibles}" var="per" itemLabel="#{per.nombres} #{per.apellidos} (#{per.numeroDocumento})" itemValue="#{per.idCliente}"/>
                     </p:selectOneMenu>
