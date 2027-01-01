@@ -54,7 +54,7 @@ public class ServiciosChartBean implements Serializable {
     private void createBarModel() {
         serviciosModel = new BarChartModel();
         serviciosModel.setTitle("Tarifas por Servicio Técnico (COP)");
-        serviciosModel.setAnimate(true);
+        serviciosModel.setAnimate(false);
         serviciosModel.setLegendPosition("ne");
         serviciosModel.setShowPointLabels(true);
         serviciosModel.setSeriesColors("06B6D4");
@@ -90,7 +90,7 @@ public class ServiciosChartBean implements Serializable {
     private void createSolicitudesModel() {
         solicitudesModel = new BarChartModel();
         solicitudesModel.setTitle("Demanda de Órdenes por Servicio");
-        solicitudesModel.setAnimate(true);
+        solicitudesModel.setAnimate(false);
         solicitudesModel.setLegendPosition("ne");
         solicitudesModel.setShowPointLabels(true);
         solicitudesModel.setSeriesColors("2563EB");

@@ -28,15 +28,17 @@
                                      update="panelPrecio panelDemanda"/>
                 </div>
 
-                <h:panelGroup id="panelPrecio" layout="block" style="margin-bottom: 24px; background: #ffffff; padding: 14px; border-radius: 8px;">
+                <h:panelGroup id="panelPrecio" layout="block" style="margin-bottom: 24px; background: #ffffff; padding: 14px 20px; border-radius: 8px; overflow: hidden;">
                     <p:chart type="bar"
                              model="#{serviciosChartBean.serviciosModel}"
+                             responsive="true"
                              style="width: 100%; height: 420px;"/>
                 </h:panelGroup>
 
-                <h:panelGroup id="panelDemanda" layout="block" style="background: #ffffff; padding: 14px; border-radius: 8px;">
+                <h:panelGroup id="panelDemanda" layout="block" style="background: #ffffff; padding: 14px 20px; border-radius: 8px; overflow: hidden;">
                     <p:chart type="bar"
                              model="#{serviciosChartBean.solicitudesModel}"
+                             responsive="true"
                              style="width: 100%; height: 380px;"/>
                 </h:panelGroup>
             </p:fieldset>

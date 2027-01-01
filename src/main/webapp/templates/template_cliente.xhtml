@@ -40,14 +40,20 @@
                 position="south" 
                 closable="true" 
                 resizable="true">
-                Inferior
-                <h:form id="pollform">
-                    <p:outputLabel value="Fecha: " />
-                    <p:outputLabel id="tiempo" value="#{serverTimeBean.time}"/>
-                    <p:poll 
-                        interval="1" listener="#{serverTimeBean.updateTime()}"                            
-                        update="tiempo"/>
-                </h:form>
+                <span>UM Technical Services — Fecha y hora: </span>
+                <span id="umts-clock"></span>
+                <script type="text/javascript">
+                    (function () {
+                        function updateClock() {
+                            var el = document.getElementById('umts-clock');
+                            if (el) {
+                                el.textContent = new Date().toLocaleString('es-CO');
+                            }
+                        }
+                        updateClock();
+                        setInterval(updateClock, 1000);
+                    })();
+                </script>
             </p:layoutUnit>
 
             <p:layoutUnit 
@@ -56,7 +62,7 @@
                 header="Componentes del Sistema" 
                 size="208">
                 <h:form id="informacionForm">
-                    <p:panelMenu style="width: 200px"
+                    <p:panelMenu style="width: 196px"
                                  stateful="false"> 
                         <p:submenu label="Fidelización - Pqrs" 
                                    styleClass="cierre-form-session"
@@ -79,10 +85,9 @@
                 <p:growl showDetail="true"/>
                 <h:form 
                     id="menuFrm" 
-                    style="width: 800px;
-                    margin: 0 auto;">
+                    style="width: 100%; margin: 0;">
                     <p:panelMenu 
-                        style="width: 200px" 
+                        style="width: 196px" 
                         stateful="false">
                         <p:submenu label="Consultar Cédulas" 
                                    styleClass="cierre-form-session">
