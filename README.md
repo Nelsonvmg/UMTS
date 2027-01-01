@@ -37,7 +37,7 @@ Plataforma web empresarial desarrollada en **Java EE (JSF 2.2, PrimeFaces 8.0, E
 - [Estructura del proyecto](#estructura-del-proyecto)
 - [Ingeniería de software y documentación](#ingeniería-de-software-y-documentación)
 - [Instalación y ejecución local](#instalación-y-ejecución-local)
-- [Autor](#autor)
+- [Autores](#autores)
 
 ---
 
@@ -215,8 +215,9 @@ Copia el archivo generado `target/umtechnicalservices-1.0-SNAPSHOT.war` en el di
 
 ---
 
-## Autor
+## Autores
 
-**Nelson Vladimir Medina Gordillo**  
-Proyecto formativo de desarrollo de software (**SENA — GAES VI**, junto a Fabio Nelson Urquiza Murillo).  
-GitHub: [@Nelsonvmg](https://github.com/Nelsonvmg)
+Proyecto formativo de desarrollo de software (**SENA — GAES VI**):
+
+- **Nelson Vladimir Medina Gordillo** — GitHub: [@Nelsonvmg](https://github.com/Nelsonvmg)
+- **Fabio Nelson Urquiza Murillo** — GitHub: [@Fabio-Urquiza](https://github.com/Fabio-Urquiza)
