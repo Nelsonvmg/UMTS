@@ -1,0 +1,243 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:a="http://xmlns.jcp.org/jsf/passthrough">
+
+    <h:outputScript library="javax.faces" name="jsf.js"/>
+
+    <div id="registroClienteModal"
+         class="reg-modal-backdrop"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="regModalTitle"
+         onclick="if (event.target === this) closeRegistroModal();">
+
+        <div class="reg-card">
+            <div class="reg-card__head">
+                <div class="reg-card__title-wrap">
+                    <div class="reg-card__icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <div>
+                        <h2 id="regModalTitle" class="reg-card__title">Crear Cuenta</h2>
+                        <p class="reg-card__subtitle">Regístrate rápido en UM Technical Services</p>
+                    </div>
+                </div>
+                <button type="button"
+                        class="reg-card__close"
+                        onclick="closeRegistroModal()"
+                        title="Cerrar"
+                        aria-label="Cerrar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="reg-card__body">
+                <h:form id="modalRegistroForm">
+                    <h:messages id="modalMessages"
+                                globalOnly="true"
+                                showDetail="true"
+                                showSummary="true"
+                                styleClass="reg-messages"
+                                infoClass="reg-msg-info"
+                                warnClass="reg-msg-warn"
+                                errorClass="reg-msg-error"/>
+
+                    <h:panelGroup layout="block"
+                                  styleClass="reg-success"
+                                  rendered="#{registroClienteController.registroExitoso}">
+                        <div class="reg-success__icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3 class="reg-success__title">¡Cuenta creada!</h3>
+                        <p class="reg-success__text">
+                            Bienvenido(a), <strong>#{registroClienteController.nombreRegistrado}</strong>.
+                        </p>
+                        <p class="reg-success__text">
+                            Tu cuenta fue creada con rol <strong>Cliente</strong>. Inicia sesión usando tu correo:
+                            <br/><strong>#{registroClienteController.usuarioRegistrado}</strong>
+                        </p>
+                        <div class="reg-success__actions">
+                            <h:link outcome="/views/login/login.xhtml" styleClass="reg-btn reg-btn--primary">
+                                <i class="fas fa-sign-in-alt"></i> Ir a Iniciar Sesión
+                            </h:link>
+                            <h:commandButton value="Registrar otra cuenta"
+                                             action="#{registroClienteController.limpiarFormulario}"
+                                             styleClass="reg-btn reg-btn--secondary">
+                                <f:ajax execute="@this" render="@form"/>
+                            </h:commandButton>
+                        </div>
+                    </h:panelGroup>
+
+                    <h:panelGroup rendered="#{!registroClienteController.registroExitoso}">
+                        <div class="reg-role-bar">
+                            <span>Tu correo será tu usuario de acceso.</span>
+                            <span class="reg-role-badge">
+                                <i class="fas fa-shield-alt"></i> Rol: Cliente
+                            </span>
+                        </div>
+
+                        <div class="reg-grid">
+                            <div class="reg-field">
+                                <h:outputLabel for="mNombres" styleClass="reg-label">
+                                    Nombres <span class="reg-required">*</span>
+                                </h:outputLabel>
+                                <h:inputText id="mNombres"
+                                             value="#{registroClienteController.nombres}"
+                                             required="true"
+                                             maxlength="120"
+                                             requiredMessage="Ingresa tus nombres."
+                                             styleClass="reg-input"
+                                             a:autocomplete="given-name"
+                                             a:placeholder="Ej: Laura Camila"/>
+                                <h:message for="mNombres" styleClass="reg-field-error"/>
+                            </div>
+
+                            <div class="reg-field">
+                                <h:outputLabel for="mApellidos" styleClass="reg-label">
+                                    Apellidos <span class="reg-required">*</span>
+                                </h:outputLabel>
+                                <h:inputText id="mApellidos"
+                                             value="#{registroClienteController.apellidos}"
+                                             required="true"
+                                             maxlength="120"
+                                             requiredMessage="Ingresa tus apellidos."
+                                             styleClass="reg-input"
+                                             a:autocomplete="family-name"
+                                             a:placeholder="Ej: Martínez Rojas"/>
+                                <h:message for="mApellidos" styleClass="reg-field-error"/>
+                            </div>
+
+                            <div class="reg-field reg-field--full">
+                                <h:outputLabel for="mCorreo" styleClass="reg-label">
+                                    Correo Electrónico <span class="reg-required">*</span>
+                                </h:outputLabel>
+                                <h:inputText id="mCorreo"
+                                             value="#{registroClienteController.correoElectronico}"
+                                             required="true"
+                                             maxlength="180"
+                                             requiredMessage="Ingresa tu correo electrónico."
+                                             validatorMessage="Ingresa un correo válido."
+                                             styleClass="reg-input"
+                                             a:type="email"
+                                             a:autocomplete="email"
+                                             a:placeholder="correo@ejemplo.com">
+                                    <f:validateRegex pattern="^[\w.%+-]+@[\w.-]+\.[a-zA-Z]{2,10}$"/>
+                                </h:inputText>
+                                <h:message for="mCorreo" styleClass="reg-field-error"/>
+                            </div>
+
+                            <div class="reg-field reg-field--full">
+                                <h:outputLabel for="mPassword" styleClass="reg-label">
+                                    Contraseña <span class="reg-required">*</span>
+                                </h:outputLabel>
+                                <div class="reg-input-wrap">
+                                    <h:inputSecret id="mPassword"
+                                                   value="#{registroClienteController.password}"
+                                                   required="true"
+                                                   redisplay="false"
+                                                   requiredMessage="Ingresa una contraseña."
+                                                   styleClass="reg-input"
+                                                   a:autocomplete="new-password"
+                                                   a:placeholder="Mínimo 4 caracteres"
+                                                   onkeyup="umtsRegStrength(this.value, 'modalPassStrength')"/>
+                                    <button type="button"
+                                            class="reg-eye-btn"
+                                            onclick="umtsToggleRegPass('modalRegistroForm:mPassword', this)"
+                                            title="Mostrar u ocultar contraseña">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <span id="modalPassStrength" class="reg-strength"></span>
+                                <h:message for="mPassword" styleClass="reg-field-error"/>
+                            </div>
+                        </div>
+
+                        <div class="reg-actions">
+                            <h:commandButton id="btnModalCrearCuenta"
+                                             value="Crear Cuenta"
+                                             action="#{registroClienteController.registrarCliente}"
+                                             styleClass="reg-btn reg-btn--primary">
+                                <f:ajax execute="@form" render="@form"/>
+                            </h:commandButton>
+
+                            <div class="reg-footer-link">
+                                ¿Ya tienes cuenta?
+                                <h:link outcome="/views/login/login.xhtml" value="Inicia sesión"/>
+                            </div>
+                        </div>
+                    </h:panelGroup>
+                </h:form>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        function openRegistroModal() {
+            var modal = document.getElementById('registroClienteModal');
+            if (modal) {
+                modal.classList.add('reg-modal--open');
+                document.body.style.overflow = 'hidden';
+                var firstInput = document.getElementById('modalRegistroForm:mNombres');
+                if (firstInput) {
+                    setTimeout(function () { firstInput.focus(); }, 60);
+                }
+            }
+        }
+
+        function closeRegistroModal() {
+            var modal = document.getElementById('registroClienteModal');
+            if (modal) {
+                modal.classList.remove('reg-modal--open');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function umtsToggleRegPass(inputId, btn) {
+            var input = document.getElementById(inputId);
+            if (!input) {
+                return;
+            }
+            var icon = btn.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                if (icon) {
+                    icon.className = 'fas fa-eye-slash';
+                }
+            } else {
+                input.type = 'password';
+                if (icon) {
+                    icon.className = 'fas fa-eye';
+                }
+            }
+        }
+
+        function umtsRegStrength(val, labelId) {
+            var el = document.getElementById(labelId);
+            if (!el) {
+                return;
+            }
+            if (!val) {
+                el.textContent = '';
+                return;
+            }
+            if (val.length >= 8 &amp;&amp; /[A-Z]/.test(val) &amp;&amp; /[0-9]/.test(val)) {
+                el.textContent = 'Seguridad: Fuerte';
+                el.style.color = '#10b981';
+            } else if (val.length >= 6) {
+                el.textContent = 'Seguridad: Media';
+                el.style.color = '#f59e0b';
+            } else {
+                el.textContent = 'Seguridad: Débil (mínimo 4 caracteres)';
+                el.style.color = '#f87171';
+            }
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeRegistroModal();
+            }
+        });
+    </script>
+</ui:composition>

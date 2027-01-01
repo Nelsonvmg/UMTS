@@ -1,11 +1,13 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
       xmlns:h="http://xmlns.jcp.org/jsf/html"
       xmlns:p="http://primefaces.org/ui">
 
     <head>
         <title>UM Technical Services-Inicio</title>
         <link rel="stylesheet" href="resources/css/index.css" type="text/css" /> 
+        <link rel="stylesheet" href="#{request.contextPath}/resources/css/registro_cliente.css" type="text/css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" type="text/css" />
     </head>
 
@@ -45,6 +47,7 @@
 
                         <li class="menu__item user-menu">
                             <h:link outcome="views/login/registro_cliente.xhtml"
+                                    onclick="openRegistroModal(); return false;"
                                     class="main-header__link">
                                 <span class="icon-span">
                                     <i class="fas fa-user-plus"
@@ -248,6 +251,8 @@
             }
         </script>
 
+
+        <ui:include src="/views/login/modal_registro_cliente.xhtml"/>
 
         <script type="text/javascript" src="resources/js/slider.js"></script>
 
