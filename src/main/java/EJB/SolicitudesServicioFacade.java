@@ -5,9 +5,11 @@
 package EJB;
 
 import Entity.SolicitudesServicio;
+import java.util.List;
 import javax.ejb.Stateless;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
+import javax.persistence.TypedQuery;
 
 /**
  *
@@ -27,5 +29,16 @@ public class SolicitudesServicioFacade extends AbstractFacade<SolicitudesServici
     public SolicitudesServicioFacade() {
         super(SolicitudesServicio.class);
     }
-    
+
+    @Override
+    public List<SolicitudesServicio> findAllWithRelations() {
+        TypedQuery<SolicitudesServicio> query = em.createQuery(
+                "SELECT DISTINCT s FROM SolicitudesServicio s "
+                + "LEFT JOIN FETCH s.idServicio "
+                + "LEFT JOIN FETCH s.idCliente "
+                + "ORDER BY s.idSolicitud DESC",
+                SolicitudesServicio.class);
+        return query.getResultList();
+    }
+
 }

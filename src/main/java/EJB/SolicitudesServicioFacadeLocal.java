@@ -28,5 +28,7 @@ public interface SolicitudesServicioFacadeLocal {
     List<SolicitudesServicio> findRange(int[] range);
 
     int count();
+
+    List<SolicitudesServicio> findAllWithRelations();
     
 }

@@ -237,4 +237,10 @@ INSERT INTO `solicitudes_servicio` (`id_solicitud`, `estado`, `fecha_completado`
 INSERT INTO `asignaciones_tecnicos` (`id_asignacion`, `fecha_asignacion`, `observaciones`, `id_solicitud`, `id_tecnico`) VALUES
 (1, NOW(), 'Diagnóstico inicial en sitio', 1, 3);
 
+INSERT INTO `feedback_servicio` (`id_feedback`, `calificacion`, `comentario`, `fecha_feedback`, `id_solicitud`) VALUES
+(1, 5, 'Excelente mantenimiento preventivo, equipo funcionando sin inconvenientes.', NOW(), 2),
+(2, 5, 'Servicio puntual y calibración precisa.', NOW(), 3),
+(3, 4, 'Buena reparación de unidad fusora y pruebas completas.', NOW(), 4),
+(4, 5, 'Mantenimiento preventivo muy completo para el equipo de oficina.', NOW(), 6);
+
 COMMIT;

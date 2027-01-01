@@ -134,6 +134,24 @@
             <to-view-id>/views/servicios/deshabilitar_servicios.xhtml</to-view-id>
         </navigation-case>
 
+        <!-- Maestro de Calificaciones -->
+        <navigation-case>
+            <from-outcome>registro_calificacion</from-outcome>
+            <to-view-id>/views/calificaciones/registrar_calificaciones.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>editar_calificacion</from-outcome>
+            <to-view-id>/views/calificaciones/actualizar_calificaciones.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>eliminar_calificacion</from-outcome>
+            <to-view-id>/views/calificaciones/eliminar_calificaciones.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>consultar_calificacion</from-outcome>
+            <to-view-id>/views/calificaciones/consultar_calificaciones.xhtml</to-view-id>
+        </navigation-case>
+
         <navigation-case>
             <from-outcome>consulta_cedulas</from-outcome>
             <to-view-id>/views/personas/consultar_personas.xhtml</to-view-id>

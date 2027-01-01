@@ -1,0 +1,91 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                template="/templates/template_administrador.xhtml">
+
+    <ui:define name="head">
+        <title>Eliminar Calificaciones</title>
+    </ui:define>
+
+    <ui:define name="bodyContent">
+        <h:outputStylesheet name="css/parametros.css"/>
+        <p:growl id="growl" showDetail="true" life="4000"/>
+
+        <h:form id="buscarElimCalifForm">
+            <p:fieldset legend="Buscar Calificación" styleClass="my-fieldset">
+                <p:inputText value="#{calificacionesController.filtroBusqueda}"
+                             placeholder="Servicio, cliente, # orden o comentario..."
+                             style="width:300px; margin-right:8px;"/>
+                <p:commandButton value="Buscar"
+                                 icon="ui-icon-search"
+                                 action="#{calificacionesController.buscarCalificaciones}"
+                                 update=":eliminarCalifForm:calificacionesTable"
+                                 style="margin-right:6px;"/>
+                <p:commandButton value="Limpiar"
+                                 icon="ui-icon-refresh"
+                                 action="#{calificacionesController.limpiarBusqueda}"
+                                 update=":buscarElimCalifForm :eliminarCalifForm:calificacionesTable"/>
+            </p:fieldset>
+        </h:form>
+
+        <h:form id="eliminarCalifForm">
+            <p:fieldset legend="Maestro de Calificaciones — Eliminar" styleClass="my-fieldset">
+                <h:panelGroup styleClass="close-button">
+                    <p:commandButton icon="ui-icon-closethick"
+                                     action="#{calificacionesController.cerrarVista}"
+                                     title="Cerrar"
+                                     ajax="false"
+                                     immediate="true"/>
+                </h:panelGroup>
+
+                <p:dataTable id="calificacionesTable"
+                             var="calif"
+                             value="#{calificacionesController.listaCalificaciones}"
+                             emptyMessage="No se encontraron calificaciones"
+                             paginator="true"
+                             rows="10">
+                    <p:column headerText="ID" style="width:55px;">
+                        <h:outputText value="#{calif.idFeedback}"/>
+                    </p:column>
+                    <p:column headerText="Orden" style="width:75px;">
+                        <h:outputText value="##{calif.idSolicitud.idSolicitud}"/>
+                    </p:column>
+                    <p:column headerText="Servicio">
+                        <h:outputText value="#{calificacionesController.obtenerNombreServicio(calif)}"/>
+                    </p:column>
+                    <p:column headerText="Cliente">
+                        <h:outputText value="#{calificacionesController.obtenerNombreCliente(calif)}"/>
+                    </p:column>
+                    <p:column headerText="Calificación" style="width:140px;">
+                        <p:rating value="#{calif.calificacion}" stars="5" readonly="true"/>
+                    </p:column>
+                    <p:column headerText="Comentario">
+                        <h:outputText value="#{calif.comentario}"/>
+                    </p:column>
+                    <p:column headerText="Acciones" style="width:125px;">
+                        <p:commandButton value="Eliminar"
+                                         icon="ui-icon-trash"
+                                         actionListener="#{calificacionesController.prepararEliminacion(calif)}"
+                                         oncomplete="PF('confirmElimCalifDialog').show()"/>
+                    </p:column>
+                </p:dataTable>
+            </p:fieldset>
+        </h:form>
+
+        <p:confirmDialog widgetVar="confirmElimCalifDialog"
+                         header="Confirmar Eliminación"
+                         message="¿Está seguro que desea eliminar esta calificación de servicio?"
+                         severity="alert"
+                         appendTo="@(body)">
+            <h:form id="confirmElimCalifForm">
+                <p:commandButton value="Sí, eliminar"
+                                 action="#{calificacionesController.eliminarCalificacion}"
+                                 update=":eliminarCalifForm:calificacionesTable :growl"
+                                 oncomplete="PF('confirmElimCalifDialog').hide()"/>
+                <p:commandButton value="Cancelar" type="button" onclick="PF('confirmElimCalifDialog').hide()"/>
+            </h:form>
+        </p:confirmDialog>
+    </ui:define>
+</ui:composition>

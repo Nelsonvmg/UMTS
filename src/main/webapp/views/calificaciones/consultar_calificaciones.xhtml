@@ -1,0 +1,87 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                template="/templates/template_administrador.xhtml">
+
+    <ui:define name="head">
+        <title>Consultar Calificaciones de Servicios</title>
+    </ui:define>
+
+    <ui:define name="bodyContent">
+        <h:outputStylesheet name="css/parametros.css"/>
+        <p:growl id="growl" showDetail="true" life="4000"/>
+
+        <h:form id="buscarCalifForm">
+            <p:fieldset legend="Buscar Calificaciones" styleClass="my-fieldset">
+                <p:inputText value="#{calificacionesController.filtroBusqueda}"
+                             placeholder="Servicio, cliente, # orden, estrellas o comentario..."
+                             style="width:320px; margin-right:8px;"/>
+                <p:commandButton value="Buscar"
+                                 icon="ui-icon-search"
+                                 action="#{calificacionesController.buscarCalificaciones}"
+                                 update=":consultarCalifForm"
+                                 style="margin-right:6px;"/>
+                <p:commandButton value="Limpiar"
+                                 icon="ui-icon-refresh"
+                                 action="#{calificacionesController.limpiarBusqueda}"
+                                 update=":buscarCalifForm :consultarCalifForm"/>
+            </p:fieldset>
+        </h:form>
+
+        <h:form id="consultarCalifForm">
+            <p:fieldset legend="Maestro de Calificaciones — Consulta" styleClass="my-fieldset">
+                <h:panelGroup styleClass="close-button">
+                    <p:commandButton icon="ui-icon-closethick"
+                                     action="#{calificacionesController.cerrarVista}"
+                                     title="Cerrar"
+                                     ajax="false"
+                                     immediate="true"/>
+                </h:panelGroup>
+
+                <div style="display:flex; gap:16px; flex-wrap:wrap; margin-bottom:14px;">
+                    <div style="background:#0f172a; color:#ffffff; padding:10px 16px; border-radius:6px; border-left:4px solid #06b6d4;">
+                        <span style="font-size:12px; color:#cbd5e1; display:block;">Total de Calificaciones</span>
+                        <strong style="font-size:20px;">#{calificacionesController.totalCalificaciones}</strong>
+                    </div>
+                    <div style="background:#0f172a; color:#ffffff; padding:10px 16px; border-radius:6px; border-left:4px solid #f59e0b;">
+                        <span style="font-size:12px; color:#cbd5e1; display:block;">Promedio General</span>
+                        <strong style="font-size:20px;">#{calificacionesController.promedioCalificacion} / 5.0 ★</strong>
+                    </div>
+                </div>
+
+                <p:dataTable id="calificacionesTable"
+                             var="calif"
+                             value="#{calificacionesController.listaCalificaciones}"
+                             emptyMessage="No se encontraron calificaciones registradas"
+                             paginator="true"
+                             rows="10">
+                    <p:column headerText="ID" style="width:55px;">
+                        <h:outputText value="#{calif.idFeedback}"/>
+                    </p:column>
+                    <p:column headerText="Orden" style="width:75px;">
+                        <h:outputText value="##{calif.idSolicitud.idSolicitud}"/>
+                    </p:column>
+                    <p:column headerText="Servicio">
+                        <h:outputText value="#{calificacionesController.obtenerNombreServicio(calif)}"/>
+                    </p:column>
+                    <p:column headerText="Cliente">
+                        <h:outputText value="#{calificacionesController.obtenerNombreCliente(calif)}"/>
+                    </p:column>
+                    <p:column headerText="Calificación" style="width:140px;">
+                        <p:rating value="#{calif.calificacion}" stars="5" readonly="true"/>
+                    </p:column>
+                    <p:column headerText="Comentario">
+                        <h:outputText value="#{calif.comentario}"/>
+                    </p:column>
+                    <p:column headerText="Fecha" style="width:130px;">
+                        <h:outputText value="#{calif.fechaFeedback}">
+                            <f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
+                        </h:outputText>
+                    </p:column>
+                </p:dataTable>
+            </p:fieldset>
+        </h:form>
+    </ui:define>
+</ui:composition>
