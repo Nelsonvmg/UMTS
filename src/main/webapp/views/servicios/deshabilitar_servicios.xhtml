@@ -47,17 +47,19 @@
                                          rendered="#{not serviciosController.esActivo(serv)}"/>
                     </p:column>
                 </p:dataTable>
-
-                <p:confirmDialog widgetVar="confirmDeshabServDialog" header="Confirmación"
-                                 message="¿Está seguro que desea deshabilitar este servicio?"
-                                 severity="alert">
-                    <p:commandButton value="Sí, deshabilitar"
-                                     action="#{serviciosController.deshabilitarServicio}"
-                                     update=":deshabilitarServiciosForm:serviciosTable :growl"
-                                     oncomplete="PF('confirmDeshabServDialog').hide()"/>
-                    <p:commandButton value="Cancelar" type="button" onclick="PF('confirmDeshabServDialog').hide()"/>
-                </p:confirmDialog>
             </p:fieldset>
         </h:form>
+
+        <p:confirmDialog widgetVar="confirmDeshabServDialog" header="Confirmación"
+                         message="¿Está seguro que desea deshabilitar este servicio?"
+                         severity="alert" appendTo="@(body)">
+            <h:form id="confirmDeshabServForm">
+                <p:commandButton value="Sí, deshabilitar"
+                                 action="#{serviciosController.deshabilitarServicio}"
+                                 update=":deshabilitarServiciosForm:serviciosTable :growl"
+                                 oncomplete="PF('confirmDeshabServDialog').hide()"/>
+                <p:commandButton value="Cancelar" type="button" onclick="PF('confirmDeshabServDialog').hide()"/>
+            </h:form>
+        </p:confirmDialog>
     </ui:define>
 </ui:composition>

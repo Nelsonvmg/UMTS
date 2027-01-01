@@ -21,7 +21,7 @@
             </p:fieldset>
         </h:form>
 
-        <p:dialog header="Subir Fotografía de Técnico" widgetVar="fileUploadDialog" modal="true" resizable="false" width="500">
+        <p:dialog header="Subir Fotografía de Técnico" widgetVar="fileUploadDialog" modal="true" appendTo="@(body)" resizable="false" width="500">
             <h:form id="fileUploadForm" enctype="multipart/form-data">
                 <p:outputLabel value="Persona seleccionada: #{personasBean.selectedPersona.nombres} #{personasBean.selectedPersona.apellidos}" style="font-weight:bold; display:block; margin-bottom:10px;"/>
                 <p:fileUpload listener="#{personasBean.uploadFile}"

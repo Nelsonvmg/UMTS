@@ -51,10 +51,10 @@
             </p:fieldset>
         </h:form>
 
-        <p:dialog header="Editar Servicio" widgetVar="editarServicioDialog" modal="true" resizable="false" dynamic="true" width="520">
+        <p:dialog header="Editar Servicio" widgetVar="editarServicioDialog" modal="true" appendTo="@(body)" resizable="false" dynamic="true" width="520">
             <h:form id="editarServicioForm">
                 <p:panelGrid columns="2" style="width:100%;">
-                    <p:outputLabel for="editNomServ" value="Nombre *:" />
+                    <p:outputLabel for="editNomServ" value="Nombre:" />
                     <p:inputText id="editNomServ" value="#{serviciosController.servicioSeleccionado.nombreServicio}" required="true" style="width:100%;"/>
 
                     <p:outputLabel for="editDescServ" value="Descripción:" />

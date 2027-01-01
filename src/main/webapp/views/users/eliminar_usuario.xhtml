@@ -57,17 +57,19 @@
                                          rendered="#{not usuario.estado}"/>
                     </p:column>
                 </p:dataTable>
-
-                <p:confirmDialog widgetVar="confirmDeshabDialog" header="Confirmación"
-                                 message="¿Está seguro que desea deshabilitar este usuario? No podrá iniciar sesión hasta ser reactivado."
-                                 severity="alert">
-                    <p:commandButton value="Sí, deshabilitar"
-                                     action="#{usuariosController.deshabilitarUsuario}"
-                                     update=":deshabilitarUsuariosForm:usuariosTable :growl"
-                                     oncomplete="PF('confirmDeshabDialog').hide()"/>
-                    <p:commandButton value="Cancelar" type="button" onclick="PF('confirmDeshabDialog').hide()"/>
-                </p:confirmDialog>
             </p:fieldset>
         </h:form>
+
+        <p:confirmDialog widgetVar="confirmDeshabDialog" header="Confirmación"
+                         message="¿Está seguro que desea deshabilitar este usuario? No podrá iniciar sesión hasta ser reactivado."
+                         severity="alert" appendTo="@(body)">
+            <h:form id="confirmDeshabForm">
+                <p:commandButton value="Sí, deshabilitar"
+                                 action="#{usuariosController.deshabilitarUsuario}"
+                                 update=":deshabilitarUsuariosForm:usuariosTable :growl"
+                                 oncomplete="PF('confirmDeshabDialog').hide()"/>
+                <p:commandButton value="Cancelar" type="button" onclick="PF('confirmDeshabDialog').hide()"/>
+            </h:form>
+        </p:confirmDialog>
     </ui:define>
 </ui:composition>
