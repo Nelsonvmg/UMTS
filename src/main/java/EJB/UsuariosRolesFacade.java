@@ -23,6 +23,23 @@ public class UsuariosRolesFacade extends AbstractFacade<UsuariosRoles> implement
     }
 
     @Override
+    public void create(UsuariosRoles entity) {
+        if (entity != null) {
+            if (entity.getIdUsuario() != null && entity.getIdUsuario().getIdUsuario() != null) {
+                entity.setIdUsuario(em.getReference(Entity.Usuarios.class, entity.getIdUsuario().getIdUsuario()));
+            }
+            if (entity.getIdRol() != null && entity.getIdRol().getIdRol() != null) {
+                entity.setIdRol(em.getReference(Entity.Roles.class, entity.getIdRol().getIdRol()));
+            }
+        }
+        super.create(entity);
+        em.flush();
+        if (em.getEntityManagerFactory() != null && em.getEntityManagerFactory().getCache() != null) {
+            em.getEntityManagerFactory().getCache().evict(Entity.Usuarios.class);
+        }
+    }
+
+    @Override
     public List<UsuariosRoles> findByUsuario(Integer idUsuario) {
         TypedQuery<UsuariosRoles> query = em.createQuery(
                 "SELECT ur FROM UsuariosRoles ur LEFT JOIN FETCH ur.idRol WHERE ur.idUsuario.idUsuario = :idUsuario",
@@ -36,6 +53,9 @@ public class UsuariosRolesFacade extends AbstractFacade<UsuariosRoles> implement
         em.createQuery("DELETE FROM UsuariosRoles ur WHERE ur.idUsuario.idUsuario = :idUsuario")
                 .setParameter("idUsuario", idUsuario)
                 .executeUpdate();
+        if (em.getEntityManagerFactory() != null && em.getEntityManagerFactory().getCache() != null) {
+            em.getEntityManagerFactory().getCache().evict(Entity.Usuarios.class);
+        }
     }
 
     @Override

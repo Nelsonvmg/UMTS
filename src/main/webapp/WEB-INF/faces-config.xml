@@ -8,6 +8,13 @@
     <navigation-rule>
         <from-view-id>*</from-view-id>
         
+        <!-- Regla de navegación para Registro Público de Clientes -->
+        <navigation-case>
+            <from-outcome>registro_cliente</from-outcome>
+            <to-view-id>/views/login/registro_cliente.xhtml</to-view-id>
+            <redirect />
+        </navigation-case>
+
         <!-- Regla de navegación para email -->
         <navigation-case>
             <from-outcome>email</from-outcome>
