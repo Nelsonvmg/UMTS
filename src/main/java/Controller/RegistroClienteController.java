@@ -137,7 +137,7 @@ public class RegistroClienteController implements Serializable {
             this.password = null;
 
             addMsg(FacesMessage.SEVERITY_INFO, "Cuenta creada",
-                    "Tu cuenta fue registrada con rol Cliente. Inicia sesión con '" + emailClean + "'.");
+                    "Tu cuenta fue creada exitosamente. Inicia sesión con '" + emailClean + "'.");
             return null;
         } catch (Exception e) {
             LOGGER.log(Level.SEVERE, "Error al registrar nuevo cliente", e);

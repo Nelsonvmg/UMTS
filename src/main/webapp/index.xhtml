@@ -1,15 +1,14 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
-      xmlns:h="http://xmlns.jcp.org/jsf/html"
-      xmlns:p="http://primefaces.org/ui">
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
 
-    <head>
+    <h:head>
         <title>UM Technical Services-Inicio</title>
         <link rel="stylesheet" href="resources/css/index.css" type="text/css" /> 
-        <link rel="stylesheet" href="#{request.contextPath}/resources/css/registro_cliente.css" type="text/css" />
+        <link rel="stylesheet" href="#{request.contextPath}/resources/css/registro_cliente.css?v=3" type="text/css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" type="text/css" />
-    </head>
+    </h:head>
 
     <h:body>
         <header class="main-header">
@@ -76,17 +75,6 @@
                 </nav>
             </div>         
         </header>
-
-        <div class="popup" id="myPopup">
-            <h:form>
-                <h:outputLabel for="Usuario" value="Usuario:" />
-                <p:inputText id="Usuario" required="true" value="#{loginBean.usuario}" />
-                <h:outputLabel for="Password" value="Contraseña:" />
-                <p:password id="Password" required="true" value="#{loginBean.password}" />
-                <p:commandButton value="Iniciar sesión" action="#{loginBean.iniciarSesion}" />
-                <p:commandButton value="Cerrar" onclick="closePopup()" type="button" />
-            </h:form>
-        </div>
 
         <a href="https://api.whatsapp.com/send?phone=573133966943" 
            target="_blank" 
@@ -240,16 +228,6 @@
                 reservados| Design by Nelsonvmg
             </p>
         </footer>
-
-
-        <script type="text/javascript">
-            function openPopup() {
-                document.getElementById('myPopup').style.display = 'block';
-            }
-            function closePopup() {
-                document.getElementById('myPopup').style.display = 'none';
-            }
-        </script>
 
 
         <ui:include src="/views/login/modal_registro_cliente.xhtml"/>

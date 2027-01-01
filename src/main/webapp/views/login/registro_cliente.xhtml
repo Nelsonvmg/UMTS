@@ -9,7 +9,7 @@
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
         <title>Regístrate — UM Technical Services</title>
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" type="text/css" />
-        <link rel="stylesheet" href="#{request.contextPath}/resources/css/registro_cliente.css" type="text/css" />
+        <link rel="stylesheet" href="#{request.contextPath}/resources/css/registro_cliente.css?v=3" type="text/css" />
     </head>
 
     <h:body styleClass="reg-page-body">
@@ -72,7 +72,7 @@
                                     Bienvenido(a), <strong>#{registroClienteController.nombreRegistrado}</strong>.
                                 </p>
                                 <p class="reg-success__text">
-                                    Tu cuenta fue creada con rol <strong>Cliente</strong>. Inicia sesión usando tu correo:
+                                    Ya puedes iniciar sesión usando tu correo:
                                     <br/><strong>#{registroClienteController.usuarioRegistrado}</strong>
                                 </p>
                                 <div class="reg-success__actions">
@@ -86,12 +86,6 @@
                             </h:panelGroup>
 
                             <h:panelGroup rendered="#{!registroClienteController.registroExitoso}">
-                                <div class="reg-role-bar">
-                                    <span>Tu correo será tu usuario de acceso.</span>
-                                    <span class="reg-role-badge">
-                                        <i class="fas fa-shield-alt"></i> Rol: Cliente
-                                    </span>
-                                </div>
 
                                 <div class="reg-grid">
                                     <div class="reg-field">
