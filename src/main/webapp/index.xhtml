@@ -44,14 +44,16 @@
                         </li>
 
                         <li class="menu__item user-menu">
-                            <a href="javascript:void(0);" 
-                               class="main-header__link" 
-                               onclick="scriptRegistro()">
-                                <i class="fas fa-user-plus" 
-                                   style="font-size: 30px;
-                                   margin-right: 10px;">                                       
-                                </i>REGÍSTRATE
-                            </a>
+                            <h:link outcome="views/login/registro_cliente.xhtml"
+                                    class="main-header__link">
+                                <span class="icon-span">
+                                    <i class="fas fa-user-plus"
+                                       style="font-size: 30px;
+                                       margin-right: 10px;">
+                                    </i>
+                                </span>
+                                REGÍSTRATE
+                            </h:link>
                         </li>
 
                         <li class="menu__item user-menu">
@@ -247,7 +249,6 @@
         </script>
 
 
-        <script type="text/javascript" src="resources/js/popup_registro.js"></script>
         <script type="text/javascript" src="resources/js/slider.js"></script>
 
 

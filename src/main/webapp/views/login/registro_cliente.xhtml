@@ -3,297 +3,426 @@
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="http://xmlns.jcp.org/jsf/html"
       xmlns:f="http://xmlns.jcp.org/jsf/core"
-      xmlns:p="http://primefaces.org/ui">
-    <h:head>
+      xmlns:a="http://xmlns.jcp.org/jsf/passthrough">
+    <head>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-        <title>Registro de Cliente — UM Technical Services</title>
-        <h:outputStylesheet name="css/login.css"/>
-    </h:head>
-    <h:body style="padding: 16px; min-height: 100vh; box-sizing: border-box; background-attachment: fixed;">
-        <p:growl id="growl" showDetail="true" life="5500"/>
+        <title>Regístrate — UM Technical Services</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" type="text/css" />
+        <link rel="stylesheet" href="#{request.contextPath}/resources/css/registro_cliente.css" type="text/css" />
+    </head>
 
-        <h:form id="registroClienteForm">
-            <p:panel header="UM Technical Services — Registro de Nuevo Cliente"
-                     style="max-width: 780px; margin: 16px auto;">
-                <f:facet name="actions">
-                    <p:button value="Volver al Login"
-                              outcome="/views/login/login.xhtml"
-                              icon="ui-icon-arrowreturnthick-1-w"/>
-                </f:facet>
+    <h:body>
+        <div class="reg-page">
+            <header class="reg-header">
+                <div class="reg-header__inner">
+                    <h1 class="reg-header__title">UM Technical Services</h1>
+                    <nav class="reg-nav">
+                        <h:link outcome="/index.xhtml" styleClass="reg-nav__link">
+                            <i class="fas fa-home"></i> INICIO
+                        </h:link>
+                        <a href="https://api.whatsapp.com/send?phone=573133966943"
+                           target="_blank"
+                           class="reg-nav__link">
+                            <i class="fas fa-phone-alt"></i> CONTÁCTENOS
+                        </a>
+                        <h:link outcome="/views/login/registro_cliente.xhtml" styleClass="reg-nav__link reg-nav__link--active">
+                            <i class="fas fa-user-plus"></i> REGÍSTRATE
+                        </h:link>
+                        <h:link outcome="/views/login/login.xhtml" styleClass="reg-nav__link">
+                            <i class="fas fa-user"></i> SESIÓN
+                        </h:link>
+                    </nav>
+                </div>
+            </header>
 
-                <p:messages id="messages" showDetail="true" closable="true" style="margin-bottom: 12px;"/>
+            <main class="reg-main">
+                <div class="reg-card">
+                    <div class="reg-card__head">
+                        <div class="reg-card__title-wrap">
+                            <div class="reg-card__icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div>
+                                <h2 class="reg-card__title">Registro de Nuevo Cliente</h2>
+                                <p class="reg-card__subtitle">Crea tu cuenta para solicitar y hacer seguimiento a tus servicios técnicos</p>
+                            </div>
+                        </div>
+                        <span class="reg-role-badge">
+                            <i class="fas fa-shield-alt"></i> Rol: Cliente
+                        </span>
+                    </div>
 
-                <p:panel header="¡Registro completado!"
-                         rendered="#{registroClienteController.registroExitoso}"
-                         style="margin-bottom: 12px;">
-                    <p:panelGrid columns="1" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
-                        <h:outputText value="Bienvenido(a), #{registroClienteController.nombreRegistrado}."
-                                      style="font-weight: bold; font-size: 1.08em;"/>
-                        <h:outputText value="Tu usuario '#{registroClienteController.usuarioRegistrado}' fue creado correctamente con el rol Cliente."/>
-                        <h:outputText value="Ya puedes ingresar al sistema utilizando tus credenciales."/>
-                    </p:panelGrid>
-                    <p:separator/>
-                    <p:toolbar>
-                        <p:toolbarGroup align="left">
-                            <p:button value="Ir a Iniciar Sesión"
-                                      outcome="/views/login/login.xhtml"
-                                      icon="ui-icon-key"/>
-                        </p:toolbarGroup>
-                        <p:toolbarGroup align="right">
-                            <p:commandButton value="Registrar otro cliente"
-                                             icon="ui-icon-plus"
-                                             action="#{registroClienteController.limpiarFormulario}"
-                                             process="@this"
-                                             update=":registroClienteForm"/>
-                        </p:toolbarGroup>
-                    </p:toolbar>
-                </p:panel>
+                    <div class="reg-card__body">
+                        <h:form id="registroClienteForm">
+                            <h:messages id="messages"
+                                        globalOnly="true"
+                                        showDetail="true"
+                                        showSummary="true"
+                                        styleClass="reg-messages"
+                                        infoClass="reg-msg-info"
+                                        warnClass="reg-msg-warn"
+                                        errorClass="reg-msg-error"/>
 
-                <h:panelGroup rendered="#{!registroClienteController.registroExitoso}">
-                    <p:panel header="1. Datos Personales" style="margin-bottom: 12px;">
-                        <p:panelGrid columns="2" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
-                            <h:panelGroup>
-                                <p:outputLabel for="nombres" value="Nombres:"/>
-                                <p:inputText id="nombres"
-                                             value="#{registroClienteController.nombres}"
-                                             required="true"
-                                             maxlength="120"
-                                             placeholder="Ej: Laura Camila"
-                                             requiredMessage="Los nombres son obligatorios."/>
-                                <p:message for="nombres"/>
+                            <h:panelGroup layout="block"
+                                          styleClass="reg-success"
+                                          rendered="#{registroClienteController.registroExitoso}">
+                                <div class="reg-success__icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <h3 class="reg-success__title">¡Cuenta creada exitosamente!</h3>
+                                <p class="reg-success__text">
+                                    Bienvenido(a), <strong>#{registroClienteController.nombreRegistrado}</strong>.
+                                </p>
+                                <p class="reg-success__text">
+                                    Tu usuario <strong>#{registroClienteController.usuarioRegistrado}</strong> quedó registrado con el rol <strong>Cliente</strong>. Ya puedes iniciar sesión.
+                                </p>
+                                <div class="reg-success__actions">
+                                    <h:link outcome="/views/login/login.xhtml" styleClass="reg-btn reg-btn--primary">
+                                        <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                                    </h:link>
+                                    <h:link outcome="/index.xhtml" styleClass="reg-btn reg-btn--secondary">
+                                        <i class="fas fa-home"></i> Volver al Inicio
+                                    </h:link>
+                                    <h:link outcome="/views/login/registro_cliente.xhtml" styleClass="reg-btn reg-btn--secondary">
+                                        <i class="fas fa-user-plus"></i> Registrar otro cliente
+                                    </h:link>
+                                </div>
                             </h:panelGroup>
 
-                            <h:panelGroup>
-                                <p:outputLabel for="apellidos" value="Apellidos:"/>
-                                <p:inputText id="apellidos"
-                                             value="#{registroClienteController.apellidos}"
-                                             required="true"
-                                             maxlength="120"
-                                             placeholder="Ej: Martínez Rojas"
-                                             requiredMessage="Los apellidos son obligatorios."/>
-                                <p:message for="apellidos"/>
-                            </h:panelGroup>
+                            <h:panelGroup rendered="#{!registroClienteController.registroExitoso}">
+                                <div class="reg-section">
+                                    <h3 class="reg-section__title">
+                                        <i class="fas fa-id-card"></i> 1. Datos Personales
+                                    </h3>
+                                    <div class="reg-grid">
+                                        <div class="reg-field">
+                                            <h:outputLabel for="nombres" styleClass="reg-label">
+                                                Nombres <span class="reg-required">*</span>
+                                            </h:outputLabel>
+                                            <h:inputText id="nombres"
+                                                         value="#{registroClienteController.nombres}"
+                                                         required="true"
+                                                         maxlength="120"
+                                                         requiredMessage="Los nombres son obligatorios."
+                                                         styleClass="reg-input"
+                                                         a:placeholder="Ej: Laura Camila"/>
+                                            <h:message for="nombres" styleClass="reg-field-error"/>
+                                        </div>
 
-                            <h:panelGroup>
-                                <p:outputLabel for="tipoDocumento" value="Tipo de Documento:"/>
-                                <p:selectOneMenu id="tipoDocumento"
-                                                 value="#{registroClienteController.tipoDocumento}"
-                                                 required="true"
-                                                 requiredMessage="Selecciona tu tipo de documento."
-                                                 appendTo="@(body)">
-                                    <f:selectItem itemValue="#{null}" itemLabel="-- Seleccione --" noSelectionOption="true"/>
-                                    <f:selectItem itemValue="C.C." itemLabel="Cédula de Ciudadanía (C.C.)"/>
-                                    <f:selectItem itemValue="T.I." itemLabel="Tarjeta de Identidad (T.I.)"/>
-                                    <f:selectItem itemValue="C. Ext" itemLabel="Cédula de Extranjería"/>
-                                    <f:selectItem itemValue="Pasaporte" itemLabel="Pasaporte"/>
-                                </p:selectOneMenu>
-                                <p:message for="tipoDocumento"/>
-                            </h:panelGroup>
+                                        <div class="reg-field">
+                                            <h:outputLabel for="apellidos" styleClass="reg-label">
+                                                Apellidos <span class="reg-required">*</span>
+                                            </h:outputLabel>
+                                            <h:inputText id="apellidos"
+                                                         value="#{registroClienteController.apellidos}"
+                                                         required="true"
+                                                         maxlength="120"
+                                                         requiredMessage="Los apellidos son obligatorios."
+                                                         styleClass="reg-input"
+                                                         a:placeholder="Ej: Martínez Rojas"/>
+                                            <h:message for="apellidos" styleClass="reg-field-error"/>
+                                        </div>
 
-                            <h:panelGroup>
-                                <p:outputLabel for="numeroDocumento" value="Número de Documento:"/>
-                                <p:inputText id="numeroDocumento"
-                                             value="#{registroClienteController.numeroDocumento}"
-                                             required="true"
-                                             maxlength="15"
-                                             placeholder="Solo números (ej: 1012345678)"
-                                             requiredMessage="El número de documento es obligatorio."
-                                             validatorMessage="Ingresa un número de documento válido (5 a 15 dígitos).">
-                                    <f:validateRegex pattern="^\d{5,15}$"/>
-                                </p:inputText>
-                                <p:message for="numeroDocumento"/>
-                            </h:panelGroup>
+                                        <div class="reg-field">
+                                            <h:outputLabel for="tipoDocumento" styleClass="reg-label">
+                                                Tipo de Documento <span class="reg-required">*</span>
+                                            </h:outputLabel>
+                                            <h:selectOneMenu id="tipoDocumento"
+                                                             value="#{registroClienteController.tipoDocumento}"
+                                                             required="true"
+                                                             requiredMessage="Selecciona tu tipo de documento."
+                                                             styleClass="reg-select">
+                                                <f:selectItem itemValue="#{null}" itemLabel="-- Seleccione --" noSelectionOption="true"/>
+                                                <f:selectItem itemValue="C.C." itemLabel="Cédula de Ciudadanía (C.C.)"/>
+                                                <f:selectItem itemValue="T.I." itemLabel="Tarjeta de Identidad (T.I.)"/>
+                                                <f:selectItem itemValue="C. Ext" itemLabel="Cédula de Extranjería"/>
+                                                <f:selectItem itemValue="Pasaporte" itemLabel="Pasaporte"/>
+                                            </h:selectOneMenu>
+                                            <h:message for="tipoDocumento" styleClass="reg-field-error"/>
+                                        </div>
 
-                            <h:panelGroup>
-                                <p:outputLabel for="tipoTelefono" value="Tipo de Teléfono:"/>
-                                <p:selectOneMenu id="tipoTelefono"
-                                                 value="#{registroClienteController.tipoTelefono}"
-                                                 required="true"
-                                                 requiredMessage="Selecciona el tipo de teléfono."
-                                                 appendTo="@(body)">
-                                    <f:selectItem itemValue="#{null}" itemLabel="-- Seleccione --" noSelectionOption="true"/>
-                                    <f:selectItem itemValue="Celular" itemLabel="Celular"/>
-                                    <f:selectItem itemValue="Fijo" itemLabel="Fijo"/>
-                                </p:selectOneMenu>
-                                <p:message for="tipoTelefono"/>
-                            </h:panelGroup>
+                                        <div class="reg-field">
+                                            <h:outputLabel for="numeroDocumento" styleClass="reg-label">
+                                                Número de Documento <span class="reg-required">*</span>
+                                            </h:outputLabel>
+                                            <h:inputText id="numeroDocumento"
+                                                         value="#{registroClienteController.numeroDocumento}"
+                                                         required="true"
+                                                         maxlength="15"
+                                                         requiredMessage="El número de documento es obligatorio."
+                                                         validatorMessage="Ingresa un documento válido (5 a 15 dígitos)."
+                                                         styleClass="reg-input"
+                                                         a:inputmode="numeric"
+                                                         a:placeholder="Solo números (ej: 1012345678)">
+                                                <f:validateRegex pattern="^\d{5,15}$"/>
+                                            </h:inputText>
+                                            <h:message for="numeroDocumento" styleClass="reg-field-error"/>
+                                        </div>
 
-                            <h:panelGroup>
-                                <p:outputLabel for="numeroTelefono" value="Número de Teléfono:"/>
-                                <p:inputText id="numeroTelefono"
-                                             value="#{registroClienteController.numeroTelefono}"
-                                             required="true"
-                                             maxlength="15"
-                                             placeholder="Ej: 3001234567"
-                                             requiredMessage="El número de teléfono es obligatorio."
-                                             validatorMessage="Ingresa un número de teléfono válido (7 a 15 dígitos).">
-                                    <f:validateRegex pattern="^[0-9]{7,15}$"/>
-                                </p:inputText>
-                                <p:message for="numeroTelefono"/>
-                            </h:panelGroup>
+                                        <div class="reg-field">
+                                            <h:outputLabel for="tipoTelefono" styleClass="reg-label">
+                                                Tipo de Teléfono <span class="reg-required">*</span>
+                                            </h:outputLabel>
+                                            <h:selectOneMenu id="tipoTelefono"
+                                                             value="#{registroClienteController.tipoTelefono}"
+                                                             required="true"
+                                                             requiredMessage="Selecciona el tipo de teléfono."
+                                                             styleClass="reg-select">
+                                                <f:selectItem itemValue="#{null}" itemLabel="-- Seleccione --" noSelectionOption="true"/>
+                                                <f:selectItem itemValue="Celular" itemLabel="Celular"/>
+                                                <f:selectItem itemValue="Fijo" itemLabel="Fijo"/>
+                                            </h:selectOneMenu>
+                                            <h:message for="tipoTelefono" styleClass="reg-field-error"/>
+                                        </div>
 
-                            <h:panelGroup>
-                                <p:outputLabel for="correoElectronico" value="Correo Electrónico:"/>
-                                <p:inputText id="correoElectronico"
-                                             value="#{registroClienteController.correoElectronico}"
-                                             required="true"
-                                             maxlength="180"
-                                             placeholder="correo@ejemplo.com"
-                                             requiredMessage="El correo electrónico es obligatorio."
-                                             validatorMessage="Ingresa un correo electrónico válido.">
-                                    <f:validateRegex pattern="^[\w.%+-]+@[\w.-]+\.[a-zA-Z]{2,6}$"/>
-                                </p:inputText>
-                                <p:message for="correoElectronico"/>
-                            </h:panelGroup>
+                                        <div class="reg-field">
+                                            <h:outputLabel for="numeroTelefono" styleClass="reg-label">
+                                                Número de Teléfono <span class="reg-required">*</span>
+                                            </h:outputLabel>
+                                            <h:inputText id="numeroTelefono"
+                                                         value="#{registroClienteController.numeroTelefono}"
+                                                         required="true"
+                                                         maxlength="15"
+                                                         requiredMessage="El número de teléfono es obligatorio."
+                                                         validatorMessage="Ingresa un teléfono válido (7 a 15 dígitos)."
+                                                         styleClass="reg-input"
+                                                         a:inputmode="tel"
+                                                         a:placeholder="Ej: 3001234567">
+                                                <f:validateRegex pattern="^[0-9]{7,15}$"/>
+                                            </h:inputText>
+                                            <h:message for="numeroTelefono" styleClass="reg-field-error"/>
+                                        </div>
 
-                            <h:panelGroup>
-                                <p:outputLabel for="rolAsignado" value="Rol de la Cuenta:"/>
-                                <p:inputText id="rolAsignado"
-                                             value="Cliente"
-                                             readonly="true"
-                                             disabled="true"/>
-                            </h:panelGroup>
-                        </p:panelGrid>
-                    </p:panel>
+                                        <div class="reg-field reg-field--full">
+                                            <h:outputLabel for="correoElectronico" styleClass="reg-label">
+                                                Correo Electrónico <span class="reg-required">*</span>
+                                            </h:outputLabel>
+                                            <h:inputText id="correoElectronico"
+                                                         value="#{registroClienteController.correoElectronico}"
+                                                         required="true"
+                                                         maxlength="180"
+                                                         requiredMessage="El correo electrónico es obligatorio."
+                                                         validatorMessage="Ingresa un correo electrónico válido."
+                                                         styleClass="reg-input"
+                                                         a:type="email"
+                                                         a:placeholder="correo@ejemplo.com">
+                                                <f:validateRegex pattern="^[\w.%+-]+@[\w.-]+\.[a-zA-Z]{2,6}$"/>
+                                            </h:inputText>
+                                            <h:message for="correoElectronico" styleClass="reg-field-error"/>
+                                        </div>
+                                    </div>
+                                </div>
 
-                    <p:panel header="2. Credenciales de Acceso" style="margin-bottom: 12px;">
-                        <p:panelGrid columns="2" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
-                            <h:panelGroup>
-                                <p:outputLabel for="username" value="Nombre de Usuario:"/>
-                                <p:inputText id="username"
-                                             value="#{registroClienteController.username}"
-                                             required="true"
-                                             maxlength="40"
-                                             placeholder="Ej: laura.martinez"
-                                             requiredMessage="El nombre de usuario es obligatorio."
-                                             validatorMessage="Usa entre 4 y 40 caracteres (letras, números, punto, guion o guion bajo).">
-                                    <f:validateRegex pattern="^[a-zA-Z0-9._-]{4,40}$"/>
-                                </p:inputText>
-                                <p:message for="username"/>
-                            </h:panelGroup>
+                                <div class="reg-section">
+                                    <h3 class="reg-section__title">
+                                        <i class="fas fa-lock"></i> 2. Credenciales de Acceso
+                                    </h3>
+                                    <div class="reg-grid">
+                                        <div class="reg-field reg-field--full">
+                                            <h:outputLabel for="username" styleClass="reg-label">
+                                                Nombre de Usuario <span class="reg-required">*</span>
+                                            </h:outputLabel>
+                                            <h:inputText id="username"
+                                                         value="#{registroClienteController.username}"
+                                                         required="true"
+                                                         maxlength="40"
+                                                         requiredMessage="El nombre de usuario es obligatorio."
+                                                         validatorMessage="Usa entre 4 y 40 caracteres (letras, números, punto, guion o guion bajo)."
+                                                         styleClass="reg-input"
+                                                         a:autocomplete="username"
+                                                         a:placeholder="Ej: laura.martinez">
+                                                <f:validateRegex pattern="^[a-zA-Z0-9._-]{4,40}$"/>
+                                            </h:inputText>
+                                            <span class="reg-hint">Sin espacios. Mínimo 4 caracteres. Tu cuenta se creará automáticamente con rol Cliente.</span>
+                                            <h:message for="username" styleClass="reg-field-error"/>
+                                        </div>
 
-                            <h:panelGroup>
-                                <p:outputLabel value="Tipo de acceso:"/>
-                                <p:inputText value="Portal de Clientes UMTS" readonly="true" disabled="true"/>
-                            </h:panelGroup>
+                                        <div class="reg-field">
+                                            <h:outputLabel for="password" styleClass="reg-label">
+                                                Contraseña <span class="reg-required">*</span>
+                                            </h:outputLabel>
+                                            <div class="reg-input-wrap">
+                                                <h:inputSecret id="password"
+                                                               value="#{registroClienteController.password}"
+                                                               required="true"
+                                                               redisplay="false"
+                                                               requiredMessage="La contraseña es obligatoria."
+                                                               styleClass="reg-input"
+                                                               a:autocomplete="new-password"
+                                                               a:placeholder="Mínimo 4 caracteres"
+                                                               onkeyup="actualizarFuerza(this.value)"/>
+                                                <button type="button" class="reg-eye-btn"
+                                                        onclick="togglePass('registroClienteForm:password', this)"
+                                                        title="Mostrar u ocultar contraseña">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                            </div>
+                                            <span id="passwordStrengthLabel" class="reg-strength"></span>
+                                            <h:message for="password" styleClass="reg-field-error"/>
+                                        </div>
 
-                            <h:panelGroup>
-                                <p:outputLabel for="password" value="Contraseña:"/>
-                                <p:password id="password"
-                                            value="#{registroClienteController.password}"
-                                            required="true"
-                                            feedback="true"
-                                            promptLabel="Ingresa tu contraseña"
-                                            weakLabel="Débil"
-                                            goodLabel="Media"
-                                            strongLabel="Fuerte"
-                                            redisplay="false"
-                                            placeholder="Mínimo 4 caracteres"
-                                            requiredMessage="La contraseña es obligatoria."/>
-                                <p:message for="password"/>
-                            </h:panelGroup>
+                                        <div class="reg-field">
+                                            <h:outputLabel for="confirmarPassword" styleClass="reg-label">
+                                                Confirmar Contraseña <span class="reg-required">*</span>
+                                            </h:outputLabel>
+                                            <div class="reg-input-wrap">
+                                                <h:inputSecret id="confirmarPassword"
+                                                               value="#{registroClienteController.confirmarPassword}"
+                                                               required="true"
+                                                               redisplay="false"
+                                                               requiredMessage="Debes confirmar tu contraseña."
+                                                               styleClass="reg-input"
+                                                               a:autocomplete="new-password"
+                                                               a:placeholder="Repite la contraseña"/>
+                                                <button type="button" class="reg-eye-btn"
+                                                        onclick="togglePass('registroClienteForm:confirmarPassword', this)"
+                                                        title="Mostrar u ocultar contraseña">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                            </div>
+                                            <h:message for="confirmarPassword" styleClass="reg-field-error"/>
+                                        </div>
+                                    </div>
+                                </div>
 
-                            <h:panelGroup>
-                                <p:outputLabel for="confirmarPassword" value="Confirmar Contraseña:"/>
-                                <p:password id="confirmarPassword"
-                                            value="#{registroClienteController.confirmarPassword}"
-                                            required="true"
-                                            redisplay="false"
-                                            placeholder="Repite la contraseña"
-                                            requiredMessage="Debes confirmar tu contraseña."/>
-                                <p:message for="confirmarPassword"/>
-                            </h:panelGroup>
-                        </p:panelGrid>
-                    </p:panel>
+                                <details class="reg-details">
+                                    <summary>
+                                        <span><i class="fas fa-map-marker-alt"></i> 3. Dirección de Contacto (Opcional)</span>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </summary>
+                                    <div class="reg-details__body">
+                                        <div class="reg-grid">
+                                            <div class="reg-field">
+                                                <h:outputLabel for="localidad" value="Localidad" styleClass="reg-label"/>
+                                                <h:selectOneMenu id="localidad"
+                                                                 value="#{registroClienteController.localidad}"
+                                                                 styleClass="reg-select">
+                                                    <f:selectItem itemValue="#{null}" itemLabel="-- Opcional --" noSelectionOption="true"/>
+                                                    <f:selectItem itemValue="Usaquén" itemLabel="Usaquén"/>
+                                                    <f:selectItem itemValue="Chapinero" itemLabel="Chapinero"/>
+                                                    <f:selectItem itemValue="Santa Fe" itemLabel="Santa Fe"/>
+                                                    <f:selectItem itemValue="San Cristóbal" itemLabel="San Cristóbal"/>
+                                                    <f:selectItem itemValue="Usme" itemLabel="Usme"/>
+                                                    <f:selectItem itemValue="Tunjuelito Comercial" itemLabel="Tunjuelito"/>
+                                                    <f:selectItem itemValue="Bosa" itemLabel="Bosa"/>
+                                                    <f:selectItem itemValue="Kennedy" itemLabel="Kennedy"/>
+                                                    <f:selectItem itemValue="Fontibón" itemLabel="Fontibón"/>
+                                                    <f:selectItem itemValue="Engativá" itemLabel="Engativá"/>
+                                                    <f:selectItem itemValue="Suba" itemLabel="Suba"/>
+                                                    <f:selectItem itemValue="Barrios Unidos" itemLabel="Barrios Unidos"/>
+                                                    <f:selectItem itemValue="Teusaquillo" itemLabel="Teusaquillo"/>
+                                                    <f:selectItem itemValue="Los Mártires" itemLabel="Los Mártires"/>
+                                                    <f:selectItem itemValue="Antonio Nariño" itemLabel="Antonio Nariño"/>
+                                                    <f:selectItem itemValue="Puente Aranda" itemLabel="Puente Aranda"/>
+                                                    <f:selectItem itemValue="La Candelaria" itemLabel="La Candelaria"/>
+                                                    <f:selectItem itemValue="Rafael Uribe Uribe" itemLabel="Rafael Uribe Uribe"/>
+                                                    <f:selectItem itemValue="Ciudad Bolívar" itemLabel="Ciudad Bolívar"/>
+                                                    <f:selectItem itemValue="Sumapaz" itemLabel="Sumapaz"/>
+                                                </h:selectOneMenu>
+                                            </div>
 
-                    <p:panel header="3. Dirección de Contacto (Opcional)"
-                             toggleable="true"
-                             collapsed="true"
-                             style="margin-bottom: 12px;">
-                        <p:panelGrid columns="2" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
-                            <h:panelGroup>
-                                <p:outputLabel for="localidad" value="Localidad:"/>
-                                <p:selectOneMenu id="localidad"
-                                                 value="#{registroClienteController.localidad}"
-                                                 appendTo="@(body)">
-                                    <f:selectItem itemValue="#{null}" itemLabel="-- Opcional --" noSelectionOption="true"/>
-                                    <f:selectItem itemValue="Usaquén" itemLabel="Usaquén"/>
-                                    <f:selectItem itemValue="Chapinero" itemLabel="Chapinero"/>
-                                    <f:selectItem itemValue="Santa Fe" itemLabel="Santa Fe"/>
-                                    <f:selectItem itemValue="San Cristóbal" itemLabel="San Cristóbal"/>
-                                    <f:selectItem itemValue="Usme" itemLabel="Usme"/>
-                                    <f:selectItem itemValue="Tunjuelito Comercial" itemLabel="Tunjuelito"/>
-                                    <f:selectItem itemValue="Bosa" itemLabel="Bosa"/>
-                                    <f:selectItem itemValue="Kennedy" itemLabel="Kennedy"/>
-                                    <f:selectItem itemValue="Fontibón" itemLabel="Fontibón"/>
-                                    <f:selectItem itemValue="Engativá" itemLabel="Engativá"/>
-                                    <f:selectItem itemValue="Suba" itemLabel="Suba"/>
-                                    <f:selectItem itemValue="Barrios Unidos" itemLabel="Barrios Unidos"/>
-                                    <f:selectItem itemValue="Teusaquillo" itemLabel="Teusaquillo"/>
-                                    <f:selectItem itemValue="Los Mártires" itemLabel="Los Mártires"/>
-                                    <f:selectItem itemValue="Antonio Nariño" itemLabel="Antonio Nariño"/>
-                                    <f:selectItem itemValue="Puente Aranda" itemLabel="Puente Aranda"/>
-                                    <f:selectItem itemValue="La Candelaria" itemLabel="La Candelaria"/>
-                                    <f:selectItem itemValue="Rafael Uribe Uribe" itemLabel="Rafael Uribe Uribe"/>
-                                    <f:selectItem itemValue="Ciudad Bolívar" itemLabel="Ciudad Bolívar"/>
-                                    <f:selectItem itemValue="Sumapaz" itemLabel="Sumapaz"/>
-                                </p:selectOneMenu>
-                            </h:panelGroup>
+                                            <div class="reg-field">
+                                                <h:outputLabel for="barrio" value="Barrio" styleClass="reg-label"/>
+                                                <h:inputText id="barrio"
+                                                             value="#{registroClienteController.barrio}"
+                                                             maxlength="120"
+                                                             styleClass="reg-input"
+                                                             a:placeholder="Ej: Santa Lucía"/>
+                                            </div>
 
-                            <h:panelGroup>
-                                <p:outputLabel for="barrio" value="Barrio:"/>
-                                <p:inputText id="barrio"
-                                             value="#{registroClienteController.barrio}"
-                                             maxlength="120"
-                                             placeholder="Ej: Santa Lucía"/>
-                            </h:panelGroup>
+                                            <div class="reg-field">
+                                                <h:outputLabel for="direccion" value="Dirección" styleClass="reg-label"/>
+                                                <h:inputText id="direccion"
+                                                             value="#{registroClienteController.direccion}"
+                                                             maxlength="200"
+                                                             styleClass="reg-input"
+                                                             a:placeholder="Ej: Calle 45 Sur # 20-36"/>
+                                            </div>
 
-                            <h:panelGroup>
-                                <p:outputLabel for="direccion" value="Dirección:"/>
-                                <p:inputText id="direccion"
-                                             value="#{registroClienteController.direccion}"
-                                             maxlength="200"
-                                             placeholder="Ej: Calle 45 Sur # 20-36"/>
-                            </h:panelGroup>
+                                            <div class="reg-field">
+                                                <h:outputLabel for="tipoUbicacion" value="Tipo de Ubicación" styleClass="reg-label"/>
+                                                <h:selectOneMenu id="tipoUbicacion"
+                                                                 value="#{registroClienteController.tipoUbicacion}"
+                                                                 styleClass="reg-select">
+                                                    <f:selectItem itemValue="#{null}" itemLabel="-- Opcional --" noSelectionOption="true"/>
+                                                    <f:selectItem itemValue="Casa" itemLabel="Casa"/>
+                                                    <f:selectItem itemValue="Conjunto Residencial" itemLabel="Conjunto Residencial"/>
+                                                    <f:selectItem itemValue="Centro comercial" itemLabel="Centro Comercial"/>
+                                                    <f:selectItem itemValue="Edificio" itemLabel="Edificio"/>
+                                                </h:selectOneMenu>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </details>
 
-                            <h:panelGroup>
-                                <p:outputLabel for="tipoUbicacion" value="Tipo de Ubicación:"/>
-                                <p:selectOneMenu id="tipoUbicacion"
-                                                 value="#{registroClienteController.tipoUbicacion}"
-                                                 appendTo="@(body)">
-                                    <f:selectItem itemValue="#{null}" itemLabel="-- Opcional --" noSelectionOption="true"/>
-                                    <f:selectItem itemValue="Casa" itemLabel="Casa"/>
-                                    <f:selectItem itemValue="Conjunto Residencial" itemLabel="Conjunto Residencial"/>
-                                    <f:selectItem itemValue="Centro comercial" itemLabel="Centro Comercial"/>
-                                    <f:selectItem itemValue="Edificio" itemLabel="Edificio"/>
-                                </p:selectOneMenu>
-                            </h:panelGroup>
-                        </p:panelGrid>
-                    </p:panel>
+                                <div class="reg-actions">
+                                    <h:link outcome="/views/login/login.xhtml" styleClass="reg-link-back">
+                                        <i class="fas fa-arrow-left"></i>
+                                        <span>¿Ya tienes cuenta? <strong>Inicia sesión</strong></span>
+                                    </h:link>
 
-                    <p:toolbar>
-                        <p:toolbarGroup align="left">
-                            <p:button value="Ya tengo cuenta"
-                                      outcome="/views/login/login.xhtml"
-                                      icon="ui-icon-key"/>
-                        </p:toolbarGroup>
-                        <p:toolbarGroup align="right">
-                            <p:commandButton value="Limpiar"
-                                             icon="ui-icon-refresh"
-                                             action="#{registroClienteController.limpiarFormulario}"
-                                             process="@this"
-                                             update=":registroClienteForm"
-                                             style="margin-right: 6px;"/>
-                            <p:commandButton id="btnCrearCuenta"
-                                             value="Crear Cuenta"
-                                             icon="ui-icon-check"
-                                             action="#{registroClienteController.registrarCliente}"
-                                             update=":registroClienteForm :growl"/>
-                        </p:toolbarGroup>
-                    </p:toolbar>
-                </h:panelGroup>
-            </p:panel>
-        </h:form>
+                                    <div class="reg-actions__right">
+                                        <h:link outcome="/views/login/registro_cliente.xhtml" styleClass="reg-btn reg-btn--secondary">
+                                            <i class="fas fa-undo"></i> Limpiar
+                                        </h:link>
+                                        <h:commandButton id="btnCrearCuenta"
+                                                         value="Crear Cuenta"
+                                                         action="#{registroClienteController.registrarCliente}"
+                                                         styleClass="reg-btn reg-btn--primary"/>
+                                    </div>
+                                </div>
+                            </h:panelGroup>
+                        </h:form>
+                    </div>
+                </div>
+            </main>
+
+            <footer class="reg-footer">
+                © UM Technical Services — Bogotá, Colombia
+            </footer>
+        </div>
+
+        <script type="text/javascript">
+            function togglePass(inputId, btn) {
+                var input = document.getElementById(inputId);
+                if (!input) {
+                    return;
+                }
+                var icon = btn.querySelector('i');
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    if (icon) {
+                        icon.className = 'fas fa-eye-slash';
+                    }
+                } else {
+                    input.type = 'password';
+                    if (icon) {
+                        icon.className = 'fas fa-eye';
+                    }
+                }
+            }
+
+            function actualizarFuerza(val) {
+                var el = document.getElementById('passwordStrengthLabel');
+                if (!el) {
+                    return;
+                }
+                if (!val) {
+                    el.textContent = '';
+                    return;
+                }
+                if (val.length >= 8 &amp;&amp; /[A-Z]/.test(val) &amp;&amp; /[0-9]/.test(val)) {
+                    el.textContent = 'Seguridad: Fuerte';
+                    el.style.color = '#10b981';
+                } else if (val.length >= 6) {
+                    el.textContent = 'Seguridad: Media';
+                    el.style.color = '#f59e0b';
+                } else {
+                    el.textContent = 'Seguridad: Débil (mínimo 4 caracteres)';
+                    el.style.color = '#f87171';
+                }
+            }
+        </script>
     </h:body>
 </html>
