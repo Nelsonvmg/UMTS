@@ -11,19 +11,99 @@
 
     <ui:define name="bodyContent">
         <h:outputStylesheet name="css/parametros.css"/>
-        <p:growl id="growl" showDetail="true" life="4000"/>
+        <p:growl id="growl" showDetail="true" life="4500"/>
 
-        <h:form id="formBuscarPersona">
-            <p:fieldset legend="Buscar Técnico / Persona" styleClass="my-fieldset">
-                <p:inputText value="#{personasBean.filtroBusqueda}" placeholder="Nombres, apellidos o documento..." style="width:280px; margin-right:8px;"/>
-                <p:commandButton value="Buscar" icon="ui-icon-search" action="#{personasBean.buscarPersonas}" update=":panelPersona:personasTable" style="margin-right:6px;"/>
-                <p:commandButton value="Limpiar" icon="ui-icon-refresh" action="#{personasBean.limpiarBusqueda}" update=":formBuscarPersona :panelPersona:personasTable"/>
-            </p:fieldset>
+        <h:form id="panelPersona">
+            <p:panel header="Gestión de Fotografías de Técnicos (RF007)" style="margin: 16px auto;">
+                <f:facet name="actions">
+                    <p:commandButton icon="ui-icon-closethick"
+                                     action="#{personasBean.cerrarVista}"
+                                     title="Cerrar"
+                                     ajax="false"
+                                     immediate="true"/>
+                </f:facet>
+
+                <p:toolbar style="margin-bottom: 12px;">
+                    <p:toolbarGroup align="left">
+                        <p:inputText value="#{personasBean.filtroBusqueda}"
+                                     placeholder="Nombres, apellidos o documento..."
+                                     style="margin-right: 6px;"/>
+                        <p:commandButton value="Buscar"
+                                         icon="ui-icon-search"
+                                         action="#{personasBean.buscarPersonas}"
+                                         update="personasTable"
+                                         style="margin-right: 6px;"/>
+                        <p:commandButton value="Limpiar"
+                                         icon="ui-icon-refresh"
+                                         action="#{personasBean.limpiarBusqueda}"
+                                         update="@form"/>
+                    </p:toolbarGroup>
+                    <p:toolbarGroup align="right">
+                        <p:commandButton value="Guardar Cambios de URL"
+                                         actionListener="#{personasBean.guardarCambios}"
+                                         update="personasTable :growl"
+                                         icon="ui-icon-disk"/>
+                    </p:toolbarGroup>
+                </p:toolbar>
+
+                <p:dataTable id="personasTable"
+                             var="persona"
+                             value="#{personasBean.personasList}"
+                             editable="true"
+                             editMode="row"
+                             rowKey="#{persona.idCliente}"
+                             emptyMessage="No se encontraron registros"
+                             paginator="true"
+                             rows="10"
+                             reflow="true">
+                    <p:column headerText="Fotografía" style="width: 75px; text-align: center;">
+                        <h:graphicImage value="#{persona.fotoUrl}"
+                                        rendered="#{not empty persona.fotoUrl}"
+                                        style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover;"/>
+                        <h:outputText value="Sin foto" rendered="#{empty persona.fotoUrl}"/>
+                    </p:column>
+                    <p:column headerText="Nombres">
+                        <h:outputText value="#{persona.nombres}"/>
+                    </p:column>
+                    <p:column headerText="Apellidos">
+                        <h:outputText value="#{persona.apellidos}"/>
+                    </p:column>
+                    <p:column headerText="Documento">
+                        <h:outputText value="#{persona.tipoDocumento} #{persona.numeroDocumento}"/>
+                    </p:column>
+                    <p:column headerText="Teléfono">
+                        <h:outputText value="#{persona.numeroTelefono}"/>
+                    </p:column>
+                    <p:column headerText="URL Foto">
+                        <p:cellEditor>
+                            <f:facet name="output"><h:outputText value="#{persona.fotoUrl}"/></f:facet>
+                            <f:facet name="input"><p:inputText value="#{persona.fotoUrl}" style="width: 100%;"/></f:facet>
+                        </p:cellEditor>
+                    </p:column>
+                    <p:column headerText="Editar URL" style="width: 70px; text-align: center;">
+                        <p:rowEditor/>
+                    </p:column>
+                    <p:column headerText="Acciones" style="width: 130px;">
+                        <p:commandButton value="Subir Foto"
+                                         icon="ui-icon-image"
+                                         actionListener="#{personasBean.prepararSubidaFoto(persona)}"
+                                         update=":fileUploadForm"
+                                         oncomplete="PF('fileUploadDialog').show()"/>
+                    </p:column>
+                </p:dataTable>
+            </p:panel>
         </h:form>
 
-        <p:dialog header="Subir Fotografía de Técnico" widgetVar="fileUploadDialog" modal="true" appendTo="@(body)" resizable="false" width="500" responsive="true">
+        <p:dialog header="Subir Fotografía de Técnico"
+                  widgetVar="fileUploadDialog"
+                  modal="true"
+                  appendTo="@(body)"
+                  responsive="true"
+                  resizable="false"
+                  width="500">
             <h:form id="fileUploadForm" enctype="multipart/form-data">
-                <p:outputLabel value="Persona seleccionada: #{personasBean.selectedPersona.nombres} #{personasBean.selectedPersona.apellidos}" style="font-weight:bold; display:block; margin-bottom:10px;"/>
+                <p:outputLabel value="Persona seleccionada: #{personasBean.selectedPersona.nombres} #{personasBean.selectedPersona.apellidos}"
+                               style="font-weight: bold; display: block; margin-bottom: 10px;"/>
                 <p:fileUpload listener="#{personasBean.uploadFile}"
                               mode="advanced"
                               dragDropSupport="true"
@@ -34,58 +114,13 @@
                               cancelLabel="Cancelar"
                               update=":panelPersona:personasTable :growl"
                               oncomplete="PF('fileUploadDialog').hide()"/>
-                <div style="margin-top:10px; text-align:right;">
-                    <p:commandButton value="Cerrar" onclick="PF('fileUploadDialog').hide()" type="button"/>
-                </div>
+                <p:separator/>
+                <p:toolbar>
+                    <p:toolbarGroup align="right">
+                        <p:commandButton value="Cerrar" icon="ui-icon-close" onclick="PF('fileUploadDialog').hide()" type="button"/>
+                    </p:toolbarGroup>
+                </p:toolbar>
             </h:form>
         </p:dialog>
-
-        <h:form id="panelPersona">
-            <p:fieldset legend="Gestión de Fotografías de Técnicos (RF007)" styleClass="my-fieldset">
-                <h:panelGroup styleClass="close-button">
-                    <p:commandButton icon="ui-icon-closethick" action="#{personasBean.cerrarVista}" title="Cerrar" ajax="false" immediate="true"/>
-                </h:panelGroup>
-
-                <p:dataTable var="persona" value="#{personasBean.personasList}" id="personasTable"
-                             editable="true" editMode="row"
-                             rowKey="#{persona.idCliente}" emptyMessage="No se encontraron registros"
-                             paginator="true" rows="10" reflow="true">
-
-                    <p:column headerText="Nombres"><h:outputText value="#{persona.nombres}"/></p:column>
-                    <p:column headerText="Apellidos"><h:outputText value="#{persona.apellidos}"/></p:column>
-                    <p:column headerText="Documento"><h:outputText value="#{persona.tipoDocumento} #{persona.numeroDocumento}"/></p:column>
-                    <p:column headerText="Teléfono"><h:outputText value="#{persona.numeroTelefono}"/></p:column>
-                    <p:column headerText="Estado" style="width:80px;">
-                        <h:outputText value="#{persona.estado ? 'Activo' : 'Inactivo'}"/>
-                    </p:column>
-                    <p:column headerText="URL Foto">
-                        <p:cellEditor>
-                            <f:facet name="output"><h:outputText value="#{persona.fotoUrl}"/></f:facet>
-                            <f:facet name="input"><p:inputText value="#{persona.fotoUrl}" style="width:100%"/></f:facet>
-                        </p:cellEditor>
-                    </p:column>
-                    <p:column headerText="Fotografía" style="width:70px; text-align:center;">
-                        <h:graphicImage value="#{persona.fotoUrl}" rendered="#{not empty persona.fotoUrl}" style="width:48px; height:48px; border-radius:50%; object-fit:cover;"/>
-                        <h:outputText value="Sin foto" rendered="#{empty persona.fotoUrl}"/>
-                    </p:column>
-                    <p:column style="width:36px">
-                        <p:rowEditor/>
-                    </p:column>
-                    <p:column headerText="Acciones" style="width:130px;">
-                        <p:commandButton value="Subir Foto" icon="ui-icon-image"
-                                         actionListener="#{personasBean.prepararSubidaFoto(persona)}"
-                                         update=":fileUploadForm"
-                                         oncomplete="PF('fileUploadDialog').show()"/>
-                    </p:column>
-                </p:dataTable>
-
-                <div style="margin-top:12px;">
-                    <p:commandButton value="Guardar Cambios de URL"
-                                     actionListener="#{personasBean.guardarCambios}"
-                                     update=":panelPersona:personasTable :growl"
-                                     icon="ui-icon-disk"/>
-                </div>
-            </p:fieldset>
-        </h:form>
     </ui:define>
 </ui:composition>

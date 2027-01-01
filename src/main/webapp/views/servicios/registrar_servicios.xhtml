@@ -11,32 +11,62 @@
 
     <ui:define name="bodyContent">
         <h:outputStylesheet name="css/parametros.css"/>
+        <p:growl id="growl" showDetail="true" life="4500"/>
 
         <h:form id="registroServiciosForm">
-            <p:fieldset legend="Registro de Servicios (RF009)" styleClass="my-fieldset">
-                <h:panelGroup styleClass="close-button">
-                    <p:commandButton icon="ui-icon-closethick" action="#{serviciosController.cerrarVista}" title="Cerrar" ajax="false" immediate="true"/>
-                </h:panelGroup>
+            <p:panel header="Registrar Nuevo Servicio Técnico (RF009)" style="max-width: 780px; margin: 16px auto;">
+                <f:facet name="actions">
+                    <p:commandButton icon="ui-icon-closethick"
+                                     action="#{serviciosController.cerrarVista}"
+                                     title="Cerrar"
+                                     ajax="false"
+                                     immediate="true"/>
+                </f:facet>
 
                 <p:messages id="messages" closable="true" showDetail="true"/>
 
-                <p:panel header="Nuevo Servicio Técnico">
-                    <p:panelGrid columns="2" style="width:100%; max-width:650px;">
-                        <p:outputLabel for="nombreServicio" value="Nombre del Servicio *:" />
-                        <p:inputText id="nombreServicio" value="#{serviciosController.servicioSeleccionado.nombreServicio}" required="true" requiredMessage="El nombre del servicio es obligatorio" style="width:100%;"/>
+                <p:panelGrid columns="1" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
+                    <p:outputLabel for="nombreServicio" value="Nombre del Servicio:"/>
+                    <p:inputText id="nombreServicio"
+                                 value="#{serviciosController.servicioSeleccionado.nombreServicio}"
+                                 required="true"
+                                 placeholder="Ej: Mantenimiento Preventivo Impresora"
+                                 requiredMessage="El nombre del servicio es obligatorio."/>
+                    <p:message for="nombreServicio"/>
 
-                        <p:outputLabel for="descripcion" value="Descripción *:" />
-                        <p:inputTextarea id="descripcion" value="#{serviciosController.servicioSeleccionado.descripcion}" required="true" requiredMessage="La descripción es obligatoria" rows="4" style="width:100%;"/>
+                    <p:outputLabel for="descripcion" value="Descripción:"/>
+                    <p:inputTextarea id="descripcion"
+                                     value="#{serviciosController.servicioSeleccionado.descripcion}"
+                                     required="true"
+                                     rows="4"
+                                     autoResize="true"
+                                     placeholder="Describe el alcance y actividades técnicas incluidas..."
+                                     requiredMessage="La descripción del servicio es obligatoria."/>
+                    <p:message for="descripcion"/>
 
-                        <p:outputLabel for="precio" value="Precio Base (COP):" />
-                        <p:inputNumber id="precio" value="#{serviciosController.servicioSeleccionado.precio}" decimalPlaces="0" minValue="0" style="width:100%;"/>
-                    </p:panelGrid>
+                    <p:outputLabel for="precio" value="Precio Base (COP):"/>
+                    <p:inputNumber id="precio"
+                                   value="#{serviciosController.servicioSeleccionado.precio}"
+                                   decimalPlaces="0"
+                                   minValue="0"
+                                   symbol="$ "
+                                   placeholder="Ej: 85000"/>
+                </p:panelGrid>
 
-                    <div style="margin-top:12px;">
-                        <p:commandButton value="Guardar Servicio" icon="ui-icon-disk" action="#{serviciosController.registrarServicio}" update="@form"/>
-                    </div>
-                </p:panel>
-            </p:fieldset>
+                <p:separator/>
+
+                <p:toolbar>
+                    <p:toolbarGroup align="left">
+                        <p:button value="Consultar Servicios" icon="ui-icon-search" outcome="consultar_servicio"/>
+                    </p:toolbarGroup>
+                    <p:toolbarGroup align="right">
+                        <p:commandButton value="Guardar Servicio"
+                                         icon="ui-icon-disk"
+                                         action="#{serviciosController.registrarServicio}"
+                                         update="@form :growl"/>
+                    </p:toolbarGroup>
+                </p:toolbar>
+            </p:panel>
         </h:form>
     </ui:define>
 </ui:composition>

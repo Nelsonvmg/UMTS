@@ -11,45 +11,49 @@
 
     <ui:define name="bodyContent">
         <h:outputStylesheet name="css/parametros.css"/>
-        <p:growl id="growl" showDetail="true" life="4000"/>
-
-        <h:form id="buscarElimCalifForm">
-            <p:fieldset legend="Buscar Calificación" styleClass="my-fieldset">
-                <p:inputText value="#{calificacionesController.filtroBusqueda}"
-                             placeholder="Servicio, cliente, # orden o comentario..."
-                             style="width:300px; margin-right:8px;"/>
-                <p:commandButton value="Buscar"
-                                 icon="ui-icon-search"
-                                 action="#{calificacionesController.buscarCalificaciones}"
-                                 update=":eliminarCalifForm:calificacionesTable"
-                                 style="margin-right:6px;"/>
-                <p:commandButton value="Limpiar"
-                                 icon="ui-icon-refresh"
-                                 action="#{calificacionesController.limpiarBusqueda}"
-                                 update=":buscarElimCalifForm :eliminarCalifForm:calificacionesTable"/>
-            </p:fieldset>
-        </h:form>
+        <p:growl id="growl" showDetail="true" life="4500"/>
 
         <h:form id="eliminarCalifForm">
-            <p:fieldset legend="Maestro de Calificaciones — Eliminar" styleClass="my-fieldset">
-                <h:panelGroup styleClass="close-button">
+            <p:panel header="Maestro de Calificaciones — Eliminar" style="margin: 16px auto;">
+                <f:facet name="actions">
                     <p:commandButton icon="ui-icon-closethick"
                                      action="#{calificacionesController.cerrarVista}"
                                      title="Cerrar"
                                      ajax="false"
                                      immediate="true"/>
-                </h:panelGroup>
+                </f:facet>
+
+                <p:toolbar style="margin-bottom: 12px;">
+                    <p:toolbarGroup align="left">
+                        <p:inputText value="#{calificacionesController.filtroBusqueda}"
+                                     placeholder="Servicio, cliente, # orden o comentario..."
+                                     style="margin-right: 6px;"/>
+                        <p:commandButton value="Buscar"
+                                         icon="ui-icon-search"
+                                         action="#{calificacionesController.buscarCalificaciones}"
+                                         update="calificacionesTable"
+                                         style="margin-right: 6px;"/>
+                        <p:commandButton value="Limpiar"
+                                         icon="ui-icon-refresh"
+                                         action="#{calificacionesController.limpiarBusqueda}"
+                                         update="@form"/>
+                    </p:toolbarGroup>
+                    <p:toolbarGroup align="right">
+                        <p:button value="Consultar Calificaciones" icon="ui-icon-search" outcome="consultar_calificacion"/>
+                    </p:toolbarGroup>
+                </p:toolbar>
 
                 <p:dataTable id="calificacionesTable"
                              var="calif"
                              value="#{calificacionesController.listaCalificaciones}"
                              emptyMessage="No se encontraron calificaciones"
                              paginator="true"
-                             rows="10" reflow="true">
-                    <p:column headerText="ID" style="width:55px;">
+                             rows="10"
+                             reflow="true">
+                    <p:column headerText="ID" style="width: 55px;">
                         <h:outputText value="#{calif.idFeedback}"/>
                     </p:column>
-                    <p:column headerText="Orden" style="width:75px;">
+                    <p:column headerText="Orden" style="width: 75px;">
                         <h:outputText value="##{calif.idSolicitud.idSolicitud}"/>
                     </p:column>
                     <p:column headerText="Servicio">
@@ -58,20 +62,20 @@
                     <p:column headerText="Cliente">
                         <h:outputText value="#{calificacionesController.obtenerNombreCliente(calif)}"/>
                     </p:column>
-                    <p:column headerText="Calificación" style="width:140px;">
+                    <p:column headerText="Calificación" style="width: 140px;">
                         <p:rating value="#{calif.calificacion}" stars="5" readonly="true"/>
                     </p:column>
                     <p:column headerText="Comentario">
                         <h:outputText value="#{calif.comentario}"/>
                     </p:column>
-                    <p:column headerText="Acciones" style="width:125px;">
+                    <p:column headerText="Acciones" style="width: 125px;">
                         <p:commandButton value="Eliminar"
                                          icon="ui-icon-trash"
                                          actionListener="#{calificacionesController.prepararEliminacion(calif)}"
                                          oncomplete="PF('confirmElimCalifDialog').show()"/>
                     </p:column>
                 </p:dataTable>
-            </p:fieldset>
+            </p:panel>
         </h:form>
 
         <p:confirmDialog widgetVar="confirmElimCalifDialog"
@@ -81,10 +85,15 @@
                          appendTo="@(body)">
             <h:form id="confirmElimCalifForm">
                 <p:commandButton value="Sí, eliminar"
+                                 icon="ui-icon-check"
                                  action="#{calificacionesController.eliminarCalificacion}"
                                  update=":eliminarCalifForm:calificacionesTable :growl"
-                                 oncomplete="PF('confirmElimCalifDialog').hide()"/>
-                <p:commandButton value="Cancelar" type="button" onclick="PF('confirmElimCalifDialog').hide()"/>
+                                 oncomplete="PF('confirmElimCalifDialog').hide()"
+                                 style="margin-right: 6px;"/>
+                <p:commandButton value="Cancelar"
+                                 type="button"
+                                 icon="ui-icon-close"
+                                 onclick="PF('confirmElimCalifDialog').hide()"/>
             </h:form>
         </p:confirmDialog>
     </ui:define>

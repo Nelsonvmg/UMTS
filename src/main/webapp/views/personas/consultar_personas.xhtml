@@ -11,56 +11,71 @@
 
     <ui:define name="bodyContent">
         <h:outputStylesheet name="css/parametros.css"/>
-        <!-- Formulario para buscar técnico -->
-        <h:form id="formBuscarPersona">
-            <p:fieldset legend="Buscar Técnico" styleClass="my-fieldset">
-                <p:inputText placeholder="Nombres, Apellidos o Número de Documento"/>
-                <p:commandButton value="Buscar" action="#" update="panelPersona"/>
-            </p:fieldset>
-        </h:form>
 
-        <!-- Formulario para listar personas -->
         <h:form id="panelPersona">
-            <p:fieldset legend="Consultar Personas" styleClass="my-fieldset">
-                <p:dataTable var="persona" value="#{personasBean.personasList}" id="personasTable"
-                             emptyMessage="No se encontraron registros" 
-                             paginator="true" rows="10" 
-                             paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                             rowsPerPageTemplate="5,10,15" reflow="true">
+            <p:panel header="Consultar Personas" style="margin: 16px auto;">
+                <f:facet name="actions">
+                    <p:commandButton icon="ui-icon-closethick"
+                                     action="#{personasBean.cerrarVista}"
+                                     title="Cerrar"
+                                     ajax="false"
+                                     immediate="true"/>
+                </f:facet>
+
+                <p:toolbar style="margin-bottom: 12px;">
+                    <p:toolbarGroup align="left">
+                        <p:inputText value="#{personasBean.filtroBusqueda}"
+                                     placeholder="Nombres, apellidos, documento o teléfono..."
+                                     style="margin-right: 6px;"/>
+                        <p:commandButton value="Buscar"
+                                         icon="ui-icon-search"
+                                         action="#{personasBean.buscarPersonas}"
+                                         update="personasTable"
+                                         style="margin-right: 6px;"/>
+                        <p:commandButton value="Limpiar"
+                                         icon="ui-icon-refresh"
+                                         action="#{personasBean.limpiarBusqueda}"
+                                         update="@form"/>
+                    </p:toolbarGroup>
+                    <p:toolbarGroup align="right">
+                        <p:button value="Registrar Persona" icon="ui-icon-plus" outcome="registro_personas"/>
+                    </p:toolbarGroup>
+                </p:toolbar>
+
+                <p:dataTable id="personasTable"
+                             var="persona"
+                             value="#{personasBean.personasList}"
+                             emptyMessage="No se encontraron registros"
+                             paginator="true"
+                             rows="10"
+                             rowsPerPageTemplate="5,10,15"
+                             reflow="true">
+                    <p:column headerText="Foto" style="width: 65px; text-align: center;">
+                        <h:graphicImage value="#{persona.fotoUrl}"
+                                        rendered="#{not empty persona.fotoUrl}"
+                                        style="width: 42px; height: 42px; border-radius: 50%; object-fit: cover;"/>
+                        <h:outputText value="—" rendered="#{empty persona.fotoUrl}"/>
+                    </p:column>
                     <p:column headerText="Nombres">
-                        #{persona.nombres}
+                        <h:outputText value="#{persona.nombres}"/>
                     </p:column>
                     <p:column headerText="Apellidos">
-                        #{persona.apellidos}
+                        <h:outputText value="#{persona.apellidos}"/>
                     </p:column>
-                    <p:column headerText="Correo Electronico">
-                        #{persona.correoPrincipal}
+                    <p:column headerText="Correo Electrónico">
+                        <h:outputText value="#{persona.correoPrincipal}"/>
                     </p:column>
-                    <p:column headerText="Clase de Documento">
-                        #{persona.tipoDocumento}
+                    <p:column headerText="Documento">
+                        <h:outputText value="#{persona.tipoDocumento} #{persona.numeroDocumento}"/>
                     </p:column>
-                    <p:column headerText="Número de Documento">
-                        #{persona.numeroDocumento}
+                    <p:column headerText="Teléfono">
+                        <h:outputText value="#{persona.tipoTelefono} #{persona.numeroTelefono}"/>
                     </p:column>
-                    <p:column headerText="Clase de Telefono">
-                        #{persona.tipoTelefono}
-                    </p:column>
-                    <p:column headerText="Número de Telefono">
-                        #{persona.numeroTelefono}
-                    </p:column>
-                    <p:column headerText="Url Fotografia">
-                        #{persona.fotoUrl}
-                    </p:column>                    
-                    <p:column headerText="Estado">
-                        #{persona.estado ? 'Activo' : 'Inactivo'}
-                    </p:column>  
-                    <p:column headerText="Fotografía">
-                        <p:graphicImage value="#{persona.fotoUrl}" style="width: 50px; height: 50px;" />
+                    <p:column headerText="Estado" style="width: 85px;">
+                        <h:outputText value="#{persona.estado ? 'Activo' : 'Inactivo'}"/>
                     </p:column>
                 </p:dataTable>
-
-                <p:commandButton value="Subir y Registrar" action="#{personasBean.registrarPersona}" ajax="false"/>
-            </p:fieldset>
+            </p:panel>
         </h:form>
     </ui:define>
 </ui:composition>

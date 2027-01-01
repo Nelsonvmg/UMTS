@@ -252,6 +252,39 @@ public class PersonasBean implements Serializable {
         }
     }
 
+    public void prepararEdicion(Personas persona) {
+        this.selectedPersona = persona;
+    }
+
+    public void actualizarPersona() {
+        try {
+            if (selectedPersona == null || selectedPersona.getIdCliente() == null) {
+                addMsg(FacesMessage.SEVERITY_WARN, "Atención", "No hay una persona seleccionada.");
+                return;
+            }
+            if (selectedPersona.getNombres() != null) {
+                selectedPersona.setNombres(selectedPersona.getNombres().trim());
+            }
+            if (selectedPersona.getApellidos() != null) {
+                selectedPersona.setApellidos(selectedPersona.getApellidos().trim());
+            }
+            if (selectedPersona.getFotoUrl() != null && selectedPersona.getFotoUrl().trim().isEmpty()) {
+                selectedPersona.setFotoUrl(null);
+            }
+            personasFacade.edit(selectedPersona);
+            cargarDatos();
+            addMsg(FacesMessage.SEVERITY_INFO, "Persona actualizada",
+                    "Los datos de " + selectedPersona.getNombres() + " se actualizaron correctamente.");
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Error actualizando persona", e);
+            addMsg(FacesMessage.SEVERITY_ERROR, "Error", "No se pudo actualizar la persona.");
+        }
+    }
+
+    public void limpiarFormulario() {
+        reiniciarFormulario();
+    }
+
     public String cerrarVista() {
         return "/views/frontend/frontend_administrador?faces-redirect=true";
     }

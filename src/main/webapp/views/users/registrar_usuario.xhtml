@@ -11,43 +11,86 @@
 
     <ui:define name="bodyContent">
         <h:outputStylesheet name="css/parametros.css"/>
+        <p:growl id="growl" showDetail="true" life="4500"/>
+
         <h:form id="registroUsuariosForm">
-            <p:fieldset legend="Registro de Usuarios (RF002)" styleClass="my-fieldset">
-                <h:panelGroup styleClass="close-button">
-                    <p:commandButton icon="ui-icon-closethick" action="#{usuariosController.cerrarVista}" title="Cerrar" ajax="false" immediate="true"/>
-                </h:panelGroup>
+            <p:panel header="Registrar Nuevo Usuario (RF002)" style="max-width: 780px; margin: 16px auto;">
+                <f:facet name="actions">
+                    <p:commandButton icon="ui-icon-closethick"
+                                     action="#{usuariosController.cerrarVista}"
+                                     title="Cerrar"
+                                     ajax="false"
+                                     immediate="true"/>
+                </f:facet>
 
                 <p:messages id="messagesCreateUser" closable="true" showDetail="true"/>
 
-                <p:panel header="Crear Usuario">
-                    <p:panelGrid columns="2" style="width:100%; max-width:650px;">
-                        <p:outputLabel for="username" value="Nombre de usuario *:" />
-                        <p:inputText id="username" value="#{usuariosController.usuarioSeleccionado.username}" required="true" requiredMessage="Ingrese el nombre de usuario" style="width:100%;"/>
+                <p:panelGrid columns="1" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
+                    <p:outputLabel for="username" value="Nombre de usuario:"/>
+                    <p:inputText id="username"
+                                 value="#{usuariosController.usuarioSeleccionado.username}"
+                                 required="true"
+                                 placeholder="Ej: jgarcia, tecnico01"
+                                 requiredMessage="El nombre de usuario es obligatorio."/>
+                    <p:message for="username"/>
 
-                        <p:outputLabel for="password" value="Contraseña *:" />
-                        <p:password id="password" value="#{usuariosController.usuarioSeleccionado.password}" required="true" requiredMessage="Ingrese la contraseña" style="width:100%;"/>
+                    <p:outputLabel for="password" value="Contraseña:"/>
+                    <p:password id="password"
+                                value="#{usuariosController.usuarioSeleccionado.password}"
+                                required="true"
+                                placeholder="Ingrese una contraseña segura"
+                                requiredMessage="La contraseña es obligatoria."/>
+                    <p:message for="password"/>
 
-                        <p:outputLabel for="confirmarPassword" value="Confirmar contraseña *:" />
-                        <p:password id="confirmarPassword" value="#{usuariosController.confirmarPassword}" required="true" requiredMessage="Confirme la contraseña" style="width:100%;"/>
+                    <p:outputLabel for="confirmarPassword" value="Confirmar contraseña:"/>
+                    <p:password id="confirmarPassword"
+                                value="#{usuariosController.confirmarPassword}"
+                                required="true"
+                                placeholder="Repita la contraseña"
+                                requiredMessage="Debe confirmar la contraseña."/>
+                    <p:message for="confirmarPassword"/>
 
-                        <p:outputLabel for="rolSelect" value="Rol asignado *:" />
-                        <p:selectOneMenu id="rolSelect" value="#{usuariosController.idRolSeleccionado}" required="true" requiredMessage="Seleccione un rol" style="width:100%;">
-                            <f:selectItem itemLabel="-- Seleccione un rol --" itemValue="#{null}" noSelectionOption="true"/>
-                            <f:selectItems value="#{usuariosController.listaRolesDisponibles}" var="r" itemLabel="#{r.nombreRol}" itemValue="#{r.idRol}"/>
-                        </p:selectOneMenu>
+                    <p:outputLabel for="rolSelect" value="Rol asignado:"/>
+                    <p:selectOneMenu id="rolSelect"
+                                     value="#{usuariosController.idRolSeleccionado}"
+                                     required="true"
+                                     requiredMessage="Seleccione un rol."
+                                     appendTo="@(body)">
+                        <f:selectItem itemLabel="-- Seleccione un rol --" itemValue="#{null}" noSelectionOption="true"/>
+                        <f:selectItems value="#{usuariosController.listaRolesDisponibles}"
+                                       var="r"
+                                       itemLabel="#{r.nombreRol}"
+                                       itemValue="#{r.idRol}"/>
+                    </p:selectOneMenu>
+                    <p:message for="rolSelect"/>
 
-                        <p:outputLabel for="personaSelect" value="Persona asociada:" />
-                        <p:selectOneMenu id="personaSelect" value="#{usuariosController.idPersonaSeleccionada}" style="width:100%;">
-                            <f:selectItem itemLabel="-- Sin asociar --" itemValue="#{null}" noSelectionOption="true"/>
-                            <f:selectItems value="#{usuariosController.listaPersonasDisponibles}" var="per" itemLabel="#{per.nombres} #{per.apellidos} (#{per.numeroDocumento})" itemValue="#{per.idCliente}"/>
-                        </p:selectOneMenu>
-                    </p:panelGrid>
+                    <p:outputLabel for="personaSelect" value="Persona asociada (opcional):"/>
+                    <p:selectOneMenu id="personaSelect"
+                                     value="#{usuariosController.idPersonaSeleccionada}"
+                                     appendTo="@(body)">
+                        <f:selectItem itemLabel="-- Sin asociar --" itemValue="#{null}" noSelectionOption="true"/>
+                        <f:selectItems value="#{usuariosController.listaPersonasDisponibles}"
+                                       var="per"
+                                       itemLabel="#{per.nombres} #{per.apellidos} (#{per.numeroDocumento})"
+                                       itemValue="#{per.idCliente}"/>
+                    </p:selectOneMenu>
+                </p:panelGrid>
 
-                    <div style="margin-top:12px;">
-                        <p:commandButton value="Crear Usuario" icon="ui-icon-disk" action="#{usuariosController.crearUsuario}" update="@form" process="@form"/>
-                    </div>
-                </p:panel>
-            </p:fieldset>
+                <p:separator/>
+
+                <p:toolbar>
+                    <p:toolbarGroup align="left">
+                        <p:button value="Consultar Usuarios" icon="ui-icon-search" outcome="consultar_usuario"/>
+                    </p:toolbarGroup>
+                    <p:toolbarGroup align="right">
+                        <p:commandButton value="Crear Usuario"
+                                         icon="ui-icon-disk"
+                                         action="#{usuariosController.crearUsuario}"
+                                         update="@form :growl"
+                                         process="@form"/>
+                    </p:toolbarGroup>
+                </p:toolbar>
+            </p:panel>
         </h:form>
     </ui:define>
 </ui:composition>

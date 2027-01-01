@@ -12,34 +12,50 @@
     <ui:define name="bodyContent">
         <h:outputStylesheet name="css/parametros.css"/>
 
-        <h:form id="buscarUsuariosForm">
-            <p:fieldset legend="Buscar Usuarios" styleClass="my-fieldset">
-                <p:inputText value="#{usuariosController.filtroBusqueda}" placeholder="Usuario, persona, rol o estado..." style="width:280px; margin-right:8px;"/>
-                <p:commandButton value="Buscar" icon="ui-icon-search" action="#{usuariosController.buscarUsuarios}" update=":consultaUsuarios:usuariosTable" style="margin-right:6px;"/>
-                <p:commandButton value="Limpiar" icon="ui-icon-refresh" action="#{usuariosController.limpiarBusqueda}" update=":buscarUsuariosForm :consultaUsuarios:usuariosTable"/>
-            </p:fieldset>
-        </h:form>
-
         <h:form id="consultaUsuarios">
-            <p:fieldset legend="Consulta de Usuarios (RF001)" styleClass="cedulas-box">
-                <h:panelGroup styleClass="close-button">
-                    <p:commandButton icon="ui-icon-closethick" action="#{usuariosController.cerrarVista}" title="Cerrar" ajax="false" immediate="true"/>
-                </h:panelGroup>
+            <p:panel header="Consulta de Usuarios (RF001)" style="margin: 16px auto;">
+                <f:facet name="actions">
+                    <p:commandButton icon="ui-icon-closethick"
+                                     action="#{usuariosController.cerrarVista}"
+                                     title="Cerrar"
+                                     ajax="false"
+                                     immediate="true"/>
+                </f:facet>
 
-                <h:panelGroup style="display:block; margin-bottom:10px;">
-                    <p:commandButton value="Exportar Excel" icon="ui-icon-document" ajax="false" style="margin-right:6px;">
-                        <p:dataExporter type="xlsx" target="usuariosTable" fileName="Usuarios_UMTS"/>
-                    </p:commandButton>
-                    <p:commandButton value="Exportar PDF" icon="ui-icon-print" ajax="false">
-                        <p:dataExporter type="pdf" target="usuariosTable" fileName="Usuarios_UMTS"/>
-                    </p:commandButton>
-                </h:panelGroup>
+                <p:toolbar style="margin-bottom: 12px;">
+                    <p:toolbarGroup align="left">
+                        <p:inputText value="#{usuariosController.filtroBusqueda}"
+                                     placeholder="Usuario, persona, rol o estado..."
+                                     style="margin-right: 6px;"/>
+                        <p:commandButton value="Buscar"
+                                         icon="ui-icon-search"
+                                         action="#{usuariosController.buscarUsuarios}"
+                                         update="usuariosTable"
+                                         style="margin-right: 6px;"/>
+                        <p:commandButton value="Limpiar"
+                                         icon="ui-icon-refresh"
+                                         action="#{usuariosController.limpiarBusqueda}"
+                                         update="@form"/>
+                    </p:toolbarGroup>
+                    <p:toolbarGroup align="right">
+                        <p:commandButton value="Excel" icon="ui-icon-document" ajax="false" style="margin-right: 6px;">
+                            <p:dataExporter type="xlsx" target="usuariosTable" fileName="Usuarios_UMTS"/>
+                        </p:commandButton>
+                        <p:commandButton value="PDF" icon="ui-icon-print" ajax="false" style="margin-right: 6px;">
+                            <p:dataExporter type="pdf" target="usuariosTable" fileName="Usuarios_UMTS"/>
+                        </p:commandButton>
+                        <p:button value="Registrar" icon="ui-icon-plus" outcome="registro_usuario"/>
+                    </p:toolbarGroup>
+                </p:toolbar>
 
-                <p:dataTable id="usuariosTable" var="usuario" value="#{usuariosController.listaUsuarios}"
+                <p:dataTable id="usuariosTable"
+                             var="usuario"
+                             value="#{usuariosController.listaUsuarios}"
                              emptyMessage="No se encontraron usuarios"
-                             paginator="true" rows="10"
-                             styleClass="table-usuarios" reflow="true">
-                    <p:column headerText="ID" style="width:60px;">
+                             paginator="true"
+                             rows="10"
+                             reflow="true">
+                    <p:column headerText="ID" style="width: 60px;">
                         <h:outputText value="#{usuario.idUsuario}"/>
                     </p:column>
                     <p:column headerText="Usuario">
@@ -51,7 +67,7 @@
                     <p:column headerText="Rol">
                         <h:outputText value="#{usuariosController.obtenerNombreRol(usuario)}"/>
                     </p:column>
-                    <p:column headerText="Estado" style="width:90px;">
+                    <p:column headerText="Estado" style="width: 90px;">
                         <h:outputText value="#{usuario.estado ? 'Activo' : 'Inactivo'}"/>
                     </p:column>
                     <p:column headerText="Última Conexión">
@@ -60,7 +76,7 @@
                         </h:outputText>
                     </p:column>
                 </p:dataTable>
-            </p:fieldset>
+            </p:panel>
         </h:form>
     </ui:define>
 </ui:composition>

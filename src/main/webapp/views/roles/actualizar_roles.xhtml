@@ -6,63 +6,119 @@
                 template="/templates/template_administrador.xhtml">
 
     <ui:define name="head">
-        <title>Actualizar Roles</title>        
+        <title>Actualizar Roles</title>
     </ui:define>
 
     <ui:define name="bodyContent">
         <h:outputStylesheet name="css/parametros.css"/>
-        <p:growl id="growl" showDetail="true" life="4000" />
+        <p:growl id="growl" showDetail="true" life="4500"/>
 
-        <!-- Formulario para listar Roles --> 
         <h:form id="ConsultarRoles">
-            <p:fieldset legend="Actualizar Roles" styleClass="consultar-roles-fieldset">
+            <p:panel header="Actualizar Roles (RF013)" style="margin: 16px auto;">
+                <f:facet name="actions">
+                    <p:commandButton icon="ui-icon-closethick"
+                                     action="#{rolController.cerrarVista}"
+                                     title="Cerrar"
+                                     ajax="false"
+                                     immediate="true"/>
+                </f:facet>
 
-                <!-- Botón para cerrar o volver -->
-                <h:panelGroup styleClass="close-button">
-                    <p:commandButton icon="ui-icon-closethick" action="#{rolController.cerrarVista}" title="Cerrar" ajax="false"/>
-                </h:panelGroup>
+                <p:toolbar style="margin-bottom: 12px;">
+                    <p:toolbarGroup align="left">
+                        <p:inputText value="#{rolController.filtroBusqueda}"
+                                     placeholder="Nombre o descripción del rol..."
+                                     style="margin-right: 6px;"/>
+                        <p:commandButton value="Buscar"
+                                         icon="ui-icon-search"
+                                         action="#{rolController.buscarRoles}"
+                                         update="rolesTable"
+                                         style="margin-right: 6px;"/>
+                        <p:commandButton value="Limpiar"
+                                         icon="ui-icon-refresh"
+                                         action="#{rolController.limpiarBusqueda}"
+                                         update="@form"/>
+                    </p:toolbarGroup>
+                    <p:toolbarGroup align="right">
+                        <p:button value="Registrar Rol" icon="ui-icon-plus" outcome="registro_rol"/>
+                    </p:toolbarGroup>
+                </p:toolbar>
 
-                <!-- Tabla para listar roles -->
-                <p:dataTable id="rolesTable" var="rol" value="#{rolController.listaRoles}" 
+                <p:dataTable id="rolesTable"
+                             var="rol"
+                             value="#{rolController.listaRoles}"
                              emptyMessage="No se encontraron roles"
-                             styleClass="table-roles" reflow="true">
+                             paginator="true"
+                             rows="10"
+                             reflow="true">
+                    <p:column headerText="ID" style="width: 60px;">
+                        <h:outputText value="#{rol.idRol}"/>
+                    </p:column>
                     <p:column headerText="Nombre del Rol">
-                        #{rol.nombreRol}
+                        <h:outputText value="#{rol.nombreRol}"/>
                     </p:column>
                     <p:column headerText="Descripción del Rol">
-                        #{rol.descripcion}
+                        <h:outputText value="#{rol.descripcion}"/>
                     </p:column>
-                    <p:column headerText="Estado del Rol">
-                        #{rol.estado ? 'Activo' : 'Inactivo'}
+                    <p:column headerText="Estado" style="width: 90px;">
+                        <h:outputText value="#{rol.estado ? 'Activo' : 'Inactivo'}"/>
                     </p:column>
-                    <p:column headerText="Acciones">
-                        <p:commandButton value="Editar" 
+                    <p:column headerText="Acciones" style="width: 115px;">
+                        <p:commandButton value="Editar"
+                                         icon="ui-icon-pencil"
                                          actionListener="#{rolController.prepararEdicion(rol)}"
-                                         update=":editarRolForm" oncomplete="PF('editarRolDialog').show()" />
+                                         update=":editarRolForm"
+                                         oncomplete="PF('editarRolDialog').show()"/>
                     </p:column>
                 </p:dataTable>
-            </p:fieldset>
+            </p:panel>
         </h:form>
 
-        <!-- Diálogo para editar roles -->
-        <p:dialog header="Editar Rol" widgetVar="editarRolDialog" modal="true" appendTo="@(body)" resizable="false" dynamic="true" width="460" responsive="true">
-
+        <p:dialog header="Editar Rol"
+                  widgetVar="editarRolDialog"
+                  modal="true"
+                  appendTo="@(body)"
+                  responsive="true"
+                  resizable="false"
+                  dynamic="true"
+                  width="480">
             <h:form id="editarRolForm">
-                <p:panelGrid columns="2" columnClasses="labelColumn, inputColumn" style="width:100%">
-                    <p:outputLabel for="nombreRol" value="Nombre del Rol:" />
-                    <p:inputText id="nombreRol" value="#{rolController.rolSeleccionado.nombreRol}" required="true" style="width:100%" />
+                <p:messages id="editMsgs" closable="true" showDetail="true"/>
+                <p:panelGrid columns="1" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
+                    <p:outputLabel for="nombreRol" value="Nombre del Rol:"/>
+                    <p:inputText id="nombreRol"
+                                 value="#{rolController.rolSeleccionado.nombreRol}"
+                                 required="true"
+                                 maxlength="50"
+                                 placeholder="Nombre del rol"
+                                 requiredMessage="El nombre del rol es obligatorio."/>
 
-                    <p:outputLabel for="descripcion" value="Descripción del Rol:" />
-                    <p:inputTextarea id="descripcion" value="#{rolController.rolSeleccionado.descripcion}" style="width:100%" />
+                    <p:outputLabel for="descripcion" value="Descripción del Rol:"/>
+                    <p:inputTextarea id="descripcion"
+                                     value="#{rolController.rolSeleccionado.descripcion}"
+                                     rows="3"
+                                     autoResize="true"
+                                     placeholder="Descripción y alcance del rol"/>
 
-                    <p:outputLabel for="estado" value="Activar:" />
-                    <p:selectBooleanCheckbox id="estado" value="#{rolController.rolSeleccionado.estado}" style="width:100%" />
-
+                    <p:outputLabel for="estado" value="Estado (Activo):"/>
+                    <p:toggleSwitch id="estado" value="#{rolController.rolSeleccionado.estado}"/>
                 </p:panelGrid>
-                <p:commandButton value="Guardar" action="#{rolController.guardarRol}" update=":ConsultarRoles:rolesTable, :growl" style="margin-top:10px;" oncomplete="PF('editarRolDialog').hide();"/>
+
+                <p:separator/>
+                <p:toolbar>
+                    <p:toolbarGroup align="right">
+                        <p:commandButton value="Cancelar"
+                                         type="button"
+                                         icon="ui-icon-close"
+                                         onclick="PF('editarRolDialog').hide();"
+                                         style="margin-right: 6px;"/>
+                        <p:commandButton value="Guardar Cambios"
+                                         icon="ui-icon-disk"
+                                         action="#{rolController.guardarRol}"
+                                         update=":ConsultarRoles:rolesTable :growl editMsgs"
+                                         oncomplete="if (!args.validationFailed) PF('editarRolDialog').hide();"/>
+                    </p:toolbarGroup>
+                </p:toolbar>
             </h:form>
         </p:dialog>
-
     </ui:define>
 </ui:composition>
-

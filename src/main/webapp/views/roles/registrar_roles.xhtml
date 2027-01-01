@@ -84,7 +84,10 @@
                 <p:dataTable id="rolesExistentesTable"
                              var="r"
                              value="#{rolController.listaRoles}"
-                             emptyMessage="No hay roles registrados" reflow="true">
+                             emptyMessage="No hay roles registrados"
+                             paginator="true"
+                             rows="10"
+                             reflow="true">
                     <p:column headerText="ID" style="width: 60px;">
                         <h:outputText value="#{r.idRol}"/>
                     </p:column>

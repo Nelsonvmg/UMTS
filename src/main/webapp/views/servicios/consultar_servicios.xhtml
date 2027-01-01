@@ -12,33 +12,50 @@
     <ui:define name="bodyContent">
         <h:outputStylesheet name="css/parametros.css"/>
 
-        <h:form id="buscarServiciosForm">
-            <p:fieldset legend="Buscar Servicios" styleClass="my-fieldset">
-                <p:inputText value="#{serviciosController.filtroBusqueda}" placeholder="Nombre, descripción o estado..." style="width:280px; margin-right:8px;"/>
-                <p:commandButton value="Buscar" icon="ui-icon-search" action="#{serviciosController.buscarServicios}" update=":consultarServiciosForm:serviciosTable" style="margin-right:6px;"/>
-                <p:commandButton value="Limpiar" icon="ui-icon-refresh" action="#{serviciosController.limpiarBusqueda}" update=":buscarServiciosForm :consultarServiciosForm:serviciosTable"/>
-            </p:fieldset>
-        </h:form>
-
         <h:form id="consultarServiciosForm">
-            <p:fieldset legend="Consulta de Servicios (RF010)" styleClass="my-fieldset">
-                <h:panelGroup styleClass="close-button">
-                    <p:commandButton icon="ui-icon-closethick" action="#{serviciosController.cerrarVista}" title="Cerrar" ajax="false" immediate="true"/>
-                </h:panelGroup>
+            <p:panel header="Consulta de Servicios (RF010)" style="margin: 16px auto;">
+                <f:facet name="actions">
+                    <p:commandButton icon="ui-icon-closethick"
+                                     action="#{serviciosController.cerrarVista}"
+                                     title="Cerrar"
+                                     ajax="false"
+                                     immediate="true"/>
+                </f:facet>
 
-                <h:panelGroup style="display:block; margin-bottom:10px;">
-                    <p:commandButton value="Exportar Excel" icon="ui-icon-document" ajax="false" style="margin-right:6px;">
-                        <p:dataExporter type="xlsx" target="serviciosTable" fileName="Servicios_UMTS"/>
-                    </p:commandButton>
-                    <p:commandButton value="Exportar PDF" icon="ui-icon-print" ajax="false">
-                        <p:dataExporter type="pdf" target="serviciosTable" fileName="Servicios_UMTS"/>
-                    </p:commandButton>
-                </h:panelGroup>
+                <p:toolbar style="margin-bottom: 12px;">
+                    <p:toolbarGroup align="left">
+                        <p:inputText value="#{serviciosController.filtroBusqueda}"
+                                     placeholder="Nombre, descripción o estado..."
+                                     style="margin-right: 6px;"/>
+                        <p:commandButton value="Buscar"
+                                         icon="ui-icon-search"
+                                         action="#{serviciosController.buscarServicios}"
+                                         update="serviciosTable"
+                                         style="margin-right: 6px;"/>
+                        <p:commandButton value="Limpiar"
+                                         icon="ui-icon-refresh"
+                                         action="#{serviciosController.limpiarBusqueda}"
+                                         update="@form"/>
+                    </p:toolbarGroup>
+                    <p:toolbarGroup align="right">
+                        <p:commandButton value="Excel" icon="ui-icon-document" ajax="false" style="margin-right: 6px;">
+                            <p:dataExporter type="xlsx" target="serviciosTable" fileName="Servicios_UMTS"/>
+                        </p:commandButton>
+                        <p:commandButton value="PDF" icon="ui-icon-print" ajax="false" style="margin-right: 6px;">
+                            <p:dataExporter type="pdf" target="serviciosTable" fileName="Servicios_UMTS"/>
+                        </p:commandButton>
+                        <p:button value="Registrar" icon="ui-icon-plus" outcome="registro_servicio"/>
+                    </p:toolbarGroup>
+                </p:toolbar>
 
-                <p:dataTable id="serviciosTable" var="serv" value="#{serviciosController.listaServicios}"
+                <p:dataTable id="serviciosTable"
+                             var="serv"
+                             value="#{serviciosController.listaServicios}"
                              emptyMessage="No se encontraron servicios"
-                             paginator="true" rows="10" reflow="true">
-                    <p:column headerText="ID" style="width:60px;">
+                             paginator="true"
+                             rows="10"
+                             reflow="true">
+                    <p:column headerText="ID" style="width: 60px;">
                         <h:outputText value="#{serv.idServicio}"/>
                     </p:column>
                     <p:column headerText="Servicio">
@@ -47,16 +64,16 @@
                     <p:column headerText="Descripción">
                         <h:outputText value="#{serv.descripcion}"/>
                     </p:column>
-                    <p:column headerText="Precio (COP)" style="width:120px;">
+                    <p:column headerText="Precio (COP)" style="width: 120px;">
                         <h:outputText value="#{serv.precio}">
                             <f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="0"/>
                         </h:outputText>
                     </p:column>
-                    <p:column headerText="Estado" style="width:100px;">
+                    <p:column headerText="Estado" style="width: 90px;">
                         <h:outputText value="#{empty serv.estado ? 'Activo' : serv.estado}"/>
                     </p:column>
                 </p:dataTable>
-            </p:fieldset>
+            </p:panel>
         </h:form>
     </ui:define>
 </ui:composition>

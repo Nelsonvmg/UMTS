@@ -14,59 +14,63 @@
         <p:growl id="growl" showDetail="true" life="4500"/>
 
         <h:form id="registrarCalificacionForm">
-            <p:fieldset legend="Registrar Calificación de Servicio" styleClass="my-fieldset">
-                <h:panelGroup styleClass="close-button">
+            <p:panel header="Registrar Calificación de Servicio" style="max-width: 780px; margin: 16px auto;">
+                <f:facet name="actions">
                     <p:commandButton icon="ui-icon-closethick"
                                      action="#{calificacionesController.cerrarVista}"
                                      title="Cerrar"
                                      ajax="false"
                                      immediate="true"/>
-                </h:panelGroup>
+                </f:facet>
 
                 <p:messages id="msgs" closable="true" showDetail="true"/>
 
-                <p:panelGrid columns="2" style="width:100%; max-width:720px;">
-                    <p:outputLabel for="selSolicitud" value="Orden de Servicio:" />
+                <p:panelGrid columns="1" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
+                    <p:outputLabel for="selSolicitud" value="Orden de Servicio:"/>
                     <p:selectOneMenu id="selSolicitud"
                                      value="#{calificacionesController.idSolicitudSeleccionada}"
                                      required="true"
                                      requiredMessage="Seleccione una orden de servicio."
-                                     appendTo="@(body)"
-                                     style="width:100%;">
+                                     appendTo="@(body)">
                         <f:selectItem itemLabel="-- Seleccione una orden --" itemValue="#{null}" noSelectionOption="true"/>
                         <f:selectItems value="#{calificacionesController.listaSolicitudes}"
                                        var="sol"
                                        itemLabel="#{calificacionesController.obtenerEtiquetaSolicitud(sol)}"
                                        itemValue="#{sol.idSolicitud}"/>
                     </p:selectOneMenu>
+                    <p:message for="selSolicitud"/>
 
-                    <p:outputLabel for="ratingCalif" value="Calificación (1 a 5 estrellas):" />
+                    <p:outputLabel for="ratingCalif" value="Calificación (1 a 5 estrellas):"/>
                     <p:rating id="ratingCalif"
                               value="#{calificacionesController.calificacionNueva.calificacion}"
                               stars="5"
                               cancel="false"
                               required="true"
                               requiredMessage="Seleccione una calificación."/>
+                    <p:message for="ratingCalif"/>
 
-                    <p:outputLabel for="txtComentario" value="Comentario / Observación:" />
+                    <p:outputLabel for="txtComentario" value="Comentario / Observación:"/>
                     <p:inputTextarea id="txtComentario"
                                      value="#{calificacionesController.calificacionNueva.comentario}"
                                      rows="4"
-                                     placeholder="Describa la experiencia con el servicio técnico prestado..."
-                                     style="width:100%;"/>
+                                     autoResize="true"
+                                     placeholder="Describa la experiencia con el servicio técnico prestado..."/>
                 </p:panelGrid>
 
-                <div style="margin-top:16px;">
-                    <p:commandButton value="Registrar Calificación"
-                                     icon="ui-icon-disk"
-                                     action="#{calificacionesController.registrarCalificacion}"
-                                     update=":registrarCalificacionForm :growl"
-                                     style="margin-right:8px;"/>
-                    <p:commandButton value="Consultar Calificaciones"
-                                     icon="ui-icon-search"
-                                     outcome="consultar_calificacion"/>
-                </div>
-            </p:fieldset>
+                <p:separator/>
+
+                <p:toolbar>
+                    <p:toolbarGroup align="left">
+                        <p:button value="Consultar Calificaciones" icon="ui-icon-search" outcome="consultar_calificacion"/>
+                    </p:toolbarGroup>
+                    <p:toolbarGroup align="right">
+                        <p:commandButton value="Registrar Calificación"
+                                         icon="ui-icon-disk"
+                                         action="#{calificacionesController.registrarCalificacion}"
+                                         update=":registrarCalificacionForm :growl"/>
+                    </p:toolbarGroup>
+                </p:toolbar>
+            </p:panel>
         </h:form>
     </ui:define>
 </ui:composition>

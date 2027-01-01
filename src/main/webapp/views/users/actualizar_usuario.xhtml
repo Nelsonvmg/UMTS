@@ -11,27 +11,46 @@
 
     <ui:define name="bodyContent">
         <h:outputStylesheet name="css/parametros.css"/>
-        <p:growl id="growl" showDetail="true" life="4000"/>
-
-        <h:form id="buscarEditarUsuarioForm">
-            <p:fieldset legend="Buscar Usuario a Modificar" styleClass="my-fieldset">
-                <p:inputText value="#{usuariosController.filtroBusqueda}" placeholder="Usuario, persona o rol..." style="width:280px; margin-right:8px;"/>
-                <p:commandButton value="Buscar" icon="ui-icon-search" action="#{usuariosController.buscarUsuarios}" update=":actualizarUsuariosForm:usuariosTable" style="margin-right:6px;"/>
-                <p:commandButton value="Limpiar" icon="ui-icon-refresh" action="#{usuariosController.limpiarBusqueda}" update=":buscarEditarUsuarioForm :actualizarUsuariosForm:usuariosTable"/>
-            </p:fieldset>
-        </h:form>
+        <p:growl id="growl" showDetail="true" life="4500"/>
 
         <h:form id="actualizarUsuariosForm">
-            <p:fieldset legend="Modificar Usuarios (RF003)" styleClass="cedulas-box">
-                <h:panelGroup styleClass="close-button">
-                    <p:commandButton icon="ui-icon-closethick" action="#{usuariosController.cerrarVista}" title="Cerrar" ajax="false" immediate="true"/>
-                </h:panelGroup>
+            <p:panel header="Modificar Usuarios (RF003)" style="margin: 16px auto;">
+                <f:facet name="actions">
+                    <p:commandButton icon="ui-icon-closethick"
+                                     action="#{usuariosController.cerrarVista}"
+                                     title="Cerrar"
+                                     ajax="false"
+                                     immediate="true"/>
+                </f:facet>
 
-                <p:dataTable id="usuariosTable" var="usuario" value="#{usuariosController.listaUsuarios}"
+                <p:toolbar style="margin-bottom: 12px;">
+                    <p:toolbarGroup align="left">
+                        <p:inputText value="#{usuariosController.filtroBusqueda}"
+                                     placeholder="Usuario, persona o rol..."
+                                     style="margin-right: 6px;"/>
+                        <p:commandButton value="Buscar"
+                                         icon="ui-icon-search"
+                                         action="#{usuariosController.buscarUsuarios}"
+                                         update="usuariosTable"
+                                         style="margin-right: 6px;"/>
+                        <p:commandButton value="Limpiar"
+                                         icon="ui-icon-refresh"
+                                         action="#{usuariosController.limpiarBusqueda}"
+                                         update="@form"/>
+                    </p:toolbarGroup>
+                    <p:toolbarGroup align="right">
+                        <p:button value="Registrar Usuario" icon="ui-icon-plus" outcome="registro_usuario"/>
+                    </p:toolbarGroup>
+                </p:toolbar>
+
+                <p:dataTable id="usuariosTable"
+                             var="usuario"
+                             value="#{usuariosController.listaUsuarios}"
                              emptyMessage="No se encontraron usuarios"
-                             paginator="true" rows="10"
-                             styleClass="table-usuarios" reflow="true">
-                    <p:column headerText="ID" style="width:60px;">
+                             paginator="true"
+                             rows="10"
+                             reflow="true">
+                    <p:column headerText="ID" style="width: 60px;">
                         <h:outputText value="#{usuario.idUsuario}"/>
                     </p:column>
                     <p:column headerText="Usuario">
@@ -43,56 +62,88 @@
                     <p:column headerText="Rol">
                         <h:outputText value="#{usuariosController.obtenerNombreRol(usuario)}"/>
                     </p:column>
-                    <p:column headerText="Estado" style="width:90px;">
+                    <p:column headerText="Estado" style="width: 90px;">
                         <h:outputText value="#{usuario.estado ? 'Activo' : 'Inactivo'}"/>
                     </p:column>
-                    <p:column headerText="Acciones" style="width:120px;">
-                        <p:commandButton value="Editar" icon="ui-icon-pencil"
+                    <p:column headerText="Acciones" style="width: 115px;">
+                        <p:commandButton value="Editar"
+                                         icon="ui-icon-pencil"
                                          actionListener="#{usuariosController.prepararEdicion(usuario)}"
                                          update=":editarUsuarioForm"
                                          oncomplete="PF('editarUsuarioDialog').show()"/>
                     </p:column>
                 </p:dataTable>
-            </p:fieldset>
+            </p:panel>
         </h:form>
 
-        <p:dialog header="Editar Usuario" widgetVar="editarUsuarioDialog" modal="true" appendTo="@(body)" resizable="false" dynamic="true" width="520" responsive="true">
+        <p:dialog header="Editar Usuario"
+                  widgetVar="editarUsuarioDialog"
+                  modal="true"
+                  appendTo="@(body)"
+                  responsive="true"
+                  resizable="false"
+                  dynamic="true"
+                  width="520">
             <h:form id="editarUsuarioForm">
                 <p:messages id="editMsgs" closable="true" showDetail="true"/>
-                <p:panelGrid columns="2" style="width:100%;">
-                    <p:outputLabel for="editUsername" value="Usuario:" />
-                    <p:inputText id="editUsername" value="#{usuariosController.usuarioSeleccionado.username}" required="true" style="width:100%;"/>
+                <p:panelGrid columns="1" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
+                    <p:outputLabel for="editUsername" value="Usuario:"/>
+                    <p:inputText id="editUsername"
+                                 value="#{usuariosController.usuarioSeleccionado.username}"
+                                 required="true"
+                                 requiredMessage="El nombre de usuario es obligatorio."/>
 
-                    <p:outputLabel for="editNewPass" value="Nueva contraseña (opcional):" />
-                    <p:password id="editNewPass" value="#{usuariosController.nuevoPassword}" style="width:100%;"/>
+                    <p:outputLabel for="editNewPass" value="Nueva contraseña (opcional):"/>
+                    <p:password id="editNewPass"
+                                value="#{usuariosController.nuevoPassword}"
+                                placeholder="Dejar vacío para mantener la actual"/>
 
-                    <p:outputLabel for="editConfPass" value="Confirmar contraseña:" />
-                    <p:password id="editConfPass" value="#{usuariosController.confirmarPassword}" style="width:100%;"/>
+                    <p:outputLabel for="editConfPass" value="Confirmar contraseña:"/>
+                    <p:password id="editConfPass"
+                                value="#{usuariosController.confirmarPassword}"
+                                placeholder="Repita la nueva contraseña"/>
 
-                    <p:outputLabel for="editRol" value="Rol:" />
-                    <p:selectOneMenu id="editRol" value="#{usuariosController.idRolSeleccionado}" appendTo="@(body)" style="width:100%;">
+                    <p:outputLabel for="editRol" value="Rol:"/>
+                    <p:selectOneMenu id="editRol"
+                                     value="#{usuariosController.idRolSeleccionado}"
+                                     appendTo="@(body)">
                         <f:selectItem itemLabel="-- Seleccione un rol --" itemValue="#{null}" noSelectionOption="true"/>
-                        <f:selectItems value="#{usuariosController.listaRolesDisponibles}" var="r" itemLabel="#{r.nombreRol}" itemValue="#{r.idRol}"/>
+                        <f:selectItems value="#{usuariosController.listaRolesDisponibles}"
+                                       var="r"
+                                       itemLabel="#{r.nombreRol}"
+                                       itemValue="#{r.idRol}"/>
                     </p:selectOneMenu>
 
-                    <p:outputLabel for="editPersona" value="Persona asociada:" />
-                    <p:selectOneMenu id="editPersona" value="#{usuariosController.idPersonaSeleccionada}" appendTo="@(body)" style="width:100%;">
+                    <p:outputLabel for="editPersona" value="Persona asociada:"/>
+                    <p:selectOneMenu id="editPersona"
+                                     value="#{usuariosController.idPersonaSeleccionada}"
+                                     appendTo="@(body)">
                         <f:selectItem itemLabel="-- Sin asociar --" itemValue="#{null}" noSelectionOption="true"/>
-                        <f:selectItems value="#{usuariosController.listaPersonasDisponibles}" var="per" itemLabel="#{per.nombres} #{per.apellidos} (#{per.numeroDocumento})" itemValue="#{per.idCliente}"/>
+                        <f:selectItems value="#{usuariosController.listaPersonasDisponibles}"
+                                       var="per"
+                                       itemLabel="#{per.nombres} #{per.apellidos} (#{per.numeroDocumento})"
+                                       itemValue="#{per.idCliente}"/>
                     </p:selectOneMenu>
 
-                    <p:outputLabel for="editEstado" value="Activo:" />
-                    <p:selectBooleanCheckbox id="editEstado" value="#{usuariosController.usuarioSeleccionado.estado}"/>
+                    <p:outputLabel for="editEstado" value="Estado (Activo):"/>
+                    <p:toggleSwitch id="editEstado" value="#{usuariosController.usuarioSeleccionado.estado}"/>
                 </p:panelGrid>
 
-                <div style="margin-top:12px; text-align:right;">
-                    <p:commandButton value="Guardar Cambios" icon="ui-icon-disk"
-                                     action="#{usuariosController.actualizarUsuario}"
-                                     update=":actualizarUsuariosForm:usuariosTable :growl editMsgs"
-                                     oncomplete="if (!args.validationFailed) PF('editarUsuarioDialog').hide();"
-                                     style="margin-right:6px;"/>
-                    <p:commandButton value="Cancelar" type="button" onclick="PF('editarUsuarioDialog').hide();"/>
-                </div>
+                <p:separator/>
+                <p:toolbar>
+                    <p:toolbarGroup align="right">
+                        <p:commandButton value="Cancelar"
+                                         type="button"
+                                         icon="ui-icon-close"
+                                         onclick="PF('editarUsuarioDialog').hide();"
+                                         style="margin-right: 6px;"/>
+                        <p:commandButton value="Guardar Cambios"
+                                         icon="ui-icon-disk"
+                                         action="#{usuariosController.actualizarUsuario}"
+                                         update=":actualizarUsuariosForm:usuariosTable :growl editMsgs"
+                                         oncomplete="if (!args.validationFailed) PF('editarUsuarioDialog').hide();"/>
+                    </p:toolbarGroup>
+                </p:toolbar>
             </h:form>
         </p:dialog>
     </ui:define>

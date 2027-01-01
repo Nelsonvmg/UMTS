@@ -245,7 +245,7 @@
                     <p:growl showDetail="true"/>
                     <p:panel header="Configuración Central">
                         <h:form id="menuFrm" style="width: 100%; margin: 0;">
-                            <p:panelMenu style="width: 100%" stateful="false">
+                            <p:panelMenu style="width: 100%" stateful="true">
                                 <p:submenu label="Estadísticas">
                                     <p:menuitem value="Tarifas por Servicio" outcome="grafica_servicio" icon="ui-icon-tag">
                                         <f:param name="tipo" value="tarifas"/>
@@ -263,19 +263,19 @@
                                         <f:param name="tipo" value="usuarios"/>
                                     </p:menuitem>
                                 </p:submenu>
-                                <p:submenu label="Maestro Usuarios">
+                                <p:submenu label="Maestro de Usuarios">
                                     <p:menuitem value="Registrar" outcome="registro_usuario" icon="ui-icon-disk" />
                                     <p:menuitem value="Actualizar" outcome="editar_usuario" icon="ui-icon-pencil" />
                                     <p:menuitem value="Deshabilitar" outcome="eliminar_usuario" icon="ui-icon-cancel" />
                                     <p:menuitem value="Consultar" outcome="consultar_usuario" icon="ui-icon-search" />
                                 </p:submenu>
-                                <p:submenu label="Maestro Roles">
+                                <p:submenu label="Maestro de Roles">
                                     <p:menuitem value="Registrar" outcome="registro_rol" icon="ui-icon-disk" />
                                     <p:menuitem value="Actualizar" outcome="editar_rol" icon="ui-icon-pencil" />
                                     <p:menuitem value="Eliminar / Deshabilitar" outcome="eliminar_rol" icon="ui-icon-trash" />
                                     <p:menuitem value="Consultar" outcome="consultar_rol" icon="ui-icon-search" />
                                 </p:submenu>
-                                <p:submenu label="Maestro Servicios">
+                                <p:submenu label="Maestro de Servicios">
                                     <p:menuitem value="Registrar" outcome="registro_servicio" icon="ui-icon-disk" />
                                     <p:menuitem value="Actualizar" outcome="editar_servicio" icon="ui-icon-pencil" />
                                     <p:menuitem value="Deshabilitar" outcome="deshabilitar_servicio" icon="ui-icon-cancel" />
@@ -287,7 +287,7 @@
                                     <p:menuitem value="Eliminar" outcome="eliminar_calificacion" icon="ui-icon-trash" />
                                     <p:menuitem value="Consultar" outcome="consultar_calificacion" icon="ui-icon-search" />
                                 </p:submenu>
-                                <p:submenu label="Maestro Personas y Técnicos">
+                                <p:submenu label="Maestro de Personas y Técnicos">
                                     <p:menuitem value="Consultar Técnicos" outcome="consultar_Técnicos" icon="ui-icon-person" />
                                     <p:menuitem value="Importar Técnicos" outcome="importar_tecnicos" icon="ui-icon-arrowthick-1-n" />
                                     <p:menuitem value="Subir Fotos Técnicos" outcome="ficha_tecnicos" icon="ui-icon-image" />
@@ -307,7 +307,7 @@
                 <aside class="umts-aside-right">
                     <p:panel header="Componentes del Sistema">
                         <h:form id="informacionForm" style="width: 100%; margin: 0;">
-                            <p:panelMenu style="width: 100%" stateful="false">
+                            <p:panelMenu style="width: 100%" stateful="true">
                                 <p:submenu label="Fidelización - Pqrs" expanded="false">
                                     <p:menuitem value="Envío Masivo Email" outcome="email" icon="ui-icon-mail-closed" />
                                 </p:submenu>
@@ -349,7 +349,7 @@
         <p:sidebar widgetVar="leftMenuSidebar" position="left" style="width: 280px;">
             <h3 style="margin-top: 0;">Configuración Central</h3>
             <h:form id="menuMobileFrm">
-                <p:panelMenu style="width: 100%" stateful="false">
+                <p:panelMenu style="width: 100%" stateful="true">
                     <p:submenu label="Estadísticas">
                         <p:menuitem value="Tarifas por Servicio" outcome="grafica_servicio" icon="ui-icon-tag">
                             <f:param name="tipo" value="tarifas"/>
@@ -367,19 +367,19 @@
                             <f:param name="tipo" value="usuarios"/>
                         </p:menuitem>
                     </p:submenu>
-                    <p:submenu label="Maestro Usuarios">
+                    <p:submenu label="Maestro de Usuarios">
                         <p:menuitem value="Registrar" outcome="registro_usuario" icon="ui-icon-disk" />
                         <p:menuitem value="Actualizar" outcome="editar_usuario" icon="ui-icon-pencil" />
                         <p:menuitem value="Deshabilitar" outcome="eliminar_usuario" icon="ui-icon-cancel" />
                         <p:menuitem value="Consultar" outcome="consultar_usuario" icon="ui-icon-search" />
                     </p:submenu>
-                    <p:submenu label="Maestro Roles">
+                    <p:submenu label="Maestro de Roles">
                         <p:menuitem value="Registrar" outcome="registro_rol" icon="ui-icon-disk" />
                         <p:menuitem value="Actualizar" outcome="editar_rol" icon="ui-icon-pencil" />
                         <p:menuitem value="Eliminar / Deshabilitar" outcome="eliminar_rol" icon="ui-icon-trash" />
                         <p:menuitem value="Consultar" outcome="consultar_rol" icon="ui-icon-search" />
                     </p:submenu>
-                    <p:submenu label="Maestro Servicios">
+                    <p:submenu label="Maestro de Servicios">
                         <p:menuitem value="Registrar" outcome="registro_servicio" icon="ui-icon-disk" />
                         <p:menuitem value="Actualizar" outcome="editar_servicio" icon="ui-icon-pencil" />
                         <p:menuitem value="Deshabilitar" outcome="deshabilitar_servicio" icon="ui-icon-cancel" />
@@ -391,7 +391,7 @@
                         <p:menuitem value="Eliminar" outcome="eliminar_calificacion" icon="ui-icon-trash" />
                         <p:menuitem value="Consultar" outcome="consultar_calificacion" icon="ui-icon-search" />
                     </p:submenu>
-                    <p:submenu label="Maestro Personas y Técnicos">
+                    <p:submenu label="Maestro de Personas y Técnicos">
                         <p:menuitem value="Consultar Técnicos" outcome="consultar_Técnicos" icon="ui-icon-person" />
                         <p:menuitem value="Importar Técnicos" outcome="importar_tecnicos" icon="ui-icon-arrowthick-1-n" />
                         <p:menuitem value="Subir Fotos Técnicos" outcome="ficha_tecnicos" icon="ui-icon-image" />

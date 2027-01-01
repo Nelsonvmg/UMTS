@@ -11,26 +11,46 @@
 
     <ui:define name="bodyContent">
         <h:outputStylesheet name="css/parametros.css"/>
-        <p:growl id="messages" showDetail="true" life="4000"/>
-
-        <h:form id="formBuscarol">
-            <p:fieldset legend="Buscar Rol" styleClass="my-fieldset">
-                <p:inputText value="#{rolController.filtroBusqueda}" placeholder="Nombre o descripción del rol..." style="width:280px; margin-right:8px;"/>
-                <p:commandButton value="Buscar" icon="ui-icon-search" action="#{rolController.buscarRoles}" update=":DeshabilitarRoles:rolesTable" style="margin-right:6px;"/>
-                <p:commandButton value="Limpiar" icon="ui-icon-refresh" action="#{rolController.limpiarBusqueda}" update=":formBuscarol :DeshabilitarRoles:rolesTable"/>
-            </p:fieldset>
-        </h:form>
+        <p:growl id="messages" showDetail="true" life="4500"/>
 
         <h:form id="DeshabilitarRoles">
-            <p:fieldset legend="Eliminar / Deshabilitar Roles (RF014)" styleClass="consultar-roles-fieldset">
-                <h:panelGroup styleClass="close-button">
-                    <p:commandButton icon="ui-icon-closethick" action="#{rolController.cerrarVista}" title="Cerrar" ajax="false" immediate="true"/>
-                </h:panelGroup>
+            <p:panel header="Eliminar / Deshabilitar Roles (RF014)" style="margin: 16px auto;">
+                <f:facet name="actions">
+                    <p:commandButton icon="ui-icon-closethick"
+                                     action="#{rolController.cerrarVista}"
+                                     title="Cerrar"
+                                     ajax="false"
+                                     immediate="true"/>
+                </f:facet>
 
-                <p:dataTable id="rolesTable" var="rol" value="#{rolController.listaRoles}"
+                <p:toolbar style="margin-bottom: 12px;">
+                    <p:toolbarGroup align="left">
+                        <p:inputText value="#{rolController.filtroBusqueda}"
+                                     placeholder="Nombre o descripción del rol..."
+                                     style="margin-right: 6px;"/>
+                        <p:commandButton value="Buscar"
+                                         icon="ui-icon-search"
+                                         action="#{rolController.buscarRoles}"
+                                         update="rolesTable"
+                                         style="margin-right: 6px;"/>
+                        <p:commandButton value="Limpiar"
+                                         icon="ui-icon-refresh"
+                                         action="#{rolController.limpiarBusqueda}"
+                                         update="@form"/>
+                    </p:toolbarGroup>
+                    <p:toolbarGroup align="right">
+                        <p:button value="Consultar Roles" icon="ui-icon-search" outcome="consultar_rol"/>
+                    </p:toolbarGroup>
+                </p:toolbar>
+
+                <p:dataTable id="rolesTable"
+                             var="rol"
+                             value="#{rolController.listaRoles}"
                              emptyMessage="No se encontraron roles"
-                             styleClass="table-roles" reflow="true">
-                    <p:column headerText="ID" style="width:60px;">
+                             paginator="true"
+                             rows="10"
+                             reflow="true">
+                    <p:column headerText="ID" style="width: 60px;">
                         <h:outputText value="#{rol.idRol}"/>
                     </p:column>
                     <p:column headerText="Nombre del Rol">
@@ -39,30 +59,42 @@
                     <p:column headerText="Descripción del Rol">
                         <h:outputText value="#{rol.descripcion}"/>
                     </p:column>
-                    <p:column headerText="Estado del Rol" style="width:100px;">
+                    <p:column headerText="Estado" style="width: 90px;">
                         <h:outputText value="#{rol.estado ? 'Activo' : 'Inactivo'}"/>
                     </p:column>
-                    <p:column headerText="Acciones" style="width:150px;">
-                        <p:commandButton value="Deshabilitar" icon="ui-icon-trash"
+                    <p:column headerText="Acciones" style="width: 150px;">
+                        <p:commandButton value="Deshabilitar"
+                                         icon="ui-icon-trash"
                                          actionListener="#{rolController.prepararEliminacion(rol)}"
                                          oncomplete="PF('confirmDialog').show();"
                                          rendered="#{rol.estado}"/>
-                        <p:commandButton value="Reactivar" icon="ui-icon-check"
+                        <p:commandButton value="Reactivar"
+                                         icon="ui-icon-check"
                                          action="#{rolController.reactivarRol(rol)}"
                                          update=":DeshabilitarRoles:rolesTable :messages"
                                          rendered="#{not rol.estado}"/>
                     </p:column>
                 </p:dataTable>
-            </p:fieldset>
+            </p:panel>
         </h:form>
 
-        <p:confirmDialog id="confirmDialog" message="¿Está seguro que desea deshabilitar este rol?"
-                         header="Confirmación" severity="alert" widgetVar="confirmDialog" appendTo="@(body)">
+        <p:confirmDialog id="confirmDialog"
+                         message="¿Está seguro que desea deshabilitar este rol?"
+                         header="Confirmación"
+                         severity="alert"
+                         widgetVar="confirmDialog"
+                         appendTo="@(body)">
             <h:form id="confirmDeshabRolForm">
-                <p:commandButton value="Sí" oncomplete="PF('confirmDialog').hide()"
+                <p:commandButton value="Sí, deshabilitar"
+                                 icon="ui-icon-check"
+                                 oncomplete="PF('confirmDialog').hide()"
                                  action="#{rolController.eliminarRolLogicoConfirmado()}"
-                                 update=":DeshabilitarRoles:rolesTable :messages"/>
-                <p:commandButton value="No" type="button" onclick="PF('confirmDialog').hide()"/>
+                                 update=":DeshabilitarRoles:rolesTable :messages"
+                                 style="margin-right: 6px;"/>
+                <p:commandButton value="Cancelar"
+                                 type="button"
+                                 icon="ui-icon-close"
+                                 onclick="PF('confirmDialog').hide()"/>
             </h:form>
         </p:confirmDialog>
     </ui:define>
