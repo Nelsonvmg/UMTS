@@ -34,6 +34,7 @@ public class RolController implements Serializable {
     @PostConstruct
     public void init() {
         rolSeleccionado = new Roles();
+        rolSeleccionado.setEstado(true);
         cargarTodosLosRoles();
         cargarRolesActivos();
     }
@@ -127,15 +128,47 @@ public class RolController implements Serializable {
     }
 
     public void crearNuevoRol() {
-        if (rolSeleccionado != null) {
-            rolSeleccionado.setEstado(true);
-            rolesFacade.create(rolSeleccionado);
-            FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage(FacesMessage.SEVERITY_INFO, "Registrado", "Nuevo rol creado con éxito."));
-            rolSeleccionado = new Roles();
-            cargarTodosLosRoles();
-            cargarRolesActivos();
+        if (rolSeleccionado == null) {
+            return;
         }
+        String nombre = rolSeleccionado.getNombreRol() != null ? rolSeleccionado.getNombreRol().trim() : "";
+        String desc = rolSeleccionado.getDescripcion() != null ? rolSeleccionado.getDescripcion().trim() : "";
+
+        if (nombre.isEmpty() || desc.isEmpty()) {
+            FacesContext.getCurrentInstance().addMessage(null,
+                    new FacesMessage(FacesMessage.SEVERITY_WARN, "Campos incompletos",
+                            "El nombre y la descripción del rol son obligatorios."));
+            return;
+        }
+
+        List<Roles> existentes = rolesFacade.findAll();
+        for (Roles existente : existentes) {
+            if (existente.getNombreRol() != null && existente.getNombreRol().trim().equalsIgnoreCase(nombre)) {
+                FacesContext.getCurrentInstance().addMessage(null,
+                        new FacesMessage(FacesMessage.SEVERITY_WARN, "Rol duplicado",
+                                "Ya existe un rol registrado con el nombre '" + nombre + "'."));
+                return;
+            }
+        }
+
+        rolSeleccionado.setNombreRol(nombre);
+        rolSeleccionado.setDescripcion(desc);
+        if (rolSeleccionado.getEstado() == null) {
+            rolSeleccionado.setEstado(true);
+        }
+
+        rolesFacade.create(rolSeleccionado);
+        FacesContext.getCurrentInstance().addMessage(null,
+                new FacesMessage(FacesMessage.SEVERITY_INFO, "Rol registrado",
+                        "El rol '" + nombre + "' fue creado correctamente."));
+        limpiarFormulario();
+        cargarTodosLosRoles();
+        cargarRolesActivos();
+    }
+
+    public void limpiarFormulario() {
+        rolSeleccionado = new Roles();
+        rolSeleccionado.setEstado(true);
     }
 
     public String cerrarVista() {

@@ -5,35 +5,333 @@
                 xmlns:p="http://primefaces.org/ui"
                 template="/templates/template_administrador.xhtml">
 
-    <h:head>
-        <title>Registro De Roles</title>        
-    </h:head>
+    <ui:define name="head">
+        <title>Registrar Nuevo Rol</title>
+    </ui:define>
+
     <ui:define name="bodyContent">
         <h:outputStylesheet name="css/parametros.css"/>
-        <h:form id="registroRolesForm">
-            <p:fieldset legend="Registro De Roles" styleClass="my-fieldset">
-                
-                <!-- Botón para cerrar o volver -->
-                <h:panelGroup styleClass="close-button">
-                    <p:commandButton icon="ui-icon-closethick" action="#{rolController.cerrarVista}" title="Cerrar" ajax="false" immediate="true"/>
-                </h:panelGroup>
-                
-                <!-- Componente para mostrar mensajes -->
-                <p:messages id="messages" closable="true" showDetail="true" />
+        <style type="text/css">
+            .umts-page {
+                max-width: 780px;
+                margin: 24px auto 36px auto;
+                padding: 0 16px;
+            }
+            .umts-card {
+                background: #ffffff;
+                border-radius: 12px;
+                box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+                overflow: hidden;
+                border: 1px solid rgba(148, 163, 184, 0.28);
+            }
+            .umts-card__header {
+                background: linear-gradient(135deg, #1e293b 0%, #243b55 100%);
+                padding: 18px 24px;
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 16px;
+                border-bottom: 3px solid #06b6d4;
+            }
+            .umts-card__eyebrow {
+                display: inline-block;
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 0.9px;
+                text-transform: uppercase;
+                color: #38bdf8;
+                margin-bottom: 4px;
+            }
+            .umts-card__title {
+                margin: 0 0 4px 0;
+                font-size: 20px;
+                font-weight: 700;
+                color: #ffffff;
+                line-height: 1.25;
+            }
+            .umts-card__subtitle {
+                margin: 0;
+                font-size: 13px;
+                color: #cbd5e1;
+                line-height: 1.4;
+            }
+            .umts-card__body {
+                padding: 24px;
+                color: #1e293b;
+            }
+            .umts-field {
+                margin-bottom: 18px;
+            }
+            .umts-field__label-row {
+                display: flex;
+                align-items: baseline;
+                justify-content: space-between;
+                gap: 8px;
+                margin-bottom: 6px;
+            }
+            .umts-field__label {
+                font-weight: 600;
+                font-size: 13.5px;
+                color: #0f172a;
+            }
+            .umts-field__hint {
+                font-size: 12px;
+                color: #64748b;
+            }
+            .umts-input-full {
+                width: 100% !important;
+                padding: 10px 12px !important;
+                border-radius: 8px !important;
+                border: 1px solid #cbd5e1 !important;
+                background: #ffffff !important;
+                color: #0f172a !important;
+                font-size: 14px !important;
+                box-shadow: none !important;
+                transition: border-color 0.15s ease, box-shadow 0.15s ease;
+            }
+            .umts-input-full:focus {
+                border-color: #06b6d4 !important;
+                box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.18) !important;
+                outline: none !important;
+            }
+            .umts-toggle-box {
+                background: #f8fafc;
+                border: 1px solid #e2e8f0;
+                border-radius: 8px;
+                padding: 12px 16px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+            }
+            .umts-toggle-box__title {
+                display: block;
+                font-weight: 600;
+                font-size: 13.5px;
+                color: #0f172a;
+            }
+            .umts-toggle-box__desc {
+                display: block;
+                font-size: 12px;
+                color: #64748b;
+                margin-top: 2px;
+            }
+            .umts-card__footer {
+                background: #f8fafc;
+                border-top: 1px solid #e2e8f0;
+                padding: 14px 24px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+            .umts-card__footer-right {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .ui-button.umts-btn-primary {
+                background: linear-gradient(135deg, #0284c7 0%, #06b6d4 100%) !important;
+                border: 1px solid #0284c7 !important;
+                color: #ffffff !important;
+                font-weight: 600 !important;
+                padding: 4px 14px !important;
+                border-radius: 7px !important;
+                text-shadow: none !important;
+            }
+            .ui-button.umts-btn-primary:hover {
+                background: linear-gradient(135deg, #0369a1 0%, #0891b2 100%) !important;
+            }
+            .ui-button.umts-btn-secondary {
+                background: #ffffff !important;
+                border: 1px solid #cbd5e1 !important;
+                color: #334155 !important;
+                font-weight: 500 !important;
+                padding: 4px 12px !important;
+                border-radius: 7px !important;
+                text-shadow: none !important;
+            }
+            .ui-button.umts-btn-secondary:hover {
+                background: #f1f5f9 !important;
+                border-color: #94a3b8 !important;
+            }
+            .umts-roles-preview {
+                margin-top: 20px;
+            }
+            .umts-roles-preview__header {
+                padding: 14px 20px;
+                background: #f8fafc;
+                border-bottom: 1px solid #e2e8f0;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .umts-roles-preview__title {
+                margin: 0;
+                font-size: 14.5px;
+                font-weight: 700;
+                color: #0f172a;
+            }
+            .umts-count-pill {
+                background: #e0f2fe;
+                color: #0369a1;
+                font-size: 12px;
+                font-weight: 700;
+                padding: 3px 10px;
+                border-radius: 999px;
+            }
+            .umts-role-item {
+                padding: 12px 20px;
+                border-bottom: 1px solid #f1f5f9;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 14px;
+            }
+            .umts-role-item:last-child {
+                border-bottom: none;
+            }
+            .umts-role-item__name {
+                font-weight: 600;
+                font-size: 14px;
+                color: #0f172a;
+                display: block;
+            }
+            .umts-role-item__desc {
+                font-size: 12.5px;
+                color: #64748b;
+                display: block;
+                margin-top: 2px;
+            }
+            .umts-badge-active {
+                background: #dcfce7;
+                color: #15803d;
+                font-size: 12px;
+                font-weight: 700;
+                padding: 3px 10px;
+                border-radius: 999px;
+                white-space: nowrap;
+            }
+            .umts-badge-inactive {
+                background: #f1f5f9;
+                color: #64748b;
+                font-size: 12px;
+                font-weight: 700;
+                padding: 3px 10px;
+                border-radius: 999px;
+                white-space: nowrap;
+            }
+        </style>
 
-                <!-- Formulario crear un nuevo rol -->
-                <p:panel header="">
-                    <p:panelGrid columns="5">
-                        <p:outputLabel for="nombreRol" value="Nombre del Rol:" />
-                        <p:inputText id="nombreRol" value="#{rolController.rolSeleccionado.nombreRol}" required="true" requiredMessage="El Nombre del Rol es obligatorio"/>
-                        <p:outputLabel for="descripcion" value="Descripción del Rol:" />
-                        <p:inputTextarea id="descripcion" value="#{rolController.rolSeleccionado.descripcion}" required="true" requiredMessage="La Descripción del Rol es obligatoria"/>
-                        <p:commandButton value="Guardar" action="#{rolController.crearNuevoRol}" update="messages, @form"/> 
-                    </p:panelGrid>
-                </p:panel>
-                <p:panel header="">
-                </p:panel>    
-            </p:fieldset>
-        </h:form>
+        <p:growl id="growl" showDetail="true" life="4500"/>
+
+        <div class="umts-page">
+            <h:form id="registroRolesForm">
+                <div class="umts-card">
+                    <div class="umts-card__header">
+                        <div>
+                            <span class="umts-card__eyebrow">Configuración Central · Maestro Roles</span>
+                            <h2 class="umts-card__title">Registrar Nuevo Rol</h2>
+                            <p class="umts-card__subtitle">Define un perfil de acceso y sus responsabilidades operativas dentro de UMTS.</p>
+                        </div>
+                        <p:commandButton icon="ui-icon-closethick"
+                                         action="#{rolController.cerrarVista}"
+                                         title="Cerrar y volver al panel"
+                                         ajax="false"
+                                         immediate="true"/>
+                    </div>
+
+                    <div class="umts-card__body">
+                        <p:messages id="messages" closable="true" showDetail="true" style="margin-bottom: 16px;"/>
+
+                        <div class="umts-field">
+                            <div class="umts-field__label-row">
+                                <p:outputLabel for="nombreRol" value="Nombre del Rol" styleClass="umts-field__label"/>
+                                <span class="umts-field__hint">Máximo 50 caracteres · Único</span>
+                            </div>
+                            <p:inputText id="nombreRol"
+                                         value="#{rolController.rolSeleccionado.nombreRol}"
+                                         required="true"
+                                         maxlength="50"
+                                         placeholder="Ej: Supervisor de Campo, Coordinador Técnico, Auditor"
+                                         requiredMessage="El nombre del rol es obligatorio."
+                                         styleClass="umts-input-full"/>
+                            <p:message for="nombreRol"/>
+                        </div>
+
+                        <div class="umts-field">
+                            <div class="umts-field__label-row">
+                                <p:outputLabel for="descripcion" value="Descripción y Alcance" styleClass="umts-field__label"/>
+                                <h:outputText id="contadorDesc" styleClass="umts-field__hint"/>
+                            </div>
+                            <p:inputTextarea id="descripcion"
+                                             value="#{rolController.rolSeleccionado.descripcion}"
+                                             required="true"
+                                             rows="4"
+                                             maxlength="400"
+                                             autoResize="true"
+                                             counter="contadorDesc"
+                                             counterTemplate="{0} caracteres disponibles"
+                                             placeholder="Describe qué módulos, permisos o funciones tendrá este rol dentro del sistema..."
+                                             requiredMessage="La descripción del rol es obligatoria."
+                                             styleClass="umts-input-full"/>
+                            <p:message for="descripcion"/>
+                        </div>
+
+                        <div class="umts-toggle-box">
+                            <div>
+                                <span class="umts-toggle-box__title">Estado inicial del rol</span>
+                                <span class="umts-toggle-box__desc">Si está activo, podrá asignarse a usuarios inmediatamente después de guardarlo.</span>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                <p:selectBooleanCheckbox id="estadoRol" value="#{rolController.rolSeleccionado.estado}"/>
+                                <p:outputLabel for="estadoRol" value="Activo" style="font-weight:600; color:#0f172a;"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="umts-card__footer">
+                        <p:commandButton value="Ver Roles Registrados"
+                                         icon="ui-icon-search"
+                                         outcome="consultar_rol"
+                                         styleClass="umts-btn-secondary"/>
+                        <div class="umts-card__footer-right">
+                            <p:commandButton value="Limpiar"
+                                             icon="ui-icon-refresh"
+                                             action="#{rolController.limpiarFormulario}"
+                                             process="@this"
+                                             update=":registroRolesForm"
+                                             styleClass="umts-btn-secondary"/>
+                            <p:commandButton value="Guardar Rol"
+                                             icon="ui-icon-disk"
+                                             action="#{rolController.crearNuevoRol}"
+                                             update=":growl :registroRolesForm :rolesExistentesForm"
+                                             styleClass="umts-btn-primary"/>
+                        </div>
+                    </div>
+                </div>
+            </h:form>
+
+            <h:form id="rolesExistentesForm">
+                <div class="umts-card umts-roles-preview">
+                    <div class="umts-roles-preview__header">
+                        <h3 class="umts-roles-preview__title">Roles Registrados Actualmente</h3>
+                        <span class="umts-count-pill">#{rolController.listaRoles.size()} registrados</span>
+                    </div>
+                    <ui:repeat value="#{rolController.listaRoles}" var="r">
+                        <div class="umts-role-item">
+                            <div>
+                                <span class="umts-role-item__name">#{r.nombreRol}</span>
+                                <span class="umts-role-item__desc">#{empty r.descripcion ? 'Sin descripción registrada' : r.descripcion}</span>
+                            </div>
+                            <span class="#{r.estado ? 'umts-badge-active' : 'umts-badge-inactive'}">
+                                #{r.estado ? 'Activo' : 'Inactivo'}
+                            </span>
+                        </div>
+                    </ui:repeat>
+                </div>
+            </h:form>
+        </div>
     </ui:define>
 </ui:composition>
