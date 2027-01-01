@@ -1,0 +1,79 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                template="/templates/template_administrador.xhtml">
+
+    <ui:define name="head">
+        <title>Consultar Servicios</title>
+    </ui:define>
+
+    <ui:define name="bodyContent">
+        <h:outputStylesheet name="css/parametros.css"/>
+
+        <h:form id="consultarServiciosForm">
+            <p:panel header="Consulta de Servicios (RF010)" style="margin: 16px auto;">
+                <f:facet name="actions">
+                    <p:commandButton icon="ui-icon-closethick"
+                                     action="#{serviciosController.cerrarVista}"
+                                     title="Cerrar"
+                                     ajax="false"
+                                     immediate="true"/>
+                </f:facet>
+
+                <p:toolbar style="margin-bottom: 12px;">
+                    <p:toolbarGroup align="left">
+                        <p:inputText value="#{serviciosController.filtroBusqueda}"
+                                     placeholder="Nombre, descripción o estado..."
+                                     style="margin-right: 6px;"/>
+                        <p:commandButton value="Buscar"
+                                         icon="ui-icon-search"
+                                         action="#{serviciosController.buscarServicios}"
+                                         update="serviciosTable"
+                                         style="margin-right: 6px;"/>
+                        <p:commandButton value="Limpiar"
+                                         icon="ui-icon-refresh"
+                                         action="#{serviciosController.limpiarBusqueda}"
+                                         update="@form"/>
+                    </p:toolbarGroup>
+                    <p:toolbarGroup align="right">
+                        <p:commandButton value="Excel" icon="ui-icon-document" ajax="false" style="margin-right: 6px;">
+                            <p:dataExporter type="xlsx" target="serviciosTable" fileName="Servicios_UMTS"/>
+                        </p:commandButton>
+                        <p:commandButton value="PDF" icon="ui-icon-print" ajax="false" style="margin-right: 6px;">
+                            <p:dataExporter type="pdf" target="serviciosTable" fileName="Servicios_UMTS"/>
+                        </p:commandButton>
+                        <p:button value="Registrar" icon="ui-icon-plus" outcome="registro_servicio"/>
+                    </p:toolbarGroup>
+                </p:toolbar>
+
+                <p:dataTable id="serviciosTable"
+                             var="serv"
+                             value="#{serviciosController.listaServicios}"
+                             emptyMessage="No se encontraron servicios"
+                             paginator="true"
+                             rows="10"
+                             reflow="true">
+                    <p:column headerText="ID" style="width: 60px;">
+                        <h:outputText value="#{serv.idServicio}"/>
+                    </p:column>
+                    <p:column headerText="Servicio">
+                        <h:outputText value="#{serv.nombreServicio}"/>
+                    </p:column>
+                    <p:column headerText="Descripción">
+                        <h:outputText value="#{serv.descripcion}"/>
+                    </p:column>
+                    <p:column headerText="Precio (COP)" style="width: 120px;">
+                        <h:outputText value="#{serv.precio}">
+                            <f:convertNumber type="currency" currencySymbol="$ " maxFractionDigits="0"/>
+                        </h:outputText>
+                    </p:column>
+                    <p:column headerText="Estado" style="width: 90px;">
+                        <h:outputText value="#{empty serv.estado ? 'Activo' : serv.estado}"/>
+                    </p:column>
+                </p:dataTable>
+            </p:panel>
+        </h:form>
+    </ui:define>
+</ui:composition>

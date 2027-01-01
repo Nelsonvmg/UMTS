@@ -78,37 +78,62 @@ public class ManagedUsuario implements Serializable {
     // ... otros campos y métodos
 
     public String validar() {
-        Usuarios us;
-        String ruta = "";
+        FacesContext context = FacesContext.getCurrentInstance();
 
         try {
-            us = usuarioFacade.acceder(this.usuario);
+            Usuarios us = usuarioFacade.acceder(this.usuario);
             if (us != null) {
-                FacesContext.getCurrentInstance().getExternalContext().getSessionMap().put("usuario", us);
-
                 Roles rolUsuario = obtenerRolDeUsuario(us);
 
                 if (rolUsuario != null) {
-                    // Aquí asignas la ruta basada en el rol del usuario
-                    ruta = redireccionarPorRol(rolUsuario);
+                    String ruta = redireccionarPorRol(rolUsuario);
+                    if (ruta != null) {
+                        context.getExternalContext().getSessionMap().put("usuario", us);
+                        this.usuario.setPassword("");
+                        return ruta;
+                    }
+                    context.addMessage(null, new FacesMessage(
+                            FacesMessage.SEVERITY_ERROR,
+                            "Rol no reconocido",
+                            "El rol asignado no tiene acceso configurado. Contacta al administrador."));
+                    this.usuario.setPassword("");
+                    return null;
                 } else {
                     LOGGER.warning("El usuario no tiene roles asignados.");
-                    FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, "Sin rol", "El usuario no tiene un rol asignado."));
-                    ruta = "/views/login/login.xhtml?faces-redirect=true";
+                    context.addMessage(null, new FacesMessage(
+                            FacesMessage.SEVERITY_ERROR,
+                            "Sin rol asignado",
+                            "Tu usuario no tiene un rol asignado. Contacta al administrador."));
+                    this.usuario.setPassword("");
+                    return null;
                 }
             } else {
-                LOGGER.warning("Credenciales incorrectas.");
-                FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, "Usuario no Registrado", "Credenciales incorrectas"));
-                ruta = "/views/login/login.xhtml?faces-redirect=true";
+                Usuarios existente = usuarioFacade.findByUsername(this.usuario.getUsername());
+                if (existente != null && Boolean.FALSE.equals(existente.getEstado())) {
+                    LOGGER.warning("Intento de acceso de usuario deshabilitado: " + this.usuario.getUsername());
+                    context.addMessage(null, new FacesMessage(
+                            FacesMessage.SEVERITY_WARN,
+                            "Cuenta deshabilitada",
+                            "Este usuario está deshabilitado. Contacta al administrador."));
+                } else {
+                    LOGGER.warning("Credenciales incorrectas.");
+                    context.addMessage(null, new FacesMessage(
+                            FacesMessage.SEVERITY_ERROR,
+                            "Credenciales incorrectas",
+                            "El usuario o la contraseña son incorrectos. Verifica e intenta nuevamente."));
+                }
+                this.usuario.setPassword("");
+                return null;
             }
         } catch (Exception e) {
             LOGGER.log(Level.SEVERE, "Error al validar el usuario", e);
-            FacesContext context = FacesContext.getCurrentInstance();
-            context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error de inicio de sesión", "Ocurrió un error inesperado."));
-            ruta = "/views/login/login.xhtml?faces-redirect=true";
+            context.addMessage(null, new FacesMessage(
+                    FacesMessage.SEVERITY_ERROR,
+                    "Error de inicio de sesión",
+                    "Ocurrió un error inesperado al validar tus credenciales."));
+            this.usuario.setPassword("");
+            return null;
         }
-
-        return ruta;
     }
 
     private Roles obtenerRolDeUsuario(Usuarios usuario) {
@@ -119,16 +144,14 @@ public class ManagedUsuario implements Serializable {
 
     private String redireccionarPorRol(Roles rol) {
         LOGGER.info("Redireccionando por rol: " + rol.getNombreRol());
-        // Aquí tu lógica para redirigir en función del rol del usuario
         switch (rol.getNombreRol()) {
             case "Administrador":
                 return "/views/frontend/frontend_administrador.xhtml?faces-redirect=true";
             case "Cliente":
                 return "/views/frontend/frontend_cliente.xhtml?faces-redirect=true";
-            // Agrega más casos según los roles que tengas
             default:
                 LOGGER.warning("Rol no reconocido: " + rol.getNombreRol());
-                return "/views/login/login.xhtml?faces-redirect=true";
+                return null;
         }
     }
 

@@ -1,0 +1,633 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:a="http://xmlns.jcp.org/jsf/passthrough">
+
+    <style type="text/css">
+        #registroClienteModal.reg-modal-backdrop {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            z-index: 100000 !important;
+            background: rgba(8, 15, 28, 0.78) !important;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            padding: 36px 16px 24px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+        }
+        #registroClienteModal .reg-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            margin: auto;
+        }
+        #registroClienteModal .reg-legend {
+            position: absolute;
+            top: -19px;
+            left: 22px;
+            z-index: 6;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 18px;
+            background: linear-gradient(180deg, #f3f3f3 0%, #dcdcdc 52%, #c6c6c6 100%);
+            border: 1px solid #a8a8a8;
+            border-radius: 4px;
+            color: #2f2f2f;
+            font-family: Arial, sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+        }
+        #registroClienteModal .reg-legend i {
+            color: #334155;
+            font-size: 0.95rem;
+        }
+        #registroClienteModal .reg-card {
+            position: relative;
+            width: 100%;
+            background: #243b55;
+            border: 1px solid #a8a8a8;
+            border-radius: 10px;
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+            color: #fef1ec;
+            padding: 46px 30px 24px;
+            box-sizing: border-box;
+            text-align: left;
+            font-family: Arial, sans-serif;
+        }
+        #registroClienteModal .reg-card * {
+            box-sizing: border-box;
+        }
+        #registroClienteModal .reg-neon-frame {
+            pointer-events: none;
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+        }
+        #registroClienteModal .reg-neon-frame span {
+            position: absolute;
+            display: block;
+        }
+        #registroClienteModal .reg-neon-frame span:nth-child(1) {
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #03e9f4);
+            animation: regNeon1 2.4s linear infinite;
+        }
+        @keyframes regNeon1 {
+            0% { left: -100%; }
+            50%, 100% { left: 100%; }
+        }
+        #registroClienteModal .reg-neon-frame span:nth-child(2) {
+            top: -100%;
+            right: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, transparent, #03e9f4);
+            animation: regNeon2 2.4s linear infinite;
+            animation-delay: 0.6s;
+        }
+        @keyframes regNeon2 {
+            0% { top: -100%; }
+            50%, 100% { top: 100%; }
+        }
+        #registroClienteModal .reg-neon-frame span:nth-child(3) {
+            bottom: 0;
+            right: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(270deg, transparent, #03e9f4);
+            animation: regNeon3 2.4s linear infinite;
+            animation-delay: 1.2s;
+        }
+        @keyframes regNeon3 {
+            0% { right: -100%; }
+            50%, 100% { right: 100%; }
+        }
+        #registroClienteModal .reg-neon-frame span:nth-child(4) {
+            bottom: -100%;
+            left: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(360deg, transparent, #03e9f4);
+            animation: regNeon4 2.4s linear infinite;
+            animation-delay: 1.8s;
+        }
+        @keyframes regNeon4 {
+            0% { bottom: -100%; }
+            50%, 100% { bottom: 100%; }
+        }
+        #registroClienteModal .reg-close-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 4;
+            width: 32px;
+            height: 28px;
+            border-radius: 4px;
+            border: 1px solid #7aa6c4;
+            background: linear-gradient(180deg, #dfeef7 0%, #b7d3e6 55%, #9ec1da 100%);
+            color: #1e3a52;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            box-shadow: 0 1px 6px rgba(158, 193, 218, 0.45);
+            transition: all 0.22s ease;
+        }
+        #registroClienteModal .reg-close-btn:hover {
+            background: #03e9f4;
+            border-color: #03e9f4;
+            color: #ffffff;
+            box-shadow: 0 0 8px #03e9f4, 0 0 20px rgba(3, 233, 244, 0.7);
+        }
+        #registroClienteModal .reg-messages {
+            list-style: none;
+            margin: 0 0 14px;
+            padding: 0;
+        }
+        #registroClienteModal .reg-messages li {
+            padding: 9px 12px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            font-size: 0.84rem;
+            line-height: 1.4;
+            border-left: 4px solid;
+        }
+        #registroClienteModal .reg-msg-info {
+            background: rgba(16, 185, 129, 0.18);
+            border-color: #10b981;
+            color: #d1fae5;
+        }
+        #registroClienteModal .reg-msg-warn {
+            background: rgba(245, 158, 11, 0.2);
+            border-color: #f59e0b;
+            color: #fef3c7;
+        }
+        #registroClienteModal .reg-msg-error {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: #ef4444;
+            color: #fee2e2;
+        }
+        #registroClienteModal .reg-row {
+            display: grid;
+            grid-template-columns: 132px minmax(0, 1fr);
+            align-items: start;
+            gap: 12px;
+            margin-bottom: 13px;
+        }
+        #registroClienteModal .reg-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #fef1ec;
+            padding-top: 9px;
+            text-align: left;
+            font-family: Arial, sans-serif;
+        }
+        #registroClienteModal .reg-field-col {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        #registroClienteModal .reg-input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        #registroClienteModal .reg-input {
+            width: 100%;
+            padding: 8px 11px;
+            font-family: Arial, sans-serif;
+            font-size: 0.91rem;
+            color: #333333;
+            background-color: #ffffff;
+            border: 1px solid #a8a8a8;
+            border-radius: 4px;
+            box-shadow: inset 0 2px 2px rgba(143, 143, 143, 0.45);
+            outline: none;
+            transition: border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        #registroClienteModal .reg-input::placeholder {
+            color: #757575;
+        }
+        #registroClienteModal .reg-input:focus {
+            border-color: #03e9f4;
+            box-shadow: 0 0 6px rgba(3, 233, 244, 0.55);
+        }
+        #registroClienteModal .reg-input--pass {
+            padding-right: 36px;
+        }
+        #registroClienteModal .reg-eye-btn {
+            position: absolute;
+            right: 5px;
+            background: transparent;
+            border: none;
+            color: #555555;
+            cursor: pointer;
+            padding: 5px 6px;
+            font-size: 0.88rem;
+            z-index: 2;
+        }
+        #registroClienteModal .reg-eye-btn:hover {
+            color: #141e30;
+        }
+        #registroClienteModal .reg-field-error {
+            color: #fca5a5;
+            font-size: 0.76rem;
+            line-height: 1.3;
+        }
+        #registroClienteModal .reg-strength {
+            font-size: 0.74rem;
+            font-weight: 600;
+            min-height: 13px;
+        }
+        #registroClienteModal .reg-submit-row {
+            display: grid;
+            grid-template-columns: 132px minmax(0, 1fr);
+            align-items: center;
+            gap: 12px;
+            margin-top: 4px;
+            margin-bottom: 16px;
+        }
+        #registroClienteModal .reg-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 150px;
+            padding: 8px 18px;
+            border-radius: 5px;
+            font-family: Arial, sans-serif;
+            font-size: 0.91rem;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+        #registroClienteModal .reg-btn--primary {
+            background: linear-gradient(180deg, #f4f4f4 0%, #dcdcdc 55%, #c6c6c6 100%);
+            border: 1px solid #a8a8a8;
+            color: #333333;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+        #registroClienteModal .reg-btn--primary:hover {
+            background: #03e9f4;
+            border-color: #03e9f4;
+            color: #ffffff;
+            text-shadow: none;
+            box-shadow: 0 0 8px #03e9f4, 0 0 24px rgba(3, 233, 244, 0.7);
+        }
+        #registroClienteModal .reg-btn--secondary {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #fef1ec;
+        }
+        #registroClienteModal .reg-btn--secondary:hover {
+            background: #03e9f4;
+            border-color: #03e9f4;
+            color: #141e30;
+            box-shadow: 0 0 8px #03e9f4, 0 0 18px rgba(3, 233, 244, 0.65);
+        }
+        #registroClienteModal .reg-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding-top: 13px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            font-size: 0.84rem;
+            color: #fef1ec;
+        }
+        #registroClienteModal .reg-links a {
+            color: #fef1ec;
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 5px;
+            transition: all 0.22s ease;
+        }
+        #registroClienteModal .reg-links a:hover {
+            background: #03e9f4;
+            color: #141e30;
+            box-shadow: 0 0 6px #03e9f4, 0 0 18px rgba(3, 233, 244, 0.65);
+        }
+        #registroClienteModal .reg-success {
+            text-align: center;
+            padding: 8px 4px 2px;
+        }
+        #registroClienteModal .reg-success__icon {
+            font-size: 2.8rem;
+            color: #03e9f4;
+            text-shadow: 0 0 16px rgba(3, 233, 244, 0.55);
+            margin-bottom: 10px;
+        }
+        #registroClienteModal .reg-success__title {
+            margin: 0 0 8px;
+            font-size: 1.25rem;
+            color: #ffffff;
+        }
+        #registroClienteModal .reg-success__text {
+            margin: 0 auto 8px;
+            color: #fef1ec;
+            line-height: 1.5;
+            font-size: 0.89rem;
+        }
+        #registroClienteModal .reg-success__actions {
+            margin-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        @media screen and (max-width: 500px) {
+            #registroClienteModal .reg-card {
+                padding: 42px 20px 22px;
+            }
+            #registroClienteModal .reg-row,
+            #registroClienteModal .reg-submit-row {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+            #registroClienteModal .reg-label {
+                padding-top: 0;
+            }
+            #registroClienteModal .reg-spacer {
+                display: none;
+            }
+            #registroClienteModal .reg-btn {
+                width: 100%;
+            }
+        }
+    </style>
+
+    <div id="registroClienteModal"
+         class="reg-modal-backdrop"
+         style="display: none;"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="regModalTitle"
+         onclick="if (event.target === this) closeRegistroModal();">
+
+        <div class="reg-wrapper">
+            <div id="regModalTitle" class="reg-legend">
+                <i class="fas fa-user-plus"></i>
+                <span>Crear Cuenta</span>
+            </div>
+
+            <div class="reg-card">
+                <div class="reg-neon-frame" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <button type="button"
+                        class="reg-close-btn"
+                        onclick="closeRegistroModal()"
+                        title="Cerrar"
+                        aria-label="Cerrar">
+                    <i class="fas fa-times"></i>
+                </button>
+
+                <h:form id="modalRegistroForm">
+                    <h:messages id="modalMessages"
+                                globalOnly="true"
+                                showDetail="true"
+                                showSummary="true"
+                                styleClass="reg-messages"
+                                infoClass="reg-msg-info"
+                                warnClass="reg-msg-warn"
+                                errorClass="reg-msg-error"/>
+
+                    <h:panelGroup layout="block"
+                                  styleClass="reg-success"
+                                  rendered="#{registroClienteController.registroExitoso}">
+                        <div class="reg-success__icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3 class="reg-success__title">¡Cuenta creada!</h3>
+                        <p class="reg-success__text">
+                            Bienvenido(a), <strong>#{registroClienteController.nombreRegistrado}</strong>.
+                        </p>
+                        <p class="reg-success__text">
+                            Ya puedes iniciar sesión usando tu correo:
+                            <br/><strong>#{registroClienteController.usuarioRegistrado}</strong>
+                        </p>
+                        <div class="reg-success__actions">
+                            <h:link outcome="/views/login/login.xhtml" styleClass="reg-btn reg-btn--primary">
+                                <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                            </h:link>
+                            <h:commandButton value="Registrar otra cuenta"
+                                             action="#{registroClienteController.limpiarFormulario}"
+                                             styleClass="reg-btn reg-btn--secondary">
+                                <f:ajax execute="@this" render="@form"/>
+                            </h:commandButton>
+                        </div>
+                    </h:panelGroup>
+
+                    <h:panelGroup rendered="#{!registroClienteController.registroExitoso}">
+                        <div class="reg-row">
+                            <h:outputLabel for="mNombres" value="Nombres *" styleClass="reg-label"/>
+                            <div class="reg-field-col">
+                                <h:inputText id="mNombres"
+                                             value="#{registroClienteController.nombres}"
+                                             required="true"
+                                             maxlength="120"
+                                             requiredMessage="Ingresa tus nombres."
+                                             styleClass="reg-input"
+                                             a:autocomplete="given-name"
+                                             a:placeholder="Nombres"/>
+                                <h:message for="mNombres" styleClass="reg-field-error"/>
+                            </div>
+                        </div>
+
+                        <div class="reg-row">
+                            <h:outputLabel for="mApellidos" value="Apellidos *" styleClass="reg-label"/>
+                            <div class="reg-field-col">
+                                <h:inputText id="mApellidos"
+                                             value="#{registroClienteController.apellidos}"
+                                             required="true"
+                                             maxlength="120"
+                                             requiredMessage="Ingresa tus apellidos."
+                                             styleClass="reg-input"
+                                             a:autocomplete="family-name"
+                                             a:placeholder="Apellidos"/>
+                                <h:message for="mApellidos" styleClass="reg-field-error"/>
+                            </div>
+                        </div>
+
+                        <div class="reg-row">
+                            <h:outputLabel for="mCorreo" value="Correo *" styleClass="reg-label"/>
+                            <div class="reg-field-col">
+                                <h:inputText id="mCorreo"
+                                             value="#{registroClienteController.correoElectronico}"
+                                             required="true"
+                                             maxlength="180"
+                                             requiredMessage="Ingresa tu correo electrónico."
+                                             validatorMessage="Ingresa un correo válido."
+                                             styleClass="reg-input"
+                                             a:type="email"
+                                             a:autocomplete="email"
+                                             a:placeholder="correo@ejemplo.com">
+                                    <f:validateRegex pattern="^[\w.%+-]+@[\w.-]+\.[a-zA-Z]{2,10}$"/>
+                                </h:inputText>
+                                <h:message for="mCorreo" styleClass="reg-field-error"/>
+                            </div>
+                        </div>
+
+                        <div class="reg-row">
+                            <h:outputLabel for="mPassword" value="Contraseña *" styleClass="reg-label"/>
+                            <div class="reg-field-col">
+                                <div class="reg-input-wrap">
+                                    <h:inputSecret id="mPassword"
+                                                   value="#{registroClienteController.password}"
+                                                   required="true"
+                                                   redisplay="false"
+                                                   requiredMessage="Ingresa una contraseña."
+                                                   styleClass="reg-input reg-input--pass"
+                                                   a:autocomplete="new-password"
+                                                   a:placeholder="Mínimo 4 caracteres"
+                                                   onkeyup="umtsRegStrength(this.value, 'modalPassStrength')"/>
+                                    <button type="button"
+                                            class="reg-eye-btn"
+                                            onclick="umtsToggleRegPass('modalRegistroForm:mPassword', this)"
+                                            title="Mostrar u ocultar contraseña">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <span id="modalPassStrength" class="reg-strength"></span>
+                                <h:message for="mPassword" styleClass="reg-field-error"/>
+                            </div>
+                        </div>
+
+                        <div class="reg-row">
+                            <h:outputLabel for="mConfirmPassword" value="Confirmar *" styleClass="reg-label"/>
+                            <div class="reg-field-col">
+                                <div class="reg-input-wrap">
+                                    <h:inputSecret id="mConfirmPassword"
+                                                   value="#{registroClienteController.confirmarPassword}"
+                                                   required="true"
+                                                   redisplay="false"
+                                                   requiredMessage="Confirma tu contraseña."
+                                                   styleClass="reg-input reg-input--pass"
+                                                   a:autocomplete="new-password"
+                                                   a:placeholder="Repite la contraseña"/>
+                                    <button type="button"
+                                            class="reg-eye-btn"
+                                            onclick="umtsToggleRegPass('modalRegistroForm:mConfirmPassword', this)"
+                                            title="Mostrar u ocultar contraseña">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <h:message for="mConfirmPassword" styleClass="reg-field-error"/>
+                            </div>
+                        </div>
+
+                        <div class="reg-submit-row">
+                            <span class="reg-spacer"></span>
+                            <div>
+                                <h:commandButton id="btnModalCrearCuenta"
+                                                 value="Crear Cuenta"
+                                                 action="#{registroClienteController.registrarCliente}"
+                                                 styleClass="reg-btn reg-btn--primary">
+                                    <f:ajax execute="@form" render="@form"/>
+                                </h:commandButton>
+                            </div>
+                        </div>
+
+                        <div class="reg-links">
+                            <span>¿Ya tienes cuenta?</span>
+                            <h:link outcome="/views/login/login.xhtml" value="Inicia sesión"/>
+                        </div>
+                    </h:panelGroup>
+                </h:form>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        function openRegistroModal() {
+            var modal = document.getElementById('registroClienteModal');
+            if (modal) {
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+                var firstInput = document.getElementById('modalRegistroForm:mNombres');
+                if (firstInput) {
+                    setTimeout(function () { firstInput.focus(); }, 60);
+                }
+            }
+        }
+
+        function closeRegistroModal() {
+            var modal = document.getElementById('registroClienteModal');
+            if (modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = '';
+            }
+        }
+
+        function umtsToggleRegPass(inputId, btn) {
+            var input = document.getElementById(inputId);
+            if (!input) {
+                return;
+            }
+            var icon = btn.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                if (icon) {
+                    icon.className = 'fas fa-eye-slash';
+                }
+            } else {
+                input.type = 'password';
+                if (icon) {
+                    icon.className = 'fas fa-eye';
+                }
+            }
+        }
+
+        function umtsRegStrength(val, labelId) {
+            var el = document.getElementById(labelId);
+            if (!el) {
+                return;
+            }
+            if (!val) {
+                el.textContent = '';
+                return;
+            }
+            if (val.length >= 8 &amp;&amp; /[A-Z]/.test(val) &amp;&amp; /[0-9]/.test(val)) {
+                el.textContent = 'Seguridad: Fuerte';
+                el.style.color = '#10b981';
+            } else if (val.length >= 6) {
+                el.textContent = 'Seguridad: Media';
+                el.style.color = '#f59e0b';
+            } else {
+                el.textContent = 'Seguridad: Débil (mínimo 4 caracteres)';
+                el.style.color = '#f87171';
+            }
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeRegistroModal();
+            }
+        });
+    </script>
+</ui:composition>

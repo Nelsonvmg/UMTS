@@ -1,31 +1,42 @@
 package Controller;
 
-import EJB.PersonasFacadeLocal;
 import EJB.CorreosFacadeLocal;
 import EJB.DireccionesFacadeLocal;
-import Entity.Personas;
+import EJB.PersonasFacadeLocal;
+import EJB.UsuariosFacadeLocal;
 import Entity.Correos;
 import Entity.Direcciones;
+import Entity.Personas;
+import Entity.Usuarios;
+import Entity.UsuariosRoles;
+import java.io.IOException;
+import java.io.InputStream;
 import java.io.Serializable;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.UUID;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.annotation.PostConstruct;
 import javax.ejb.EJB;
-import javax.inject.Named;
-import javax.faces.view.ViewScoped;
 import javax.faces.application.FacesMessage;
 import javax.faces.context.FacesContext;
+import javax.faces.view.ViewScoped;
+import javax.inject.Named;
 import org.primefaces.event.FileUploadEvent;
 import org.primefaces.model.file.UploadedFile;
-import Services.GooglePhotosService; // Asegúrate de importar tu servicio de Google Fotos
-import java.io.IOException;
-import javax.inject.Inject; // Asegúrate de añadir esta importación
-import java.util.logging.Logger;
-import java.util.logging.Level;
 
 @ViewScoped
 @Named
 public class PersonasBean implements Serializable {
 
+    private static final long serialVersionUID = 1L;
     private static final Logger LOGGER = Logger.getLogger(PersonasBean.class.getName());
 
     @EJB
@@ -37,148 +48,259 @@ public class PersonasBean implements Serializable {
     @EJB
     private DireccionesFacadeLocal direccionesFacade;
 
-    @Inject
-    private GooglePhotosService googlePhotosService; // Inyecta el servicio de Google Fotos
+    @EJB
+    private UsuariosFacadeLocal usuariosFacade;
 
     private List<Personas> personasList;
+    private List<Personas> tecnicosList;
+    private Map<Integer, String> rolesPorPersona;
     private Personas nuevaPersona;
-    private Personas selectedPersona; // Persona seleccionada para subir la foto
+    private Personas selectedPersona;
     private Direcciones nuevaDireccion;
     private String correoElectronico;
     private String nombreLugar;
+    private String filtroBusqueda;
+    private boolean soloRolTecnico;
 
     @PostConstruct
     public void init() {
-        LOGGER.info("Initializing PersonasBean");
         nuevaPersona = new Personas();
         nuevaDireccion = new Direcciones();
         nuevaPersona.setEstado(true);
-        personasList = personasFacade.findAll();
-
-        // Dentro del método init()
-        if (googlePhotosService == null) {
-            googlePhotosService = new GooglePhotosService();
-            LOGGER.info("GooglePhotosService initialized: " + (googlePhotosService != null));
-        }
+        soloRolTecnico = false;
+        cargarDatos();
     }
 
-    // Métodos para registrar y guardar cambios en Personas
+    public void cargarDatos() {
+        rolesPorPersona = new HashMap<>();
+        List<Usuarios> usuarios = usuariosFacade.findAllWithRelations();
+        for (Usuarios u : usuarios) {
+            if (u.getIdCliente() == null || u.getUsuariosRolesCollection() == null) {
+                continue;
+            }
+            StringBuilder sb = new StringBuilder();
+            for (UsuariosRoles ur : u.getUsuariosRolesCollection()) {
+                if (ur.getIdRol() != null && ur.getIdRol().getNombreRol() != null) {
+                    if (sb.length() > 0) {
+                        sb.append(", ");
+                    }
+                    sb.append(ur.getIdRol().getNombreRol());
+                }
+            }
+            if (sb.length() > 0) {
+                rolesPorPersona.put(u.getIdCliente().getIdCliente(), sb.toString());
+            }
+        }
+
+        List<Personas> todas = personasFacade.findAll();
+        personasList = filtrarLista(todas, false);
+        tecnicosList = filtrarLista(todas, soloRolTecnico);
+    }
+
+    private List<Personas> filtrarLista(List<Personas> origen, boolean filtrarTecnico) {
+        String q = filtroBusqueda != null ? filtroBusqueda.trim().toLowerCase(Locale.ROOT) : "";
+        List<Personas> resultado = new ArrayList<>();
+        for (Personas p : origen) {
+            String rol = obtenerRolPersona(p);
+            if (filtrarTecnico && !rol.toLowerCase(Locale.ROOT).contains("tecnico")) {
+                continue;
+            }
+            if (q.isEmpty()) {
+                resultado.add(p);
+                continue;
+            }
+            String idTxt = p.getIdCliente() != null ? String.valueOf(p.getIdCliente()) : "";
+            String qNum = q.startsWith("#") ? q.substring(1) : q;
+            String nom = p.getNombres() != null ? p.getNombres().toLowerCase(Locale.ROOT) : "";
+            String ape = p.getApellidos() != null ? p.getApellidos().toLowerCase(Locale.ROOT) : "";
+            String doc = p.getNumeroDocumento() != null ? p.getNumeroDocumento().toLowerCase(Locale.ROOT) : "";
+            String tel = p.getNumeroTelefono() != null ? p.getNumeroTelefono().toLowerCase(Locale.ROOT) : "";
+            if (idTxt.contains(qNum) || nom.contains(q) || ape.contains(q) || doc.contains(q) || tel.contains(q) || rol.toLowerCase(Locale.ROOT).contains(q)) {
+                resultado.add(p);
+            }
+        }
+        return resultado;
+    }
+
+    public void buscarPersonas() {
+        cargarDatos();
+    }
+
+    public void limpiarBusqueda() {
+        filtroBusqueda = "";
+        cargarDatos();
+    }
+
+    public String obtenerRolPersona(Personas p) {
+        if (p == null || p.getIdCliente() == null || rolesPorPersona == null) {
+            return "Sin usuario";
+        }
+        return rolesPorPersona.getOrDefault(p.getIdCliente(), "Sin usuario");
+    }
+
     public String registrarPersona() {
-        LOGGER.info("Registering new person");
         try {
+            if (personasFacade.findByNumeroDocumento(nuevaPersona.getNumeroDocumento()) != null) {
+                addMsg(FacesMessage.SEVERITY_ERROR, "Documento duplicado", "Ya existe una persona registrada con ese número de documento.");
+                return null;
+            }
             personasFacade.create(nuevaPersona);
 
-            Correos nuevoCorreo = new Correos();
-            nuevoCorreo.setDireccionCorreo(correoElectronico);
-            nuevoCorreo.setIdCliente(nuevaPersona);
-            correosFacade.create(nuevoCorreo);
+            if (correoElectronico != null && !correoElectronico.trim().isEmpty()) {
+                Correos nuevoCorreo = new Correos();
+                nuevoCorreo.setDireccionCorreo(correoElectronico.trim());
+                nuevoCorreo.setIdCliente(nuevaPersona);
+                correosFacade.create(nuevoCorreo);
+            }
 
-            nuevaDireccion.setIdCliente(nuevaPersona);
-            direccionesFacade.create(nuevaDireccion);
+            if (nuevaDireccion.getDireccion() != null && !nuevaDireccion.getDireccion().trim().isEmpty()) {
+                nuevaDireccion.setIdCliente(nuevaPersona);
+                direccionesFacade.create(nuevaDireccion);
+            }
 
-            FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage(FacesMessage.SEVERITY_INFO, "Successful Registration", "The registration was successful."));
+            addMsg(FacesMessage.SEVERITY_INFO, "Registro exitoso", "La persona fue registrada correctamente.");
             reiniciarFormulario();
-            LOGGER.info("Person registered successfully: " + nuevaPersona.getIdCliente());
         } catch (Exception e) {
-            LOGGER.log(Level.SEVERE, "Error registering person", e);
-            FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage(FacesMessage.SEVERITY_ERROR, "Registration Not Saved", "The registration could not be saved."));
+            LOGGER.log(Level.SEVERE, "Error registrando persona", e);
+            addMsg(FacesMessage.SEVERITY_ERROR, "Error", "No se pudo guardar el registro: " + e.getMessage());
         }
         return null;
     }
 
     public void guardarCambios() {
-        LOGGER.info("Saving changes to persons");
         try {
             for (Personas persona : personasList) {
                 personasFacade.edit(persona);
             }
-            FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage(FacesMessage.SEVERITY_INFO, "Changes Saved", "The changes have been saved successfully."));
-            LOGGER.info("Changes saved successfully");
+            cargarDatos();
+            addMsg(FacesMessage.SEVERITY_INFO, "Cambios guardados", "Los cambios en la ficha se guardaron correctamente.");
         } catch (Exception e) {
-            LOGGER.log(Level.SEVERE, "Error saving changes", e);
-            FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error Saving", "The changes could not be saved."));
+            LOGGER.log(Level.SEVERE, "Error guardando cambios", e);
+            addMsg(FacesMessage.SEVERITY_ERROR, "Error", "No se pudieron guardar los cambios.");
         }
     }
 
-    // Método para subir la foto a Google Fotos
+    public void prepararSubidaFoto(Personas persona) {
+        this.selectedPersona = persona;
+    }
+
     public void uploadFile(FileUploadEvent event) {
-         LOGGER.info("Iniciando método para subir foto a Google Fotos");
         try {
             UploadedFile uploadedFile = event.getFile();
-
-            if (selectedPersona != null && uploadedFile != null) {
-                LOGGER.info("Archivo y selectedPersona no son null");
-
-                String imageUrl = googlePhotosService.uploadImage(uploadedFile);
-                LOGGER.info("URL de la imagen de Google Fotos: " + imageUrl);
-
-                if (imageUrl != null && !imageUrl.isEmpty()) {
-                    selectedPersona.setFotoUrl(imageUrl);
-                    LOGGER.info("Configuración de la URL de la foto a selectedPersona");
-
-                    personasFacade.edit(selectedPersona);
-                    LOGGER.info("PersonasFacade editar ejecutado");
-
-                    FacesContext.getCurrentInstance().addMessage(null,
-                            new FacesMessage(FacesMessage.SEVERITY_INFO, "foto subida", "La foto se ha subido correctamente."));
-                } else {
-                    LOGGER.warning("URL de la imagen es null o vacía");
-                }
-            } else {
-                LOGGER.warning("Archivo o selectedPersona es null");
+            if (selectedPersona == null || uploadedFile == null || uploadedFile.getSize() == 0) {
+                addMsg(FacesMessage.SEVERITY_WARN, "Atención", "Seleccione una persona y un archivo de imagen válido.");
+                return;
             }
+
+            String originalName = uploadedFile.getFileName() != null ? uploadedFile.getFileName().toLowerCase(Locale.ROOT) : "foto.png";
+            String ext = ".png";
+            if (originalName.endsWith(".jpg") || originalName.endsWith(".jpeg")) {
+                ext = ".jpg";
+            } else if (originalName.endsWith(".webp")) {
+                ext = ".webp";
+            } else if (originalName.endsWith(".gif")) {
+                ext = ".gif";
+            }
+
+            Files.createDirectories(UploadsServlet.UPLOAD_DIR);
+            String safeName = "persona_" + selectedPersona.getIdCliente() + "_" + UUID.randomUUID().toString().substring(0, 8) + ext;
+            Path target = UploadsServlet.UPLOAD_DIR.resolve(safeName);
+            try (InputStream in = uploadedFile.getInputStream()) {
+                Files.copy(in, target, StandardCopyOption.REPLACE_EXISTING);
+            }
+
+            String ctxPath = FacesContext.getCurrentInstance().getExternalContext().getRequestContextPath();
+            String publicUrl = ctxPath + "/uploads/" + safeName;
+            selectedPersona.setFotoUrl(publicUrl);
+            personasFacade.edit(selectedPersona);
+
+            Object sessionObj = FacesContext.getCurrentInstance().getExternalContext().getSessionMap().get("usuario");
+            if (sessionObj instanceof Entity.Usuarios) {
+                Entity.Usuarios sesionUs = (Entity.Usuarios) sessionObj;
+                if (sesionUs.getIdCliente() != null
+                        && selectedPersona.getIdCliente() != null
+                        && selectedPersona.getIdCliente().equals(sesionUs.getIdCliente().getIdCliente())) {
+                    sesionUs.getIdCliente().setFotoUrl(publicUrl);
+                }
+            }
+
+            cargarDatos();
+
+            addMsg(FacesMessage.SEVERITY_INFO, "Foto actualizada", "La fotografía de " + selectedPersona.getNombres() + " se subió correctamente.");
         } catch (Exception e) {
             LOGGER.log(Level.SEVERE, "Error al cargar la foto", e);
-            e.printStackTrace();
-            FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error al cargar la foto", "La foto no se pudo subir."));
+            addMsg(FacesMessage.SEVERITY_ERROR, "Error al cargar la foto", "No se pudo guardar la imagen: " + e.getMessage());
         }
-        LOGGER.info("Salida del método uploadFile");
     }
 
     public void iniciarSesionConGoogle() {
-        LOGGER.info("Redirigir al usuario a la página de autorización de Google");
+        String clientId = System.getenv().getOrDefault("GOOGLE_CLIENT_ID", "");
+        if (clientId.isEmpty()) {
+            addMsg(FacesMessage.SEVERITY_WARN, "Google OAuth no configurado",
+                    "Use 'Subir Foto' para cargar la imagen directamente al servidor o edite la URL de la fotografía.");
+            return;
+        }
         try {
-            // Configura los parámetros para el flujo de autorización de Google            
-            String clientId = System.getenv().getOrDefault("GOOGLE_CLIENT_ID", "");
-            LOGGER.info("String clientId");            
-            String redirectUri = System.getenv().getOrDefault("GOOGLE_REDIRECT_URI", "http://localhost:8080/UMTS/faces/views/personas/ficha_tecnicos.xhtml");
-            LOGGER.info("String redirectUri");
-            String scope = "https://www.googleapis.com/auth/photoslibrary";
-            LOGGER.info("String scope");
-            String responseType = "code";
-            LOGGER.info("String responseType");
-            String urlAutorizacionGoogle = "https://accounts.google.com/o/oauth2/auth" +
-                    "?client_id=" + clientId +
-                    "&redirect_uri=" + redirectUri +
-                    "&scope=" + scope +
-                    "&response_type=" + responseType;
-            LOGGER.info("String urlAutorizacionGoogle");
-
-            // Agrega log para imprimir la URL de autorización de Google
-            LOGGER.info("URL de autorización de Google:");
-
-            // Redirige al usuario a la página de autorización de Google
+            String redirectUri = System.getenv().getOrDefault("GOOGLE_REDIRECT_URI",
+                    "http://localhost:8080/UMTS/faces/views/personas/ficha_tecnicos.xhtml");
+            String urlAutorizacionGoogle = "https://accounts.google.com/o/oauth2/auth"
+                    + "?client_id=" + clientId
+                    + "&redirect_uri=" + redirectUri
+                    + "&scope=https://www.googleapis.com/auth/photoslibrary"
+                    + "&response_type=code";
             FacesContext.getCurrentInstance().getExternalContext().redirect(urlAutorizacionGoogle);
-            LOGGER.info("Redirige al usuario a la página de autorización de Google");
         } catch (IOException e) {
             LOGGER.log(Level.SEVERE, "Error al iniciar la sesión de Google", e);
-            // Manejar la excepción, por ejemplo, mostrar un mensaje de error al usuario
         }
     }
 
-    // Métodos auxiliares y Getters/Setters
+    public void prepararEdicion(Personas persona) {
+        this.selectedPersona = persona;
+    }
+
+    public void actualizarPersona() {
+        try {
+            if (selectedPersona == null || selectedPersona.getIdCliente() == null) {
+                addMsg(FacesMessage.SEVERITY_WARN, "Atención", "No hay una persona seleccionada.");
+                return;
+            }
+            if (selectedPersona.getNombres() != null) {
+                selectedPersona.setNombres(selectedPersona.getNombres().trim());
+            }
+            if (selectedPersona.getApellidos() != null) {
+                selectedPersona.setApellidos(selectedPersona.getApellidos().trim());
+            }
+            if (selectedPersona.getFotoUrl() != null && selectedPersona.getFotoUrl().trim().isEmpty()) {
+                selectedPersona.setFotoUrl(null);
+            }
+            personasFacade.edit(selectedPersona);
+            cargarDatos();
+            addMsg(FacesMessage.SEVERITY_INFO, "Persona actualizada",
+                    "Los datos de " + selectedPersona.getNombres() + " se actualizaron correctamente.");
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Error actualizando persona", e);
+            addMsg(FacesMessage.SEVERITY_ERROR, "Error", "No se pudo actualizar la persona.");
+        }
+    }
+
+    public void limpiarFormulario() {
+        reiniciarFormulario();
+    }
+
+    public String cerrarVista() {
+        return "/views/frontend/frontend_administrador?faces-redirect=true";
+    }
+
     private void reiniciarFormulario() {
-        LOGGER.info("Resetting people form");
         nuevaPersona = new Personas();
         nuevaPersona.setEstado(true);
         nuevaDireccion = new Direcciones();
         correoElectronico = "";
-        personasList = personasFacade.findAll();
+        cargarDatos();
+    }
+
+    private void addMsg(FacesMessage.Severity severity, String summary, String detail) {
+        FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(severity, summary, detail));
     }
 
     public Personas getNuevaPersona() {
@@ -195,6 +317,10 @@ public class PersonasBean implements Serializable {
 
     public void setPersonasList(List<Personas> personasList) {
         this.personasList = personasList;
+    }
+
+    public List<Personas> getTecnicosList() {
+        return tecnicosList;
     }
 
     public String getCorreoElectronico() {
@@ -227,5 +353,21 @@ public class PersonasBean implements Serializable {
 
     public void setNombreLugar(String nombreLugar) {
         this.nombreLugar = nombreLugar;
+    }
+
+    public String getFiltroBusqueda() {
+        return filtroBusqueda;
+    }
+
+    public void setFiltroBusqueda(String filtroBusqueda) {
+        this.filtroBusqueda = filtroBusqueda;
+    }
+
+    public boolean isSoloRolTecnico() {
+        return soloRolTecnico;
+    }
+
+    public void setSoloRolTecnico(boolean soloRolTecnico) {
+        this.soloRolTecnico = soloRolTecnico;
     }
 }

@@ -1,158 +1,366 @@
- /*Estilos para la vista del formulario de login*/ 
- 
-html {
-    height: 100%;
+/* Estilos del Login — forma clásica horizontal estilo fieldset con estética oscura y neón cian */
+
+* {
+    box-sizing: border-box;
 }
-body {
+
+html, body {
     margin: 0;
     padding: 0;
-    font-family: sans-serif;
-    background: linear-gradient(#141e30, #243b55);
+    min-height: 100%;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #243b55 0%, #141e30 68%, #0d1522 100%);
+    background-attachment: fixed;
+    color: #fef1ec;
 }
 
-.login-box {
+.login-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 16px 24px;
+}
+
+.login-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
+}
+
+/* Pestaña superior "Iniciar Sesión" con estilo gris clásico manteniendo el icono actual */
+.login-legend {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 440px;
-    padding: 50px;
-    transform: translate(-50%, -50%);
-    background: #243b55;
-    box-sizing: border-box;
-    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.6);
-    border-radius: 10px;
+    top: -19px;
+    left: 22px;
+    z-index: 6;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 18px;
+    background: linear-gradient(180deg, #f3f3f3 0%, #dcdcdc 52%, #c6c6c6 100%);
+    border: 1px solid #a8a8a8;
+    border-radius: 4px;
+    color: #2f2f2f;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
 }
-/*Inicio Brillo a botón*/
-.login-box a:hover {
-    background: #03e9f4;
-    color: #fff;
-    border-radius: 5px;
-    box-shadow: 0 0 5px #03e9f4, 0 0 25px #03e9f4, 0 0 50px #03e9f4,
-        0 0 100px #03e9f4;
-}
-/*Fin Brillo a botón*/
 
-/*inicio Auto man*/
-.login-box a span {
+.login-legend i {
+    color: #334155;
+    font-size: 0.95rem;
+}
+
+.login-card {
+    position: relative;
+    width: 100%;
+    background: #243b55;
+    border: 1px solid #a8a8a8;
+    border-radius: 10px;
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+    padding: 46px 32px 26px;
+}
+
+/* Luces cian animadas recorriendo los 4 bordes exactos de la tarjeta */
+.login-neon-frame {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+
+.login-neon-frame span {
     position: absolute;
     display: block;
 }
 
-.login-box a span:nth-child(1) {
+.login-neon-frame span:nth-child(1) {
     top: 0;
     left: -100%;
     width: 100%;
     height: 2px;
     background: linear-gradient(90deg, transparent, #03e9f4);
-    animation: btn-anim1 1s linear infinite;
+    animation: btn-anim1 2.4s linear infinite;
 }
 
 @keyframes btn-anim1 {
     0% {
         left: -100%;
     }
-    50%,
-    100% {
+    50%, 100% {
         left: 100%;
     }
 }
 
-.login-box a span:nth-child(2) {
+.login-neon-frame span:nth-child(2) {
     top: -100%;
     right: 0;
     width: 2px;
     height: 100%;
     background: linear-gradient(180deg, transparent, #03e9f4);
-    animation: btn-anim2 1s linear infinite;
-    animation-delay: 0.25s;
+    animation: btn-anim2 2.4s linear infinite;
+    animation-delay: 0.6s;
 }
 
 @keyframes btn-anim2 {
     0% {
         top: -100%;
     }
-    50%,
-    100% {
+    50%, 100% {
         top: 100%;
     }
 }
 
-.login-box a span:nth-child(3) {
+.login-neon-frame span:nth-child(3) {
     bottom: 0;
     right: -100%;
     width: 100%;
     height: 2px;
     background: linear-gradient(270deg, transparent, #03e9f4);
-    animation: btn-anim3 1s linear infinite;
-    animation-delay: 0.5s;
+    animation: btn-anim3 2.4s linear infinite;
+    animation-delay: 1.2s;
 }
 
 @keyframes btn-anim3 {
     0% {
         right: -100%;
     }
-    50%,
-    100% {
+    50%, 100% {
         right: 100%;
     }
 }
 
-.login-box a span:nth-child(4) {
+.login-neon-frame span:nth-child(4) {
     bottom: -100%;
     left: 0;
     width: 2px;
     height: 100%;
     background: linear-gradient(360deg, transparent, #03e9f4);
-    animation: btn-anim4 1s linear infinite;
-    animation-delay: 0.75s;
+    animation: btn-anim4 2.4s linear infinite;
+    animation-delay: 1.8s;
 }
 
 @keyframes btn-anim4 {
     0% {
         bottom: -100%;
     }
-    50%,
-    100% {
+    50%, 100% {
         bottom: 100%;
     }
 }
-/*fin Auto man*/
 
-
-/*Brillo botón envíar*/
-.login-form-submit:hover {
-    background: #03e9f4;
-    color: #fff;
-    border-radius: 5px;
-    box-shadow: 0 0 5px #03e9f4, 0 0 25px #03e9f4, 0 0 50px #03e9f4,
-        0 0 100px #03e9f4;
-}
-.ui-widget-text {    
-    color: #fef1ec;
-}
-
-/*Botón de cierre*/
-.close-button {
+/* Botón cerrar con los colores celeste/gris de la imagen, sin superponerse a los campos */
+.login-close-link {
     position: absolute;
-    top: 0;
-    right: 0;
-    margin: 5px;
+    top: 12px;
+    right: 12px;
+    z-index: 4;
+    width: 32px;
+    height: 28px;
+    border-radius: 4px;
+    border: 1px solid #7aa6c4;
+    background: linear-gradient(180deg, #dfeef7 0%, #b7d3e6 55%, #9ec1da 100%);
+    color: #1e3a52;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    box-shadow: 0 1px 6px rgba(158, 193, 218, 0.45);
+    transition: all 0.22s ease;
 }
 
-.close-button-style {
-    font-weight: bold;
-    color: white;
-    background-color: transparent;
-    border: none;
-    cursor: pointer;
-}
-/*Brillo botón envíar*/
-.email-form-submit:hover {
+.login-close-link:hover {
     background: #03e9f4;
-    color: #fff;
-    border-radius: 5px;
-    box-shadow: 0 0 5px #03e9f4, 0 0 25px #03e9f4, 0 0 50px #03e9f4,
-        0 0 100px #03e9f4;
+    border-color: #03e9f4;
+    color: #ffffff;
+    box-shadow: 0 0 8px #03e9f4, 0 0 20px rgba(3, 233, 244, 0.7);
 }
 
+/* Mensajes PrimeFaces */
+.login-card .ui-messages {
+    margin: 0 0 16px !important;
+}
 
+.login-card .ui-messages-error,
+.login-card .ui-messages-warn,
+.login-card .ui-messages-info {
+    border-radius: 7px !important;
+    font-size: 0.84rem !important;
+    padding: 9px 12px !important;
+}
+
+/* Disposición horizontal de 2 columnas (etiqueta izquierda / campo derecha) como el login original */
+.login-row {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 15px;
+}
+
+.login-label {
+    font-size: 0.92rem !important;
+    font-weight: 600 !important;
+    color: #fef1ec !important;
+    text-align: left;
+}
+
+.login-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.login-card input.ui-inputfield {
+    width: 100% !important;
+    padding: 9px 12px !important;
+    font-size: 0.92rem !important;
+    color: #333333 !important;
+    background: #ffffff !important;
+    border: 1px solid #a8a8a8 !important;
+    border-radius: 4px !important;
+    box-shadow: inset 0 2px 2px rgba(143, 143, 143, 0.45) !important;
+    outline: none !important;
+    transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.login-card input.ui-inputfield::placeholder {
+    color: #757575 !important;
+}
+
+.login-card input.ui-inputfield:focus,
+.login-card input.ui-inputfield.ui-state-focus {
+    border-color: #03e9f4 !important;
+    background: #ffffff !important;
+    box-shadow: 0 0 6px rgba(3, 233, 244, 0.55) !important;
+}
+
+.login-card input.login-pass-input {
+    padding-right: 38px !important;
+}
+
+.login-eye-btn {
+    position: absolute;
+    right: 6px;
+    background: transparent;
+    border: none;
+    color: #555555;
+    cursor: pointer;
+    padding: 5px 7px;
+    font-size: 0.88rem;
+    z-index: 2;
+    transition: color 0.2s ease;
+}
+
+.login-eye-btn:hover {
+    color: #141e30;
+}
+
+/* Fila del botón Ingresar con los colores gris clásico de la imagen */
+.login-submit-row {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    margin-top: 4px;
+    margin-bottom: 18px;
+}
+
+.login-card button.login-form-submit.ui-button {
+    min-width: 145px;
+    padding: 2px 14px !important;
+    border-radius: 5px !important;
+    background: linear-gradient(180deg, #f4f4f4 0%, #dcdcdc 55%, #c6c6c6 100%) !important;
+    border: 1px solid #a8a8a8 !important;
+    color: #333333 !important;
+    font-size: 0.92rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.3px;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+    transition: all 0.25s ease !important;
+}
+
+.login-card button.login-form-submit.ui-button .ui-button-text {
+    padding: 7px 12px 7px 26px !important;
+    color: inherit !important;
+}
+
+.login-card button.login-form-submit.ui-button .ui-icon {
+    filter: none !important;
+}
+
+.login-card button.login-form-submit.ui-button:hover,
+.login-card button.login-form-submit.ui-button.ui-state-hover {
+    background: #03e9f4 !important;
+    border-color: #03e9f4 !important;
+    color: #ffffff !important;
+    text-shadow: none !important;
+    box-shadow: 0 0 8px #03e9f4, 0 0 24px rgba(3, 233, 244, 0.7) !important;
+}
+
+.login-card button.login-form-submit.ui-button:hover .ui-icon,
+.login-card button.login-form-submit.ui-button.ui-state-hover .ui-icon {
+    filter: brightness(0) invert(1) !important;
+}
+
+/* Enlaces inferiores lado a lado como el login original */
+.login-links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.login-link-item {
+    color: #fef1ec;
+    font-size: 0.84rem;
+    text-decoration: none;
+    padding: 5px 8px;
+    border-radius: 5px;
+    transition: all 0.22s ease;
+}
+
+.login-link-item:hover {
+    background: #03e9f4;
+    color: #141e30;
+    box-shadow: 0 0 6px #03e9f4, 0 0 18px rgba(3, 233, 244, 0.65);
+}
+
+.login-link-item--accent {
+    color: #fef1ec;
+    font-weight: normal;
+}
+
+.ui-growl {
+    z-index: 21000 !important;
+}
+
+@media screen and (max-width: 480px) {
+    .login-card {
+        padding: 42px 20px 22px;
+    }
+    .login-row,
+    .login-submit-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+    .login-submit-row .login-spacer {
+        display: none;
+    }
+    .login-card button.login-form-submit.ui-button {
+        width: 100%;
+    }
+    .login-links {
+        flex-direction: column;
+        gap: 8px;
+    }
+}

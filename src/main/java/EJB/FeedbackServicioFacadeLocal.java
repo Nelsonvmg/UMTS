@@ -28,5 +28,7 @@ public interface FeedbackServicioFacadeLocal {
     List<FeedbackServicio> findRange(int[] range);
 
     int count();
+
+    List<FeedbackServicio> findAllWithRelations();
     
 }

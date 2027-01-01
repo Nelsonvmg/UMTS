@@ -5,26 +5,84 @@
                 xmlns:p="http://primefaces.org/ui"
                 template="/templates/template_administrador.xhtml">
 
-    <h:head>
-        <title>Importar Técnicos</title>
-        <h:outputStylesheet name="css/email.css"/>
-    </h:head>
+    <ui:define name="head">
+        <title>Consultar Técnicos</title>
+    </ui:define>
 
     <ui:define name="bodyContent">
-        <div style="display: flex; justify-content: center; align-items: center;">
-            <h:form id="emailForm">
-                <p:fieldset legend="Colsultar Técnicos" styleClass="email-form-box">
-                    <div style="text-align: center">
+        <h:outputStylesheet name="css/parametros.css"/>
 
-                        <p:panelGrid columns="2" styleClass="email-field">
-                           
-                        </p:panelGrid>
+        <h:form id="consultaTecnicosForm">
+            <p:panel header="Consulta de Técnicos (RF005)" style="margin: 16px auto;">
+                <f:facet name="actions">
+                    <p:commandButton icon="ui-icon-closethick"
+                                     action="#{personasBean.cerrarVista}"
+                                     title="Cerrar"
+                                     ajax="false"
+                                     immediate="true"/>
+                </f:facet>
 
-                    </div> 
-                </p:fieldset>
-            </h:form>
-        </div>
+                <p:toolbar style="margin-bottom: 12px;">
+                    <p:toolbarGroup align="left">
+                        <p:inputText value="#{personasBean.filtroBusqueda}"
+                                     placeholder="Nombre, apellido, documento o teléfono..."
+                                     style="margin-right: 6px;"/>
+                        <p:selectBooleanCheckbox value="#{personasBean.soloRolTecnico}"
+                                                 itemLabel="Solo rol Técnico"
+                                                 style="margin-right: 8px;"/>
+                        <p:commandButton value="Buscar"
+                                         icon="ui-icon-search"
+                                         action="#{personasBean.buscarPersonas}"
+                                         update="tecnicosTable"
+                                         style="margin-right: 6px;"/>
+                        <p:commandButton value="Limpiar"
+                                         icon="ui-icon-refresh"
+                                         action="#{personasBean.limpiarBusqueda}"
+                                         update="@form"/>
+                    </p:toolbarGroup>
+                    <p:toolbarGroup align="right">
+                        <p:commandButton value="Excel" icon="ui-icon-document" ajax="false" style="margin-right: 6px;">
+                            <p:dataExporter type="xlsx" target="tecnicosTable" fileName="Tecnicos_UMTS"/>
+                        </p:commandButton>
+                        <p:commandButton value="PDF" icon="ui-icon-print" ajax="false">
+                            <p:dataExporter type="pdf" target="tecnicosTable" fileName="Tecnicos_UMTS"/>
+                        </p:commandButton>
+                    </p:toolbarGroup>
+                </p:toolbar>
+
+                <p:dataTable id="tecnicosTable"
+                             var="persona"
+                             value="#{personasBean.tecnicosList}"
+                             emptyMessage="No se encontraron técnicos registrados"
+                             paginator="true"
+                             rows="10"
+                             reflow="true">
+                    <p:column headerText="Foto" exportable="false" style="width: 65px; text-align: center;">
+                        <h:graphicImage value="#{persona.fotoUrl}"
+                                        rendered="#{not empty persona.fotoUrl}"
+                                        style="width: 42px; height: 42px; border-radius: 50%; object-fit: cover;"/>
+                        <h:outputText value="—" rendered="#{empty persona.fotoUrl}"/>
+                    </p:column>
+                    <p:column headerText="Nombres">
+                        <h:outputText value="#{persona.nombres}"/>
+                    </p:column>
+                    <p:column headerText="Apellidos">
+                        <h:outputText value="#{persona.apellidos}"/>
+                    </p:column>
+                    <p:column headerText="Documento">
+                        <h:outputText value="#{persona.tipoDocumento} #{persona.numeroDocumento}"/>
+                    </p:column>
+                    <p:column headerText="Teléfono">
+                        <h:outputText value="#{persona.numeroTelefono}"/>
+                    </p:column>
+                    <p:column headerText="Rol">
+                        <h:outputText value="#{personasBean.obtenerRolPersona(persona)}"/>
+                    </p:column>
+                    <p:column headerText="Estado" style="width: 90px;">
+                        <h:outputText value="#{persona.estado ? 'Activo' : 'Inactivo'}"/>
+                    </p:column>
+                </p:dataTable>
+            </p:panel>
+        </h:form>
     </ui:define>
 </ui:composition>
-
-

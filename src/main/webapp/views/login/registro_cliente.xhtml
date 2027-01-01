@@ -1,0 +1,300 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:a="http://xmlns.jcp.org/jsf/passthrough">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <title>Crear Cuenta — UM Technical Services</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" type="text/css" />
+        <link rel="stylesheet" href="#{request.contextPath}/resources/css/login.css?v=6" type="text/css" />
+        <style type="text/css">
+            .reg-direct-wrapper {
+                max-width: 480px;
+            }
+            .reg-direct-row {
+                display: grid;
+                grid-template-columns: 132px minmax(0, 1fr);
+                align-items: start;
+                gap: 12px;
+                margin-bottom: 13px;
+            }
+            .reg-direct-label {
+                font-size: 0.9rem;
+                font-weight: 600;
+                color: #fef1ec;
+                padding-top: 9px;
+                text-align: left;
+            }
+            .reg-direct-col {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+            }
+            .reg-direct-input {
+                width: 100%;
+                padding: 8px 11px;
+                font-family: Arial, sans-serif;
+                font-size: 0.91rem;
+                color: #333333;
+                background: #ffffff;
+                border: 1px solid #a8a8a8;
+                border-radius: 4px;
+                box-shadow: inset 0 2px 2px rgba(143, 143, 143, 0.45);
+                outline: none;
+            }
+            .reg-direct-input:focus {
+                border-color: #03e9f4;
+                box-shadow: 0 0 6px rgba(3, 233, 244, 0.55);
+            }
+            .reg-direct-input--pass {
+                padding-right: 36px;
+            }
+            .reg-direct-submit {
+                display: grid;
+                grid-template-columns: 132px minmax(0, 1fr);
+                align-items: center;
+                gap: 12px;
+                margin-top: 4px;
+                margin-bottom: 16px;
+            }
+            .reg-direct-btn {
+                min-width: 150px;
+                padding: 8px 18px;
+                border-radius: 5px;
+                background: linear-gradient(180deg, #f4f4f4 0%, #dcdcdc 55%, #c6c6c6 100%);
+                border: 1px solid #a8a8a8;
+                color: #333333;
+                font-family: Arial, sans-serif;
+                font-size: 0.91rem;
+                font-weight: 700;
+                cursor: pointer;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 6px;
+                text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+                transition: all 0.25s ease;
+            }
+            .reg-direct-btn:hover {
+                background: #03e9f4;
+                border-color: #03e9f4;
+                color: #ffffff;
+                text-shadow: none;
+                box-shadow: 0 0 8px #03e9f4, 0 0 24px rgba(3, 233, 244, 0.7);
+            }
+            .reg-direct-err {
+                color: #fca5a5;
+                font-size: 0.76rem;
+            }
+            .reg-direct-msgs {
+                list-style: none;
+                margin: 0 0 14px;
+                padding: 0;
+            }
+            .reg-direct-msgs li {
+                padding: 9px 12px;
+                border-radius: 6px;
+                margin-bottom: 8px;
+                font-size: 0.84rem;
+                border-left: 4px solid;
+            }
+            .reg-direct-info { background: rgba(16, 185, 129, 0.18); border-color: #10b981; color: #d1fae5; }
+            .reg-direct-warn { background: rgba(245, 158, 11, 0.2); border-color: #f59e0b; color: #fef3c7; }
+            .reg-direct-error { background: rgba(239, 68, 68, 0.2); border-color: #ef4444; color: #fee2e2; }
+            @media screen and (max-width: 500px) {
+                .reg-direct-row, .reg-direct-submit { grid-template-columns: 1fr; gap: 5px; }
+                .reg-direct-label { padding-top: 0; }
+                .reg-direct-spacer { display: none; }
+                .reg-direct-btn { width: 100%; }
+            }
+        </style>
+    </head>
+
+    <h:body>
+        <div class="login-shell">
+            <div class="login-wrapper reg-direct-wrapper">
+                <div class="login-legend">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Crear Cuenta</span>
+                </div>
+
+                <div class="login-card">
+                    <div class="login-neon-frame" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <h:link outcome="/index.xhtml"
+                            styleClass="login-close-link"
+                            title="Cerrar">
+                        <i class="fas fa-times"></i>
+                    </h:link>
+
+                    <h:form id="registroClienteForm">
+                        <h:messages id="messages"
+                                    globalOnly="true"
+                                    showDetail="true"
+                                    showSummary="true"
+                                    styleClass="reg-direct-msgs"
+                                    infoClass="reg-direct-info"
+                                    warnClass="reg-direct-warn"
+                                    errorClass="reg-direct-error"/>
+
+                        <h:panelGroup layout="block"
+                                      style="text-align: center; padding: 8px 4px;"
+                                      rendered="#{registroClienteController.registroExitoso}">
+                            <div style="font-size: 2.8rem; color: #03e9f4; margin-bottom: 10px;">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h3 style="margin: 0 0 8px; color: #ffffff;">¡Cuenta creada!</h3>
+                            <p style="margin: 0 0 14px; color: #fef1ec; font-size: 0.9rem;">
+                                Bienvenido(a), <strong>#{registroClienteController.nombreRegistrado}</strong>.<br/>
+                                Inicia sesión usando tu correo: <strong>#{registroClienteController.usuarioRegistrado}</strong>
+                            </p>
+                            <h:link outcome="/views/login/login.xhtml" styleClass="reg-direct-btn">
+                                <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                            </h:link>
+                        </h:panelGroup>
+
+                        <h:panelGroup rendered="#{!registroClienteController.registroExitoso}">
+                            <div class="reg-direct-row">
+                                <h:outputLabel for="nombres" value="Nombres *" styleClass="reg-direct-label"/>
+                                <div class="reg-direct-col">
+                                    <h:inputText id="nombres"
+                                                 value="#{registroClienteController.nombres}"
+                                                 required="true"
+                                                 maxlength="120"
+                                                 requiredMessage="Ingresa tus nombres."
+                                                 styleClass="reg-direct-input"
+                                                 a:placeholder="Nombres"/>
+                                    <h:message for="nombres" styleClass="reg-direct-err"/>
+                                </div>
+                            </div>
+
+                            <div class="reg-direct-row">
+                                <h:outputLabel for="apellidos" value="Apellidos *" styleClass="reg-direct-label"/>
+                                <div class="reg-direct-col">
+                                    <h:inputText id="apellidos"
+                                                 value="#{registroClienteController.apellidos}"
+                                                 required="true"
+                                                 maxlength="120"
+                                                 requiredMessage="Ingresa tus apellidos."
+                                                 styleClass="reg-direct-input"
+                                                 a:placeholder="Apellidos"/>
+                                    <h:message for="apellidos" styleClass="reg-direct-err"/>
+                                </div>
+                            </div>
+
+                            <div class="reg-direct-row">
+                                <h:outputLabel for="correoElectronico" value="Correo *" styleClass="reg-direct-label"/>
+                                <div class="reg-direct-col">
+                                    <h:inputText id="correoElectronico"
+                                                 value="#{registroClienteController.correoElectronico}"
+                                                 required="true"
+                                                 maxlength="180"
+                                                 requiredMessage="Ingresa tu correo electrónico."
+                                                 validatorMessage="Ingresa un correo válido."
+                                                 styleClass="reg-direct-input"
+                                                 a:type="email"
+                                                 a:placeholder="correo@ejemplo.com">
+                                        <f:validateRegex pattern="^[\w.%+-]+@[\w.-]+\.[a-zA-Z]{2,10}$"/>
+                                    </h:inputText>
+                                    <h:message for="correoElectronico" styleClass="reg-direct-err"/>
+                                </div>
+                            </div>
+
+                            <div class="reg-direct-row">
+                                <h:outputLabel for="password" value="Contraseña *" styleClass="reg-direct-label"/>
+                                <div class="reg-direct-col">
+                                    <div class="login-input-wrap">
+                                        <h:inputSecret id="password"
+                                                       value="#{registroClienteController.password}"
+                                                       required="true"
+                                                       redisplay="false"
+                                                       requiredMessage="Ingresa una contraseña."
+                                                       styleClass="reg-direct-input reg-direct-input--pass"
+                                                       a:placeholder="Mínimo 4 caracteres"/>
+                                        <button type="button"
+                                                class="login-eye-btn"
+                                                onclick="toggleDirectPass('registroClienteForm:password', this)"
+                                                title="Mostrar u ocultar contraseña">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    <h:message for="password" styleClass="reg-direct-err"/>
+                                </div>
+                            </div>
+
+                            <div class="reg-direct-row">
+                                <h:outputLabel for="confirmarPassword" value="Confirmar *" styleClass="reg-direct-label"/>
+                                <div class="reg-direct-col">
+                                    <div class="login-input-wrap">
+                                        <h:inputSecret id="confirmarPassword"
+                                                       value="#{registroClienteController.confirmarPassword}"
+                                                       required="true"
+                                                       redisplay="false"
+                                                       requiredMessage="Confirma tu contraseña."
+                                                       styleClass="reg-direct-input reg-direct-input--pass"
+                                                       a:placeholder="Repite la contraseña"/>
+                                        <button type="button"
+                                                class="login-eye-btn"
+                                                onclick="toggleDirectPass('registroClienteForm:confirmarPassword', this)"
+                                                title="Mostrar u ocultar contraseña">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    <h:message for="confirmarPassword" styleClass="reg-direct-err"/>
+                                </div>
+                            </div>
+
+                            <div class="reg-direct-submit">
+                                <span class="reg-direct-spacer"></span>
+                                <div>
+                                    <h:commandButton id="btnCrearCuenta"
+                                                     value="Crear Cuenta"
+                                                     action="#{registroClienteController.registrarCliente}"
+                                                     styleClass="reg-direct-btn"/>
+                                </div>
+                            </div>
+
+                            <div class="login-links" style="justify-content: center;">
+                                <span style="font-size: 0.84rem; color: #fef1ec;">¿Ya tienes cuenta?</span>
+                                <h:link outcome="/views/login/login.xhtml"
+                                        value="Inicia sesión"
+                                        styleClass="login-link-item login-link-item--accent"/>
+                            </div>
+                        </h:panelGroup>
+                    </h:form>
+                </div>
+            </div>
+        </div>
+
+        <script type="text/javascript">
+            function toggleDirectPass(inputId, btn) {
+                var input = document.getElementById(inputId);
+                if (!input) {
+                    return;
+                }
+                var icon = btn.querySelector('i');
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    if (icon) {
+                        icon.className = 'fas fa-eye-slash';
+                    }
+                } else {
+                    input.type = 'password';
+                    if (icon) {
+                        icon.className = 'fas fa-eye';
+                    }
+                }
+            }
+        </script>
+    </h:body>
+</html>

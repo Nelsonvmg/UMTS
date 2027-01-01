@@ -8,6 +8,13 @@
     <navigation-rule>
         <from-view-id>*</from-view-id>
         
+        <!-- Regla de navegación para Registro Público de Clientes -->
+        <navigation-case>
+            <from-outcome>registro_cliente</from-outcome>
+            <to-view-id>/views/login/registro_cliente.xhtml</to-view-id>
+            <redirect />
+        </navigation-case>
+
         <!-- Regla de navegación para email -->
         <navigation-case>
             <from-outcome>email</from-outcome>
@@ -116,6 +123,42 @@
             <to-view-id>/views/rutas/consultar_rutas.xhtml</to-view-id>
         </navigation-case>
         
+        <!-- Crud Servicios (RF009-RF012) -->
+        <navigation-case>
+            <from-outcome>registro_servicio</from-outcome>
+            <to-view-id>/views/servicios/registrar_servicios.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>consultar_servicio</from-outcome>
+            <to-view-id>/views/servicios/consultar_servicios.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>editar_servicio</from-outcome>
+            <to-view-id>/views/servicios/actualizar_servicios.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>deshabilitar_servicio</from-outcome>
+            <to-view-id>/views/servicios/deshabilitar_servicios.xhtml</to-view-id>
+        </navigation-case>
+
+        <!-- Maestro de Calificaciones -->
+        <navigation-case>
+            <from-outcome>registro_calificacion</from-outcome>
+            <to-view-id>/views/calificaciones/registrar_calificaciones.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>editar_calificacion</from-outcome>
+            <to-view-id>/views/calificaciones/actualizar_calificaciones.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>eliminar_calificacion</from-outcome>
+            <to-view-id>/views/calificaciones/eliminar_calificaciones.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>consultar_calificacion</from-outcome>
+            <to-view-id>/views/calificaciones/consultar_calificaciones.xhtml</to-view-id>
+        </navigation-case>
+
         <navigation-case>
             <from-outcome>consulta_cedulas</from-outcome>
             <to-view-id>/views/personas/consultar_personas.xhtml</to-view-id>

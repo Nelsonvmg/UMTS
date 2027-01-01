@@ -1,0 +1,94 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                template="/templates/template_administrador.xhtml">
+
+    <ui:define name="head">
+        <title>Deshabilitar Servicios</title>
+    </ui:define>
+
+    <ui:define name="bodyContent">
+        <h:outputStylesheet name="css/parametros.css"/>
+        <p:growl id="growl" showDetail="true" life="4500"/>
+
+        <h:form id="deshabilitarServiciosForm">
+            <p:panel header="Deshabilitar / Reactivar Servicios (RF012)" style="margin: 16px auto;">
+                <f:facet name="actions">
+                    <p:commandButton icon="ui-icon-closethick"
+                                     action="#{serviciosController.cerrarVista}"
+                                     title="Cerrar"
+                                     ajax="false"
+                                     immediate="true"/>
+                </f:facet>
+
+                <p:toolbar style="margin-bottom: 12px;">
+                    <p:toolbarGroup align="left">
+                        <p:inputText value="#{serviciosController.filtroBusqueda}"
+                                     placeholder="Nombre, descripción o estado..."
+                                     style="margin-right: 6px;"/>
+                        <p:commandButton value="Buscar"
+                                         icon="ui-icon-search"
+                                         action="#{serviciosController.buscarServicios}"
+                                         update="serviciosTable"
+                                         style="margin-right: 6px;"/>
+                        <p:commandButton value="Limpiar"
+                                         icon="ui-icon-refresh"
+                                         action="#{serviciosController.limpiarBusqueda}"
+                                         update="@form"/>
+                    </p:toolbarGroup>
+                    <p:toolbarGroup align="right">
+                        <p:button value="Consultar Servicios" icon="ui-icon-search" outcome="consultar_servicio"/>
+                    </p:toolbarGroup>
+                </p:toolbar>
+
+                <p:dataTable id="serviciosTable"
+                             var="serv"
+                             value="#{serviciosController.listaServicios}"
+                             emptyMessage="No se encontraron servicios"
+                             paginator="true"
+                             rows="10"
+                             reflow="true">
+                    <p:column headerText="ID" style="width: 60px;"><h:outputText value="#{serv.idServicio}"/></p:column>
+                    <p:column headerText="Servicio"><h:outputText value="#{serv.nombreServicio}"/></p:column>
+                    <p:column headerText="Descripción"><h:outputText value="#{serv.descripcion}"/></p:column>
+                    <p:column headerText="Estado" style="width: 90px;">
+                        <h:outputText value="#{empty serv.estado ? 'Activo' : serv.estado}"/>
+                    </p:column>
+                    <p:column headerText="Acciones" style="width: 150px;">
+                        <p:commandButton value="Deshabilitar"
+                                         icon="ui-icon-cancel"
+                                         actionListener="#{serviciosController.prepararDeshabilitar(serv)}"
+                                         oncomplete="PF('confirmDeshabServDialog').show()"
+                                         rendered="#{serviciosController.esActivo(serv)}"/>
+                        <p:commandButton value="Reactivar"
+                                         icon="ui-icon-check"
+                                         action="#{serviciosController.habilitarServicio(serv)}"
+                                         update=":deshabilitarServiciosForm:serviciosTable :growl"
+                                         rendered="#{not serviciosController.esActivo(serv)}"/>
+                    </p:column>
+                </p:dataTable>
+            </p:panel>
+        </h:form>
+
+        <p:confirmDialog widgetVar="confirmDeshabServDialog"
+                         header="Confirmación"
+                         message="¿Está seguro que desea deshabilitar este servicio?"
+                         severity="alert"
+                         appendTo="@(body)">
+            <h:form id="confirmDeshabServForm">
+                <p:commandButton value="Sí, deshabilitar"
+                                 icon="ui-icon-check"
+                                 action="#{serviciosController.deshabilitarServicio}"
+                                 update=":deshabilitarServiciosForm:serviciosTable :growl"
+                                 oncomplete="PF('confirmDeshabServDialog').hide()"
+                                 style="margin-right: 6px;"/>
+                <p:commandButton value="Cancelar"
+                                 type="button"
+                                 icon="ui-icon-close"
+                                 onclick="PF('confirmDeshabServDialog').hide()"/>
+            </h:form>
+        </p:confirmDialog>
+    </ui:define>
+</ui:composition>

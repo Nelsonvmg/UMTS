@@ -3,8 +3,7 @@
                 xmlns:f="http://xmlns.jcp.org/jsf/core"
                 xmlns:h="http://xmlns.jcp.org/jsf/html"
                 xmlns:p="http://primefaces.org/ui"
-                template="/templates/template_administrador.xhtml"
-                xmlns:c="http://xmlns.jcp.org/jsp/jstl/core">
+                template="/templates/template_administrador.xhtml">
 
     <ui:define name="head">
         <title>Actualizar Personas</title>
@@ -12,70 +11,151 @@
 
     <ui:define name="bodyContent">
         <h:outputStylesheet name="css/parametros.css"/>
-        <h:form id="form">
-            <p:fieldset legend="Actualizar Personas" styleClass="my-fieldset">
-                <p:dataTable var="persona" value="#{personasBean.personasList}" id="personasTable"
-                             emptyMessage="No se encontraron registros" 
-                             paginator="true" rows="10" 
-                             paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                             rowsPerPageTemplate="5,10,15"> <!-- Agregar filteredValue -->
+        <p:growl id="growl" showDetail="true" life="4500"/>
 
+        <h:form id="actualizarPersonasForm">
+            <p:panel header="Actualizar Personas" style="margin: 16px auto;">
+                <f:facet name="actions">
+                    <p:commandButton icon="ui-icon-closethick"
+                                     action="#{personasBean.cerrarVista}"
+                                     title="Cerrar"
+                                     ajax="false"
+                                     immediate="true"/>
+                </f:facet>
+
+                <p:toolbar style="margin-bottom: 12px;">
+                    <p:toolbarGroup align="left">
+                        <p:inputText value="#{personasBean.filtroBusqueda}"
+                                     placeholder="Nombre, apellido, documento o teléfono..."
+                                     style="margin-right: 6px;"/>
+                        <p:commandButton value="Buscar"
+                                         icon="ui-icon-search"
+                                         action="#{personasBean.buscarPersonas}"
+                                         update="personasTable"
+                                         style="margin-right: 6px;"/>
+                        <p:commandButton value="Limpiar"
+                                         icon="ui-icon-refresh"
+                                         action="#{personasBean.limpiarBusqueda}"
+                                         update="@form"/>
+                    </p:toolbarGroup>
+                    <p:toolbarGroup align="right">
+                        <p:button value="Registrar Persona" icon="ui-icon-plus" outcome="registro_personas"/>
+                    </p:toolbarGroup>
+                </p:toolbar>
+
+                <p:dataTable id="personasTable"
+                             var="persona"
+                             value="#{personasBean.personasList}"
+                             emptyMessage="No se encontraron personas registradas"
+                             paginator="true"
+                             rows="10"
+                             rowsPerPageTemplate="5,10,15"
+                             reflow="true">
+                    <p:column headerText="Foto" style="width: 65px; text-align: center;">
+                        <h:graphicImage value="#{persona.fotoUrl}"
+                                        rendered="#{not empty persona.fotoUrl}"
+                                        style="width: 42px; height: 42px; border-radius: 50%; object-fit: cover;"/>
+                        <h:outputText value="—" rendered="#{empty persona.fotoUrl}"/>
+                    </p:column>
                     <p:column headerText="Nombres">
-                        <p:cellEditor>
-                            <f:facet name="output"><h:outputText value="#{persona.nombres}" /></f:facet>    
-                            <f:facet name="input"><h:inputText value="#{persona.nombres}" style="width:100%" /></f:facet>
-                        </p:cellEditor>    
+                        <h:outputText value="#{persona.nombres}"/>
                     </p:column>
                     <p:column headerText="Apellidos">
-                        <p:cellEditor>
-                            <f:facet name="output"><h:outputText value="#{persona.apellidos}" /></f:facet>
-                            <f:facet name="input"><h:inputText value="#{persona.apellidos}" style="width:100%" /></f:facet>
-                        </p:cellEditor>
-                    </p:column>    
-                    <p:column headerText="Número de Documento">
-                        <p:cellEditor>    
-                            <f:facet name="output"><h:outputText value="#{persona.numeroDocumento}" /></f:facet>
-                            <f:facet name="input"><h:inputText value="#{persona.numeroDocumento}" style="width:100%" /></f:facet>
-                        </p:cellEditor>        
+                        <h:outputText value="#{persona.apellidos}"/>
                     </p:column>
-                    <p:column headerText="Clase de Documento">
-                        <p:cellEditor>    
-                            <f:facet name="output"><h:outputText value="#{persona.tipoDocumento}" /></f:facet>
-                            <f:facet name="input"><h:inputText value="#{persona.tipoDocumento}" style="width:100%" /></f:facet>
-                        </p:cellEditor>  
+                    <p:column headerText="Documento">
+                        <h:outputText value="#{persona.tipoDocumento} #{persona.numeroDocumento}"/>
                     </p:column>
-                    <p:column headerText="Clase de Telefono">
-                        <p:cellEditor>    
-                            <f:facet name="output"><h:outputText value="#{persona.tipoTelefono}" /></f:facet>
-                            <f:facet name="input"><h:inputText value="#{persona.tipoTelefono}" style="width:100%" /></f:facet>
-                        </p:cellEditor>
+                    <p:column headerText="Teléfono">
+                        <h:outputText value="#{persona.tipoTelefono} #{persona.numeroTelefono}"/>
                     </p:column>
-                    <p:column headerText="Número de Telefono">
-                        <p:cellEditor>    
-                            <f:facet name="output"><h:outputText value="#{persona.numeroTelefono}" /></f:facet>
-                            <f:facet name="input"><h:inputText value="#{persona.numeroTelefono}" style="width:100%" /></f:facet>
-                        </p:cellEditor>    
+                    <p:column headerText="Estado" style="width: 85px;">
+                        <h:outputText value="#{persona.estado ? 'Activo' : 'Inactivo'}"/>
                     </p:column>
-                    <p:column headerText="Enlace Foto">
-                        <p:cellEditor>    
-                            <f:facet name="output"><h:outputText value="#{persona.fotoUrl}" /></f:facet>
-                            <f:facet name="input"><h:inputText value="#{persona.fotoUrl}" style="width:100%" /></f:facet>
-                        </p:cellEditor> 
+                    <p:column headerText="Acciones" style="width: 115px;">
+                        <p:commandButton value="Editar"
+                                         icon="ui-icon-pencil"
+                                         actionListener="#{personasBean.prepararEdicion(persona)}"
+                                         update=":editarPersonaForm"
+                                         oncomplete="PF('editarPersonaDialog').show()"/>
                     </p:column>
-                    <p:column headerText="Fotografía">
-                        <p:graphicImage value="#{persona.fotoUrl}" style="width: 50px; height: 50px;" />
-                    </p:column>
-                    <p:column headerText="Editar">
-                        <p:commandButton value="  " icon="ui-icon-pencil"
-                                         onclick="PF('personasTableWV').showRowEditors(#{personasTable.rowIndex});return false;"/>
-                        <p:commandButton value="  " icon="ui-icon-disk"
-                                         onclick="PF();return false;"/>
-                    </p:column>
-                    <!-- Continúa con las columnas restantes -->
                 </p:dataTable>
-
-
-            </p:fieldset>
+            </p:panel>
         </h:form>
+
+        <p:dialog header="Editar Persona"
+                  widgetVar="editarPersonaDialog"
+                  modal="true"
+                  appendTo="@(body)"
+                  responsive="true"
+                  resizable="false"
+                  dynamic="true"
+                  width="540">
+            <h:form id="editarPersonaForm">
+                <p:messages id="editMsgs" closable="true" showDetail="true"/>
+                <p:panelGrid columns="1" layout="grid" styleClass="ui-panelgrid-blank ui-fluid">
+                    <p:outputLabel for="editNombres" value="Nombres:"/>
+                    <p:inputText id="editNombres"
+                                 value="#{personasBean.selectedPersona.nombres}"
+                                 required="true"
+                                 requiredMessage="Los nombres son obligatorios."/>
+
+                    <p:outputLabel for="editApellidos" value="Apellidos:"/>
+                    <p:inputText id="editApellidos"
+                                 value="#{personasBean.selectedPersona.apellidos}"
+                                 required="true"
+                                 requiredMessage="Los apellidos son obligatorios."/>
+
+                    <p:outputLabel for="editTipoDoc" value="Tipo de Documento:"/>
+                    <p:selectOneMenu id="editTipoDoc"
+                                     value="#{personasBean.selectedPersona.tipoDocumento}"
+                                     appendTo="@(body)">
+                        <f:selectItem itemValue="C.C." itemLabel="C.C."/>
+                        <f:selectItem itemValue="T.I." itemLabel="T.I."/>
+                        <f:selectItem itemValue="C. Ext" itemLabel="C. Ext"/>
+                        <f:selectItem itemValue="Pasaporte" itemLabel="Pasaporte"/>
+                    </p:selectOneMenu>
+
+                    <p:outputLabel for="editNumDoc" value="Número de Documento:"/>
+                    <p:inputText id="editNumDoc"
+                                 value="#{personasBean.selectedPersona.numeroDocumento}"
+                                 required="true"
+                                 requiredMessage="El número de documento es obligatorio."/>
+
+                    <p:outputLabel for="editTipoTel" value="Tipo de Teléfono:"/>
+                    <p:selectOneMenu id="editTipoTel"
+                                     value="#{personasBean.selectedPersona.tipoTelefono}"
+                                     appendTo="@(body)">
+                        <f:selectItem itemValue="Celular" itemLabel="Celular"/>
+                        <f:selectItem itemValue="Fijo" itemLabel="Fijo"/>
+                    </p:selectOneMenu>
+
+                    <p:outputLabel for="editNumTel" value="Número de Teléfono:"/>
+                    <p:inputText id="editNumTel" value="#{personasBean.selectedPersona.numeroTelefono}"/>
+
+                    <p:outputLabel for="editFotoUrl" value="URL Fotografía:"/>
+                    <p:inputText id="editFotoUrl" value="#{personasBean.selectedPersona.fotoUrl}" placeholder="https://..."/>
+
+                    <p:outputLabel for="editEstado" value="Estado (Activo):"/>
+                    <p:toggleSwitch id="editEstado" value="#{personasBean.selectedPersona.estado}"/>
+                </p:panelGrid>
+
+                <p:separator/>
+                <p:toolbar>
+                    <p:toolbarGroup align="right">
+                        <p:commandButton value="Cancelar"
+                                         type="button"
+                                         icon="ui-icon-close"
+                                         onclick="PF('editarPersonaDialog').hide();"
+                                         style="margin-right: 6px;"/>
+                        <p:commandButton value="Guardar Cambios"
+                                         icon="ui-icon-disk"
+                                         action="#{personasBean.actualizarPersona}"
+                                         update=":actualizarPersonasForm:personasTable :growl editMsgs"
+                                         oncomplete="if (!args.validationFailed) PF('editarPersonaDialog').hide();"/>
+                    </p:toolbarGroup>
+                </p:toolbar>
+            </h:form>
+        </p:dialog>
     </ui:define>
 </ui:composition>

@@ -1,4 +1,3 @@
-
 package EJB;
 
 import Entity.Personas;
@@ -18,8 +17,9 @@ public interface PersonasFacadeLocal {
 
     List<Personas> findAll();
 
+    Personas findByNumeroDocumento(String numeroDocumento);
+
     List<Personas> findRange(int[] range);
 
     int count();
-    
 }

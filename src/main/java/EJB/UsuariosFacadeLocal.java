@@ -1,4 +1,3 @@
-
 package EJB;
 
 import Entity.Usuarios;
@@ -18,10 +17,13 @@ public interface UsuariosFacadeLocal {
 
     List<Usuarios> findAll();
 
+    List<Usuarios> findAllWithRelations();
+
+    Usuarios findByUsername(String username);
+
     List<Usuarios> findRange(int[] range);
 
     int count();
 
-    public Usuarios acceder(Usuarios us);
-    // Contenido del método aquí
+    Usuarios acceder(Usuarios us);
 }

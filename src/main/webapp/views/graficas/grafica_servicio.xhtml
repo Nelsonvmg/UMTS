@@ -5,34 +5,83 @@
                 xmlns:p="http://primefaces.org/ui"
                 template="/templates/template_administrador.xhtml">
 
-    <h:head>
-        <title>Gráfico de Servicios</title>        
-    </h:head>
+    <f:metadata>
+        <f:viewParam name="tipo" value="#{serviciosChartBean.tipoGrafica}"/>
+        <f:viewAction action="#{serviciosChartBean.cargarGraficaSeleccionada}"/>
+    </f:metadata>
+
+    <ui:define name="head">
+        <title>#{serviciosChartBean.tituloVista}</title>
+    </ui:define>
+
     <ui:define name="bodyContent">
-        <h:outputStylesheet name="css/graficar.css"/>
+        <h:outputStylesheet name="css/parametros.css"/>
+
         <h:form id="graficar">
-            <p:fieldset legend="Gráfica" styleClass="grafica-box">
-                <h:panelGroup styleClass="close-button" >
-                    <p:button outcome="/templates/template_administrador.xhtml" 
-                              title="Cerrar"
-                              icon="ui-icon-closethick"
-                              styleClass="email-form-submit">
-                    </p:button>
-                </h:panelGroup>
+            <p:panel header="#{serviciosChartBean.tituloVista}" style="max-width: 1020px; margin: 20px auto;">
+                <f:facet name="actions">
+                    <p:commandButton icon="ui-icon-closethick"
+                                     action="#{serviciosChartBean.cerrarVista}"
+                                     title="Cerrar"
+                                     ajax="false"
+                                     immediate="true"/>
+                </f:facet>
 
-                <h:panelGroup id="panel" layout="block">
-                    <p:chart type="bar" model="#{serviciosChartBean.serviciosModel}" style="width: 800px; height: 500px; text-align:center;" />
-                </h:panelGroup>
+                <p:tabMenu activeIndex="#{serviciosChartBean.activeTabIndex}">
+                    <p:menuitem value="Tarifas por Servicio" outcome="grafica_servicio" icon="ui-icon-tag">
+                        <f:param name="tipo" value="tarifas"/>
+                    </p:menuitem>
+                    <p:menuitem value="Demanda por Servicio" outcome="grafica_servicio" icon="ui-icon-cart">
+                        <f:param name="tipo" value="demanda"/>
+                    </p:menuitem>
+                    <p:menuitem value="Estado de Órdenes" outcome="grafica_servicio" icon="ui-icon-clock">
+                        <f:param name="tipo" value="estados"/>
+                    </p:menuitem>
+                    <p:menuitem value="Calificaciones" outcome="grafica_servicio" icon="ui-icon-star">
+                        <f:param name="tipo" value="calificaciones"/>
+                    </p:menuitem>
+                    <p:menuitem value="Usuarios por Rol" outcome="grafica_servicio" icon="ui-icon-person">
+                        <f:param name="tipo" value="usuarios"/>
+                    </p:menuitem>
+                </p:tabMenu>
 
-                <h:panelGrid columns="2">                    
-                    <a href="#">                  
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                        <span></span> 
-                    </a>
-                </h:panelGrid>
-            </p:fieldset>
+                <p:toolbar style="margin: 12px 0;">
+                    <p:toolbarGroup align="left">
+                        <h:outputText value="#{serviciosChartBean.subtituloVista}"/>
+                    </p:toolbarGroup>
+                    <p:toolbarGroup align="right">
+                        <p:commandButton value="Actualizar"
+                                         icon="ui-icon-refresh"
+                                         action="#{serviciosChartBean.cargarGraficaSeleccionada}"
+                                         update="@form"/>
+                    </p:toolbarGroup>
+                </p:toolbar>
+
+                <p:panelGrid columns="3" layout="grid" styleClass="ui-panelgrid-blank" style="margin-bottom: 12px;">
+                    <p:panel header="#{serviciosChartBean.kpi1Label}">
+                        <h:outputText value="#{serviciosChartBean.kpi1Valor}" style="font-size: 1.3em; font-weight: bold;"/>
+                    </p:panel>
+                    <p:panel header="#{serviciosChartBean.kpi2Label}">
+                        <h:outputText value="#{serviciosChartBean.kpi2Valor}" style="font-size: 1.3em; font-weight: bold;"/>
+                    </p:panel>
+                    <p:panel header="#{serviciosChartBean.kpi3Label}">
+                        <h:outputText value="#{serviciosChartBean.kpi3Valor}" style="font-size: 1.3em; font-weight: bold;"/>
+                    </p:panel>
+                </p:panelGrid>
+
+                <p:panel id="panelGrafica">
+                    <p:chart type="bar"
+                             model="#{serviciosChartBean.barModel}"
+                             responsive="true"
+                             rendered="#{serviciosChartBean.graficaBarras}"
+                             style="width: 100%; height: 430px;"/>
+                    <p:chart type="pie"
+                             model="#{serviciosChartBean.pieModel}"
+                             responsive="true"
+                             rendered="#{serviciosChartBean.graficaTorta}"
+                             style="width: 100%; height: 430px;"/>
+                </p:panel>
+            </p:panel>
         </h:form>
     </ui:define>
 </ui:composition>

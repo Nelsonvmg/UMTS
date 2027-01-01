@@ -1,70 +1,119 @@
 <?xml version='1.0' encoding='UTF-8' ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
       xmlns:h="http://xmlns.jcp.org/jsf/html"
       xmlns:p="http://primefaces.org/ui">
     <h:head>
-        <title>Login</title>
-        <h:outputStylesheet name="css/login.css"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <title>Iniciar Sesión — UM Technical Services</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" type="text/css" />
+        <link rel="stylesheet" href="#{request.contextPath}/resources/css/login.css?v=6" type="text/css" />
     </h:head>
     <h:body>
-        <p:growl id="msj"/>
-        <h:form>
-            <p:fieldset legend="Iniciar Sesión" styleClass="login-box">
-                <h:panelGroup styleClass="close-button" >
-                    <p:button outcome="/index.xhtml" 
-                              title="Cerrar"
-                              icon="ui-icon-closethick"
-                              styleClass="email-form-submit">
-                    </p:button>
-                </h:panelGroup>
-                <h:panelGrid columns="2">
-                    
-                    <p:outputLabel for="txtUser" 
-                                   value="Usuario"
-                                   styleClass="ui-widget-text"/>
-                    <p:inputText 
-                        id="txtUser" 
-                        required="true" 
-                        value="#{managedUsuario.usuario.username}"/>
-                    
-                    <p:outputLabel 
-                        for="txtPass" 
-                        value="Contraseña"
-                        styleClass="ui-widget-text"/>
-                    <p:password 
-                        id="txtPass" 
-                        required="true" 
-                        value="#{managedUsuario.usuario.password}"/>
-                    <div>
-                        <p:commandButton 
-                            action="#{managedUsuario.validar()}"
-                            value="Ingresar" 
-                            icon="ui-icon-key"                             
-                            update=":msj"
-                            styleClass="login-form-submit" />
+        <p:growl id="msj" showDetail="true" life="6000"/>
+
+        <div class="login-shell">
+            <div class="login-wrapper">
+                <div class="login-legend">
+                    <i class="fas fa-user-lock"></i>
+                    <span>Iniciar Sesión</span>
+                </div>
+
+                <div class="login-card">
+                    <div class="login-neon-frame" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
                     </div>
 
-                    <a href="#">                  
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                        <span></span>                        
-                        <h:link outcome="/views/404/404.xhtml" 
-                                value="¿Olvidaste tu contraseña?"                               
-                                style="text-decoration: none;
-                                padding: 5px 5px;
-                                font-size: 0.8em;
-                                color: #fef1ec;" /><!-- Falta enrutar a la vista corres´pondiente -->                            
-                        <h:link outcome="/views/404/404.xhtml"
-                                value="Regístrate"
-                                style="text-decoration: none;
-                                padding: 5px 5px;
-                                font-size: 0.8em;
-                                color: #fef1ec;" /><!-- Falta enrutar a la vista corres´pondiente -->
-                    </a>
-                </h:panelGrid>
-            </p:fieldset>
-        </h:form>
+                    <h:link outcome="/index.xhtml"
+                            styleClass="login-close-link"
+                            title="Cerrar">
+                        <i class="fas fa-times"></i>
+                    </h:link>
+
+                    <h:form id="loginForm">
+                        <p:messages id="loginMessages" showDetail="true" closable="true"/>
+
+                        <div class="login-row">
+                            <p:outputLabel for="txtUser" value="Usuario" styleClass="login-label"/>
+                            <div class="login-input-wrap">
+                                <p:inputText id="txtUser"
+                                             required="true"
+                                             placeholder="Usuario o correo"
+                                             requiredMessage="Ingresa tu nombre de usuario o correo."
+                                             value="#{managedUsuario.usuario.username}"/>
+                            </div>
+                        </div>
+
+                        <div class="login-row">
+                            <p:outputLabel for="txtPass" value="Contraseña" styleClass="login-label"/>
+                            <div class="login-input-wrap">
+                                <p:password id="txtPass"
+                                            required="true"
+                                            placeholder="Contraseña"
+                                            requiredMessage="Ingresa tu contraseña."
+                                            styleClass="login-pass-input"
+                                            value="#{managedUsuario.usuario.password}"/>
+                                <button type="button"
+                                        class="login-eye-btn"
+                                        onclick="toggleLoginPass(this)"
+                                        title="Mostrar u ocultar contraseña">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="login-submit-row">
+                            <span class="login-spacer"></span>
+                            <div>
+                                <p:commandButton id="btnIngresar"
+                                                 action="#{managedUsuario.validar()}"
+                                                 value="Ingresar"
+                                                 icon="ui-icon-key"
+                                                 update=":msj loginMessages txtPass"
+                                                 styleClass="login-form-submit" />
+                            </div>
+                        </div>
+
+                        <div class="login-links">
+                            <h:link outcome="/views/404/404.xhtml"
+                                    value="¿Olvidaste tu contraseña?"
+                                    styleClass="login-link-item" />
+                            <h:link outcome="/views/login/registro_cliente.xhtml"
+                                    onclick="openRegistroModal(); return false;"
+                                    value="Regístrate"
+                                    styleClass="login-link-item login-link-item--accent" />
+                        </div>
+                    </h:form>
+                </div>
+            </div>
+        </div>
+
+        <ui:include src="/views/login/modal_registro_cliente.xhtml"/>
+
+        <script type="text/javascript">
+            function toggleLoginPass(btn) {
+                var input = document.getElementById('loginForm:txtPass');
+                if (!input) {
+                    return;
+                }
+                var icon = btn.querySelector('i');
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    if (icon) {
+                        icon.className = 'fas fa-eye-slash';
+                    }
+                } else {
+                    input.type = 'password';
+                    if (icon) {
+                        icon.className = 'fas fa-eye';
+                    }
+                }
+            }
+        </script>
     </h:body>
 </html>
