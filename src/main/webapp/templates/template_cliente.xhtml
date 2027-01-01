@@ -22,17 +22,34 @@
 
             <p:layoutUnit 
                 position="north"
-                resizable="true"
-                size="140">
-                <div class="main-header__container">
-                    <h1 class="main-header__title">UM Technical Services</h1>
-                    <h:form >
-                        <p:commandButton action="#{menuController.cerrarSesion}"
-                                         icon="ui-icon-power" 
-                                         title="Cerrar Sesión" 
-                                         ajax="false"
-                                         styleClass="cierre-form-session" />
-                    </h:form>
+                resizable="false"
+                size="136">
+                <div class="umts-header">
+                    <div class="umts-header__top">
+                        <h1 class="umts-header__title">UM Technical Services</h1>
+                    </div>
+                    <div class="umts-header__bar">
+                        <div class="umts-header__profile">
+                            <img class="umts-header__avatar"
+                                 src="#{menuController.fotoUsuario}"
+                                 alt="Foto de #{menuController.nombreCompletoUsuario}"
+                                 onerror="this.onerror=null;this.src='#{request.contextPath}/resources/images/default-avatar.svg';" />
+                            <div class="umts-header__meta">
+                                <span class="umts-header__role">#{menuController.rolUsuario}</span>
+                                <span class="umts-header__name">#{menuController.nombreCompletoUsuario}</span>
+                                <span class="umts-header__doc">#{menuController.documentoUsuario}</span>
+                            </div>
+                        </div>
+                        <div class="umts-header__actions">
+                            <h:form style="margin: 0;">
+                                <p:commandButton action="#{menuController.cerrarSesion}"
+                                                 icon="ui-icon-power" 
+                                                 title="Cerrar Sesión" 
+                                                 ajax="false"
+                                                 styleClass="cierre-form-session umts-logout-btn" />
+                            </h:form>
+                        </div>
+                    </div>
                 </div>                
             </p:layoutUnit>
 

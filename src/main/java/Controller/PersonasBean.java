@@ -211,6 +211,17 @@ public class PersonasBean implements Serializable {
             String publicUrl = ctxPath + "/uploads/" + safeName;
             selectedPersona.setFotoUrl(publicUrl);
             personasFacade.edit(selectedPersona);
+
+            Object sessionObj = FacesContext.getCurrentInstance().getExternalContext().getSessionMap().get("usuario");
+            if (sessionObj instanceof Entity.Usuarios) {
+                Entity.Usuarios sesionUs = (Entity.Usuarios) sessionObj;
+                if (sesionUs.getIdCliente() != null
+                        && selectedPersona.getIdCliente() != null
+                        && selectedPersona.getIdCliente().equals(sesionUs.getIdCliente().getIdCliente())) {
+                    sesionUs.getIdCliente().setFotoUrl(publicUrl);
+                }
+            }
+
             cargarDatos();
 
             addMsg(FacesMessage.SEVERITY_INFO, "Foto actualizada", "La fotografía de " + selectedPersona.getNombres() + " se subió correctamente.");
