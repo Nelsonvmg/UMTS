@@ -50,14 +50,26 @@
                             styleClass="login-form-submit" />
                     </div>
 
-                    <h:panelGroup layout="block" style="display: flex; flex-direction: column; gap: 4px;">
+                    <div>
+                        <a href="#" style="pointer-events: none;" tabindex="-1" aria-hidden="true">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </a>
                         <h:link outcome="/views/404/404.xhtml"
                                 value="¿Olvidaste tu contraseña?"
-                                style="text-decoration: none; padding: 5px 5px; font-size: 0.8em; color: #fef1ec;" />
+                                style="text-decoration: none;
+                                padding: 5px 5px;
+                                font-size: 0.8em;
+                                color: #fef1ec;" />
                         <h:link outcome="/views/login/registro_cliente.xhtml"
                                 value="Regístrate"
-                                style="text-decoration: none; padding: 5px 5px; font-size: 0.85em; font-weight: bold; color: #03e9f4;" />
-                    </h:panelGroup>
+                                style="text-decoration: none;
+                                padding: 5px 5px;
+                                font-size: 0.8em;
+                                color: #fef1ec;" />
+                    </div>
                 </h:panelGrid>
             </p:fieldset>
         </h:form>
