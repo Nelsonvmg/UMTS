@@ -72,11 +72,15 @@ img {
 
 .icon-menu {
     font-size: 1.5em;
-    border: 1px solid #454546;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.55);
     display: block;
     padding: 10px 20px;
     cursor: pointer;
     margin-left: auto;
+}
+.icon-menu i {
+    color: #ffffff;
 }
 .main-header__btn {
     display: block;
