@@ -1,4 +1,4 @@
-/* Estilos modernos para la vista de Login — estética acorde a index.xhtml con luces cian animadas */
+/* Estilos del Login — forma clásica horizontal estilo fieldset con estética oscura y neón cian */
 
 * {
     box-sizing: border-box;
@@ -20,43 +20,52 @@ html, body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 24px 16px;
+    padding: 36px 16px 24px;
 }
 
-.login-brand {
-    text-align: center;
-    margin-bottom: 20px;
+.login-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
 }
 
-.login-brand__link {
-    text-decoration: none;
+/* Pestaña superior "Iniciar Sesión" (forma clásica de fieldset, estilo oscuro moderno) */
+.login-legend {
+    position: absolute;
+    top: -19px;
+    left: 22px;
+    z-index: 6;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 18px;
+    background: #1b2c43;
+    border: 1px solid rgba(3, 233, 244, 0.55);
+    border-radius: 8px;
     color: #ffffff;
-    font-family: "Poppins", "Segoe UI", Roboto, sans-serif;
-    font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+    font-size: 1rem;
     font-weight: 700;
-    letter-spacing: 0.6px;
-    text-shadow: 0 2px 14px rgba(3, 233, 244, 0.28);
-    transition: color 0.25s ease, text-shadow 0.25s ease;
+    letter-spacing: 0.4px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 0 12px rgba(3, 233, 244, 0.22);
 }
 
-.login-brand__link:hover {
+.login-legend i {
     color: #03e9f4;
-    text-shadow: 0 0 12px rgba(3, 233, 244, 0.65);
+    font-size: 0.95rem;
 }
 
 .login-card {
     position: relative;
     width: 100%;
-    max-width: 420px;
-    background: linear-gradient(180deg, rgba(27, 44, 67, 0.96) 0%, rgba(20, 30, 48, 0.98) 100%);
-    border: 1px solid rgba(3, 233, 244, 0.32);
-    border-radius: 14px;
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.68), 0 0 24px rgba(3, 233, 244, 0.12);
+    background: linear-gradient(180deg, rgba(36, 59, 85, 0.95) 0%, rgba(20, 30, 48, 0.98) 100%);
+    border: 1px solid rgba(3, 233, 244, 0.35);
+    border-radius: 12px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.68), 0 0 22px rgba(3, 233, 244, 0.14);
     overflow: hidden;
-    padding: 28px 28px 26px;
+    padding: 46px 32px 26px;
 }
 
-/* Luces cian animadas recorriendo los 4 bordes de la tarjeta */
+/* Luces cian animadas recorriendo los 4 bordes exactos de la tarjeta */
 .login-neon-frame {
     pointer-events: none;
     position: absolute;
@@ -144,60 +153,23 @@ html, body {
     }
 }
 
-.login-card__top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 22px;
-}
-
-.login-card__header {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-}
-
-.login-card__icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    background: rgba(3, 233, 244, 0.14);
-    border: 1px solid rgba(3, 233, 244, 0.45);
-    color: #03e9f4;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.25rem;
-    flex-shrink: 0;
-}
-
-.login-card__title {
-    margin: 0;
-    font-size: 1.35rem;
-    font-weight: 700;
-    color: #ffffff;
-    line-height: 1.2;
-}
-
-.login-card__subtitle {
-    margin: 3px 0 0;
-    font-size: 0.84rem;
-    color: #94a3b8;
-}
-
+/* Botón cerrar en esquina superior derecha, sin superponerse a los campos */
 .login-close-link {
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 4;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(15, 24, 38, 0.55);
     color: #cbd5e1;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1rem;
-    flex-shrink: 0;
+    font-size: 0.9rem;
     transition: all 0.22s ease;
 }
 
@@ -205,10 +177,10 @@ html, body {
     background: #03e9f4;
     border-color: #03e9f4;
     color: #141e30;
-    box-shadow: 0 0 12px rgba(3, 233, 244, 0.65);
+    box-shadow: 0 0 12px rgba(3, 233, 244, 0.7);
 }
 
-/* Mensajes de error PrimeFaces dentro de tarjeta oscura */
+/* Mensajes PrimeFaces */
 .login-card .ui-messages {
     margin: 0 0 16px !important;
 }
@@ -216,22 +188,25 @@ html, body {
 .login-card .ui-messages-error,
 .login-card .ui-messages-warn,
 .login-card .ui-messages-info {
-    border-radius: 8px !important;
-    font-size: 0.85rem !important;
-    padding: 10px 12px !important;
+    border-radius: 7px !important;
+    font-size: 0.84rem !important;
+    padding: 9px 12px !important;
 }
 
-.login-field {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-bottom: 16px;
+/* Disposición horizontal de 2 columnas (etiqueta izquierda / campo derecha) como el login original */
+.login-row {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 15px;
 }
 
 .login-label {
-    font-size: 0.85rem !important;
+    font-size: 0.92rem !important;
     font-weight: 600 !important;
-    color: #e2e8f0 !important;
+    color: #fef1ec !important;
+    text-align: left;
 }
 
 .login-input-wrap {
@@ -240,23 +215,14 @@ html, body {
     align-items: center;
 }
 
-.login-input-icon {
-    position: absolute;
-    left: 13px;
-    color: #64748b;
-    font-size: 0.92rem;
-    pointer-events: none;
-    z-index: 2;
-}
-
 .login-card input.ui-inputfield {
     width: 100% !important;
-    padding: 11px 14px 11px 38px !important;
-    font-size: 0.94rem !important;
+    padding: 9px 12px !important;
+    font-size: 0.92rem !important;
     color: #ffffff !important;
     background: #0f1826 !important;
-    border: 1px solid rgba(255, 255, 255, 0.22) !important;
-    border-radius: 8px !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 6px !important;
     box-shadow: none !important;
     outline: none !important;
     transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
@@ -274,18 +240,18 @@ html, body {
 }
 
 .login-card input.login-pass-input {
-    padding-right: 42px !important;
+    padding-right: 38px !important;
 }
 
 .login-eye-btn {
     position: absolute;
-    right: 8px;
+    right: 6px;
     background: transparent;
     border: none;
     color: #94a3b8;
     cursor: pointer;
-    padding: 6px 8px;
-    font-size: 0.92rem;
+    padding: 5px 7px;
+    font-size: 0.88rem;
     z-index: 2;
     transition: color 0.2s ease;
 }
@@ -294,73 +260,80 @@ html, body {
     color: #03e9f4;
 }
 
-/* Botón Ingresar estilo neón cian */
+/* Fila del botón Ingresar alineada con la columna derecha como el original */
+.login-submit-row {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    margin-top: 4px;
+    margin-bottom: 18px;
+}
+
 .login-card button.login-form-submit.ui-button {
-    width: 100% !important;
-    margin-top: 6px;
-    padding: 4px 16px !important;
-    border-radius: 8px !important;
+    min-width: 145px;
+    padding: 2px 14px !important;
+    border-radius: 6px !important;
     background: transparent !important;
     border: 2px solid #03e9f4 !important;
     color: #03e9f4 !important;
-    font-size: 0.96rem !important;
+    font-size: 0.92rem !important;
     font-weight: 700 !important;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
     text-shadow: none !important;
     box-shadow: none !important;
     transition: all 0.25s ease !important;
 }
 
 .login-card button.login-form-submit.ui-button .ui-button-text {
-    padding: 8px 14px !important;
+    padding: 7px 12px 7px 26px !important;
     color: inherit !important;
+}
+
+.login-card button.login-form-submit.ui-button .ui-icon {
+    filter: brightness(0) saturate(100%) invert(82%) sepia(61%) saturate(2633%) hue-rotate(138deg) brightness(103%) contrast(98%);
 }
 
 .login-card button.login-form-submit.ui-button:hover,
 .login-card button.login-form-submit.ui-button.ui-state-hover {
     background: #03e9f4 !important;
     color: #141e30 !important;
-    box-shadow: 0 0 8px #03e9f4, 0 0 24px rgba(3, 233, 244, 0.65) !important;
+    box-shadow: 0 0 8px #03e9f4, 0 0 24px rgba(3, 233, 244, 0.7) !important;
 }
 
+.login-card button.login-form-submit.ui-button:hover .ui-icon,
+.login-card button.login-form-submit.ui-button.ui-state-hover .ui-icon {
+    filter: brightness(0) saturate(100%) invert(10%) sepia(25%) saturate(1352%) hue-rotate(183deg) brightness(92%) contrast(96%);
+}
+
+/* Enlaces inferiores lado a lado como el login original */
 .login-links {
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 10px;
-    text-align: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.login-link-forgot {
-    color: #94a3b8;
+.login-link-item {
+    color: #fef1ec;
     font-size: 0.84rem;
     text-decoration: none;
-    transition: color 0.2s ease;
+    padding: 5px 8px;
+    border-radius: 5px;
+    transition: all 0.22s ease;
 }
 
-.login-link-forgot:hover {
-    color: #03e9f4;
+.login-link-item:hover {
+    background: #03e9f4;
+    color: #141e30;
+    box-shadow: 0 0 6px #03e9f4, 0 0 18px rgba(3, 233, 244, 0.65);
 }
 
-.login-link-register {
-    font-size: 0.88rem;
-    color: #cbd5e1;
-}
-
-.login-link-register a {
+.login-link-item--accent {
     color: #03e9f4;
     font-weight: 700;
-    text-decoration: none;
-    margin-left: 4px;
-    transition: text-shadow 0.2s ease;
-}
-
-.login-link-register a:hover {
-    text-decoration: underline;
-    text-shadow: 0 0 8px rgba(3, 233, 244, 0.65);
 }
 
 .ui-growl {
@@ -369,6 +342,21 @@ html, body {
 
 @media screen and (max-width: 480px) {
     .login-card {
-        padding: 22px 20px;
+        padding: 42px 20px 22px;
+    }
+    .login-row,
+    .login-submit-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+    .login-submit-row .login-spacer {
+        display: none;
+    }
+    .login-card button.login-form-submit.ui-button {
+        width: 100%;
+    }
+    .login-links {
+        flex-direction: column;
+        gap: 8px;
     }
 }

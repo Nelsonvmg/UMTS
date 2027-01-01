@@ -9,93 +9,87 @@
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
         <title>Iniciar Sesión — UM Technical Services</title>
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" type="text/css" />
-        <link rel="stylesheet" href="#{request.contextPath}/resources/css/login.css?v=2" type="text/css" />
+        <link rel="stylesheet" href="#{request.contextPath}/resources/css/login.css?v=3" type="text/css" />
     </h:head>
     <h:body>
         <p:growl id="msj" showDetail="true" life="6000"/>
 
         <div class="login-shell">
-            <div class="login-brand">
-                <h:link outcome="/index.xhtml" styleClass="login-brand__link" value="UM Technical Services"/>
-            </div>
-
-            <div class="login-card">
-                <div class="login-neon-frame" aria-hidden="true">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
+            <div class="login-wrapper">
+                <div class="login-legend">
+                    <i class="fas fa-user-lock"></i>
+                    <span>Iniciar Sesión</span>
                 </div>
 
-                <div class="login-card__top">
-                    <div class="login-card__header">
-                        <div class="login-card__icon">
-                            <i class="fas fa-user-lock"></i>
-                        </div>
-                        <div>
-                            <h1 class="login-card__title">Iniciar Sesión</h1>
-                            <p class="login-card__subtitle">Accede a tu cuenta UMTS</p>
-                        </div>
+                <div class="login-card">
+                    <div class="login-neon-frame" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
                     </div>
+
                     <h:link outcome="/index.xhtml"
                             styleClass="login-close-link"
-                            title="Volver al inicio">
+                            title="Cerrar">
                         <i class="fas fa-times"></i>
                     </h:link>
-                </div>
 
-                <h:form id="loginForm">
-                    <p:messages id="loginMessages" showDetail="true" closable="true"/>
+                    <h:form id="loginForm">
+                        <p:messages id="loginMessages" showDetail="true" closable="true"/>
 
-                    <div class="login-field">
-                        <p:outputLabel for="txtUser" value="Usuario o Correo" styleClass="login-label"/>
-                        <div class="login-input-wrap">
-                            <i class="fas fa-user login-input-icon"></i>
-                            <p:inputText id="txtUser"
-                                         required="true"
-                                         placeholder="Usuario o correo electrónico"
-                                         requiredMessage="Ingresa tu nombre de usuario o correo."
-                                         value="#{managedUsuario.usuario.username}"/>
+                        <div class="login-row">
+                            <p:outputLabel for="txtUser" value="Usuario" styleClass="login-label"/>
+                            <div class="login-input-wrap">
+                                <p:inputText id="txtUser"
+                                             required="true"
+                                             placeholder="Usuario o correo"
+                                             requiredMessage="Ingresa tu nombre de usuario o correo."
+                                             value="#{managedUsuario.usuario.username}"/>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="login-field">
-                        <p:outputLabel for="txtPass" value="Contraseña" styleClass="login-label"/>
-                        <div class="login-input-wrap">
-                            <i class="fas fa-lock login-input-icon"></i>
-                            <p:password id="txtPass"
-                                        required="true"
-                                        placeholder="Ingresa tu contraseña"
-                                        requiredMessage="Ingresa tu contraseña."
-                                        styleClass="login-pass-input"
-                                        value="#{managedUsuario.usuario.password}"/>
-                            <button type="button"
-                                    class="login-eye-btn"
-                                    onclick="toggleLoginPass(this)"
-                                    title="Mostrar u ocultar contraseña">
-                                <i class="fas fa-eye"></i>
-                            </button>
+                        <div class="login-row">
+                            <p:outputLabel for="txtPass" value="Contraseña" styleClass="login-label"/>
+                            <div class="login-input-wrap">
+                                <p:password id="txtPass"
+                                            required="true"
+                                            placeholder="Contraseña"
+                                            requiredMessage="Ingresa tu contraseña."
+                                            styleClass="login-pass-input"
+                                            value="#{managedUsuario.usuario.password}"/>
+                                <button type="button"
+                                        class="login-eye-btn"
+                                        onclick="toggleLoginPass(this)"
+                                        title="Mostrar u ocultar contraseña">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
                         </div>
-                    </div>
 
-                    <p:commandButton id="btnIngresar"
-                                     action="#{managedUsuario.validar()}"
-                                     value="Ingresar"
-                                     update=":msj loginMessages txtPass"
-                                     styleClass="login-form-submit" />
+                        <div class="login-submit-row">
+                            <span class="login-spacer"></span>
+                            <div>
+                                <p:commandButton id="btnIngresar"
+                                                 action="#{managedUsuario.validar()}"
+                                                 value="Ingresar"
+                                                 icon="ui-icon-key"
+                                                 update=":msj loginMessages txtPass"
+                                                 styleClass="login-form-submit" />
+                            </div>
+                        </div>
 
-                    <div class="login-links">
-                        <h:link outcome="/views/404/404.xhtml"
-                                value="¿Olvidaste tu contraseña?"
-                                styleClass="login-link-forgot" />
-                        <div class="login-link-register">
-                            ¿Aún no tienes cuenta?
+                        <div class="login-links">
+                            <h:link outcome="/views/404/404.xhtml"
+                                    value="¿Olvidaste tu contraseña?"
+                                    styleClass="login-link-item" />
                             <h:link outcome="/views/login/registro_cliente.xhtml"
                                     onclick="openRegistroModal(); return false;"
-                                    value="Regístrate" />
+                                    value="Regístrate"
+                                    styleClass="login-link-item login-link-item--accent" />
                         </div>
-                    </div>
-                </h:form>
+                    </h:form>
+                </div>
             </div>
         </div>
 
