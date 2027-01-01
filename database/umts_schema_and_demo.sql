@@ -192,8 +192,14 @@ INSERT INTO `roles` (`id_rol`, `nombre_rol`, `descripcion`, `estado`) VALUES
 (4, 'Tecnico', 'Gestión y ejecución de órdenes de servicio asignadas', 1);
 
 INSERT INTO `servicios` (`id_servicio`, `descripcion`, `nombre_servicio`, `precio`, `estado`) VALUES
-(1, 'Revisión, diagnóstico y cotización de impresoras', 'Impresoras', 0, 'Activo'),
-(2, 'Mantenimiento preventivo y correctivo de equipos de cómputo', 'PC', 0, 'Activo');
+(1, 'Revisión técnica, diagnóstico integral y cotización de impresoras láser e inyección', 'Diagnóstico Impresoras', 45000, 'Activo'),
+(2, 'Limpieza interna, lubricación, calibración de rodillos y pruebas de impresión', 'Mant. Preventivo Impresora', 85000, 'Activo'),
+(3, 'Cambio o reparación de unidad fusora y película térmica', 'Reparación Fusora', 180000, 'Activo'),
+(4, 'Reemplazo de rodillos de arrastre y sensores de papel', 'Kit de Arrastre', 145000, 'Activo'),
+(5, 'Mantenimiento preventivo, limpieza térmica y optimización de PC o portátil', 'Mant. Preventivo PC', 95000, 'Activo'),
+(6, 'Formateo seguro, instalación de sistema operativo y controladores', 'Formateo e Instalación OS', 70000, 'Activo'),
+(7, 'Configuración de impresión en red corporativa, escáner SMB y políticas', 'Impresión en Red', 120000, 'Activo'),
+(8, 'Diagnóstico avanzado y soporte correctivo para equipos de cómputo', 'Soporte Correctivo PC', 110000, 'Activo');
 
 INSERT INTO `personas` (`id_cliente`, `nombres`, `apellidos`, `tipo_documento`, `numero_documento`, `tipo_telefono`, `numero_telefono`, `estado`, `foto_url`) VALUES
 (1, 'Administrador', 'UMTS', 'C.C.', '1000000001', 'Celular', '3000000001', 1, NULL),
@@ -220,7 +226,13 @@ INSERT INTO `usuarios_roles` (`id_usuario_rol`, `id_usuario`, `id_rol`) VALUES
 (3, 3, 4);
 
 INSERT INTO `solicitudes_servicio` (`id_solicitud`, `estado`, `fecha_completado`, `fecha_programada`, `fecha_solicitud`, `observaciones_cliente`, `url`, `id_cliente`, `id_servicio`) VALUES
-(1, 'Agendado', NULL, DATE_ADD(NOW(), INTERVAL 1 DAY), NOW(), 'Revisión preventiva de impresora láser corporativa', NULL, 2, 1);
+(1, 'Agendado', NULL, DATE_ADD(NOW(), INTERVAL 1 DAY), NOW(), 'Revisión preventiva de impresora láser corporativa', NULL, 2, 1),
+(2, 'Completado', NOW(), NOW(), DATE_SUB(NOW(), INTERVAL 2 DAY), 'Mantenimiento preventivo anual', NULL, 2, 2),
+(3, 'Completado', NOW(), NOW(), DATE_SUB(NOW(), INTERVAL 3 DAY), 'Calibración y limpieza general', NULL, 2, 2),
+(4, 'Completado', NOW(), NOW(), DATE_SUB(NOW(), INTERVAL 4 DAY), 'Cambio de unidad fusora', NULL, 2, 3),
+(5, 'En Proceso', NULL, NOW(), DATE_SUB(NOW(), INTERVAL 1 DAY), 'Reemplazo kit de arrastre bandeja 1', NULL, 2, 4),
+(6, 'Completado', NOW(), NOW(), DATE_SUB(NOW(), INTERVAL 5 DAY), 'Mantenimiento preventivo PC oficina', NULL, 2, 5),
+(7, 'Agendado', NULL, DATE_ADD(NOW(), INTERVAL 2 DAY), NOW(), 'Configuración de impresión en red', NULL, 2, 7);
 
 INSERT INTO `asignaciones_tecnicos` (`id_asignacion`, `fecha_asignacion`, `observaciones`, `id_solicitud`, `id_tecnico`) VALUES
 (1, NOW(), 'Diagnóstico inicial en sitio', 1, 3);
