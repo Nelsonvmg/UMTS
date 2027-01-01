@@ -29,7 +29,7 @@
 
                 <p:dataTable id="serviciosTable" var="serv" value="#{serviciosController.listaServicios}"
                              emptyMessage="No se encontraron servicios"
-                             paginator="true" rows="10">
+                             paginator="true" rows="10" reflow="true">
                     <p:column headerText="ID" style="width:60px;"><h:outputText value="#{serv.idServicio}"/></p:column>
                     <p:column headerText="Servicio"><h:outputText value="#{serv.nombreServicio}"/></p:column>
                     <p:column headerText="Descripción"><h:outputText value="#{serv.descripcion}"/></p:column>
@@ -51,7 +51,7 @@
             </p:fieldset>
         </h:form>
 
-        <p:dialog header="Editar Servicio" widgetVar="editarServicioDialog" modal="true" appendTo="@(body)" resizable="false" dynamic="true" width="520">
+        <p:dialog header="Editar Servicio" widgetVar="editarServicioDialog" modal="true" appendTo="@(body)" resizable="false" dynamic="true" width="520" responsive="true">
             <h:form id="editarServicioForm">
                 <p:panelGrid columns="2" style="width:100%;">
                     <p:outputLabel for="editNomServ" value="Nombre:" />

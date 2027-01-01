@@ -8,7 +8,7 @@
 
     <h:head>        
         <f:event type="preRenderView" listener="#{plantillaController.verificarSesionAdmin}" />
-        <!-- Código para cerrar sesión -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
         <meta http-equiv="Pragma" content="no-cache" />
         <meta http-equiv="Expires" content="0" />
@@ -17,58 +17,62 @@
         <h:outputStylesheet name="css/index.css"/>
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" type="text/css" />
         <style type="text/css">
-            .ui-layout-unit.ui-layout-north,
-            .ui-layout-unit.ui-layout-north .ui-layout-unit-content {
-                background: #243b55 !important;
-                padding: 0 !important;
-                margin: 0 !important;
-                overflow: hidden !important;
+            html, body {
+                margin: 0;
+                padding: 0;
+                min-height: 100%;
+                background: #141e30;
+            }
+            .umts-shell {
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
             }
             .umts-header {
                 width: 100%;
-                height: 100%;
                 background: #243b55;
                 color: #ffffff;
                 display: flex;
                 flex-direction: column;
-                justify-content: space-between;
+                border-bottom: 2px solid #0f172a;
+                flex-shrink: 0;
             }
             .umts-header__top {
-                flex: 1;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                padding: 4px 16px;
+                padding: 12px 16px;
             }
             .umts-header__title {
                 margin: 0;
                 font-family: "Poppins", "Segoe UI", Roboto, sans-serif;
-                font-size: 42px !important;
+                font-size: clamp(22px, 3.6vw, 42px) !important;
                 font-weight: 700;
                 color: #ffffff !important;
                 line-height: 1.1;
                 letter-spacing: 0.4px;
+                text-align: center;
             }
             .umts-header__bar {
                 border-top: 1px solid rgba(255, 255, 255, 0.35);
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-                padding: 5px 12px;
-                gap: 12px;
+                padding: 6px 12px;
+                gap: 10px;
                 min-height: 62px;
             }
             .umts-header__profile {
                 display: flex;
                 align-items: center;
-                gap: 12px;
+                gap: 10px;
                 min-width: 0;
             }
             img.umts-header__avatar {
-                width: 52px !important;
-                height: 52px !important;
-                max-width: 52px !important;
-                max-height: 52px !important;
+                width: 48px !important;
+                height: 48px !important;
+                max-width: 48px !important;
+                max-height: 48px !important;
                 object-fit: cover;
                 border-radius: 4px;
                 border: 2px solid #0f172a;
@@ -80,31 +84,108 @@
                 display: flex;
                 align-items: baseline;
                 flex-wrap: wrap;
-                gap: 8px;
+                gap: 6px;
+                min-width: 0;
             }
             .umts-header__role {
                 font-weight: 700;
-                font-size: 1.05em;
+                font-size: 1.02em;
                 color: #ffffff;
             }
             .umts-header__name {
                 font-weight: 400;
-                font-size: 0.95em;
+                font-size: 0.93em;
                 color: #e2e8f0;
             }
             .umts-header__doc {
                 font-weight: 400;
-                font-size: 0.9em;
+                font-size: 0.88em;
                 color: #cbd5e1;
             }
             .umts-header__actions {
                 display: flex;
                 align-items: center;
+                gap: 6px;
                 flex-shrink: 0;
             }
-            .umts-header__actions .umts-logout-btn {
+            .umts-header__actions .umts-logout-btn,
+            .umts-nav-toggle-btn {
                 width: 38px;
                 height: 38px;
+            }
+            .umts-shell-body {
+                flex: 1;
+                display: flex;
+                align-items: stretch;
+                background: linear-gradient(#141e30, #243b55);
+                min-width: 0;
+            }
+            .umts-aside-left {
+                width: 235px;
+                flex-shrink: 0;
+                background: #f4f6f8;
+                border-right: 1px solid #cbd5e1;
+                padding: 8px;
+                box-sizing: border-box;
+            }
+            .umts-aside-right {
+                width: 225px;
+                flex-shrink: 0;
+                background: #f4f6f8;
+                border-left: 1px solid #cbd5e1;
+                padding: 8px;
+                box-sizing: border-box;
+            }
+            .umts-aside-left .ui-panel-content,
+            .umts-aside-right .ui-panel-content {
+                padding: 4px !important;
+            }
+            .umts-main {
+                flex: 1;
+                min-width: 0;
+                padding: 12px 16px;
+                box-sizing: border-box;
+                overflow-x: auto;
+            }
+            .umts-footer {
+                background: #f8fafc;
+                color: #1e293b;
+                border-top: 1px solid #cbd5e1;
+                padding: 6px 14px;
+                font-size: 13px;
+                flex-shrink: 0;
+            }
+            .umts-show-left-drawer {
+                display: none !important;
+            }
+            .umts-show-right-drawer {
+                display: none !important;
+            }
+            @media (max-width: 1179px) {
+                .umts-aside-right {
+                    display: none;
+                }
+                .umts-show-right-drawer {
+                    display: inline-flex !important;
+                }
+            }
+            @media (max-width: 991px) {
+                .umts-aside-left {
+                    display: none;
+                }
+                .umts-show-left-drawer {
+                    display: inline-flex !important;
+                }
+                .umts-main {
+                    padding: 10px 8px;
+                }
+                .umts-header__doc {
+                    display: none;
+                }
+            }
+            .ui-sidebar {
+                z-index: 15000 !important;
+                overflow-y: auto;
             }
             .ui-selectonemenu-panel,
             .ui-selectcheckboxmenu-panel,
@@ -119,46 +200,134 @@
     </h:head>
 
     <h:body>
-        <p:layout fullPage="true">
-
-            <p:layoutUnit 
-                position="north"
-                resizable="false"
-                size="146">
-                <div class="umts-header">
-                    <div class="umts-header__top">
-                        <h1 class="umts-header__title">UM Technical Services</h1>
-                    </div>
-                    <div class="umts-header__bar">
-                        <div class="umts-header__profile">
-                            <img class="umts-header__avatar"
-                                 src="#{menuController.fotoUsuario}"
-                                 alt="Foto de #{menuController.nombreCompletoUsuario}"
-                                 style="width:52px; height:52px; object-fit:cover; border-radius:4px; border:2px solid #0f172a; background:#1e293b; flex-shrink:0;"
-                                 onerror="this.onerror=null;this.src='#{request.contextPath}/resources/images/default-avatar.svg';" />
-                            <div class="umts-header__meta">
-                                <span class="umts-header__role">#{menuController.rolUsuario}</span>
-                                <span class="umts-header__name">#{menuController.nombreCompletoUsuario}</span>
-                                <span class="umts-header__doc">#{menuController.documentoUsuario}</span>
-                            </div>
-                        </div>
-                        <div class="umts-header__actions">
-                            <h:form style="margin: 0;">
-                                <p:commandButton action="#{menuController.cerrarSesion}"
-                                                 icon="ui-icon-power" 
-                                                 title="Cerrar Sesión" 
-                                                 ajax="false"
-                                                 styleClass="cierre-form-session umts-logout-btn" />
-                            </h:form>
+        <div class="umts-shell">
+            <header class="umts-header">
+                <div class="umts-header__top">
+                    <h1 class="umts-header__title">UM Technical Services</h1>
+                </div>
+                <div class="umts-header__bar">
+                    <div class="umts-header__profile">
+                        <p:commandButton type="button"
+                                         icon="ui-icon-extlink"
+                                         title="Abrir Configuración Central"
+                                         onclick="PF('leftMenuSidebar').show()"
+                                         styleClass="umts-nav-toggle-btn umts-show-left-drawer"/>
+                        <img class="umts-header__avatar"
+                             src="#{menuController.fotoUsuario}"
+                             alt="Foto de #{menuController.nombreCompletoUsuario}"
+                             style="width:48px; height:48px; object-fit:cover; border-radius:4px; border:2px solid #0f172a; background:#1e293b; flex-shrink:0;"
+                             onerror="this.onerror=null;this.src='#{request.contextPath}/resources/images/default-avatar.svg';" />
+                        <div class="umts-header__meta">
+                            <span class="umts-header__role">#{menuController.rolUsuario}</span>
+                            <span class="umts-header__name">#{menuController.nombreCompletoUsuario}</span>
+                            <span class="umts-header__doc">#{menuController.documentoUsuario}</span>
                         </div>
                     </div>
-                </div>                
-            </p:layoutUnit>
+                    <div class="umts-header__actions">
+                        <p:commandButton type="button"
+                                         icon="ui-icon-wrench"
+                                         title="Abrir Componentes del Sistema"
+                                         onclick="PF('rightMenuSidebar').show()"
+                                         styleClass="umts-nav-toggle-btn umts-show-right-drawer"/>
+                        <h:form style="margin: 0;">
+                            <p:commandButton action="#{menuController.cerrarSesion}"
+                                             icon="ui-icon-power" 
+                                             title="Cerrar Sesión" 
+                                             ajax="false"
+                                             styleClass="cierre-form-session umts-logout-btn" />
+                        </h:form>
+                    </div>
+                </div>
+            </header>
 
-            <p:layoutUnit 
-                position="south" 
-                closable="true" 
-                resizable="true">
+            <div class="umts-shell-body">
+                <aside class="umts-aside-left">
+                    <p:growl showDetail="true"/>
+                    <p:panel header="Configuración Central">
+                        <h:form id="menuFrm" style="width: 100%; margin: 0;">
+                            <p:panelMenu style="width: 100%" stateful="false">
+                                <p:submenu label="Estadísticas">
+                                    <p:menuitem value="Tarifas por Servicio" outcome="grafica_servicio" icon="ui-icon-tag">
+                                        <f:param name="tipo" value="tarifas"/>
+                                    </p:menuitem>
+                                    <p:menuitem value="Demanda por Servicio" outcome="grafica_servicio" icon="ui-icon-cart">
+                                        <f:param name="tipo" value="demanda"/>
+                                    </p:menuitem>
+                                    <p:menuitem value="Estado de Órdenes" outcome="grafica_servicio" icon="ui-icon-clock">
+                                        <f:param name="tipo" value="estados"/>
+                                    </p:menuitem>
+                                    <p:menuitem value="Calificaciones" outcome="grafica_servicio" icon="ui-icon-star">
+                                        <f:param name="tipo" value="calificaciones"/>
+                                    </p:menuitem>
+                                    <p:menuitem value="Usuarios por Rol" outcome="grafica_servicio" icon="ui-icon-person">
+                                        <f:param name="tipo" value="usuarios"/>
+                                    </p:menuitem>
+                                </p:submenu>
+                                <p:submenu label="Maestro Usuarios">
+                                    <p:menuitem value="Registrar" outcome="registro_usuario" icon="ui-icon-disk" />
+                                    <p:menuitem value="Actualizar" outcome="editar_usuario" icon="ui-icon-pencil" />
+                                    <p:menuitem value="Deshabilitar" outcome="eliminar_usuario" icon="ui-icon-cancel" />
+                                    <p:menuitem value="Consultar" outcome="consultar_usuario" icon="ui-icon-search" />
+                                </p:submenu>
+                                <p:submenu label="Maestro Roles">
+                                    <p:menuitem value="Registrar" outcome="registro_rol" icon="ui-icon-disk" />
+                                    <p:menuitem value="Actualizar" outcome="editar_rol" icon="ui-icon-pencil" />
+                                    <p:menuitem value="Eliminar / Deshabilitar" outcome="eliminar_rol" icon="ui-icon-trash" />
+                                    <p:menuitem value="Consultar" outcome="consultar_rol" icon="ui-icon-search" />
+                                </p:submenu>
+                                <p:submenu label="Maestro Servicios">
+                                    <p:menuitem value="Registrar" outcome="registro_servicio" icon="ui-icon-disk" />
+                                    <p:menuitem value="Actualizar" outcome="editar_servicio" icon="ui-icon-pencil" />
+                                    <p:menuitem value="Deshabilitar" outcome="deshabilitar_servicio" icon="ui-icon-cancel" />
+                                    <p:menuitem value="Consultar" outcome="consultar_servicio" icon="ui-icon-search" />
+                                </p:submenu>
+                                <p:submenu label="Maestro de Calificaciones">
+                                    <p:menuitem value="Registrar" outcome="registro_calificacion" icon="ui-icon-disk" />
+                                    <p:menuitem value="Actualizar" outcome="editar_calificacion" icon="ui-icon-pencil" />
+                                    <p:menuitem value="Eliminar" outcome="eliminar_calificacion" icon="ui-icon-trash" />
+                                    <p:menuitem value="Consultar" outcome="consultar_calificacion" icon="ui-icon-search" />
+                                </p:submenu>
+                                <p:submenu label="Maestro Personas y Técnicos">
+                                    <p:menuitem value="Consultar Técnicos" outcome="consultar_Técnicos" icon="ui-icon-person" />
+                                    <p:menuitem value="Importar Técnicos" outcome="importar_tecnicos" icon="ui-icon-arrowthick-1-n" />
+                                    <p:menuitem value="Subir Fotos Técnicos" outcome="ficha_tecnicos" icon="ui-icon-image" />
+                                    <p:menuitem value="Registrar Persona" outcome="registro_personas" icon="ui-icon-disk" />
+                                    <p:menuitem value="Actualizar Persona" outcome="editar_personas" icon="ui-icon-pencil" />
+                                    <p:menuitem value="Consultar Personas" outcome="consultar_personas" icon="ui-icon-search" />
+                                </p:submenu>
+                            </p:panelMenu>
+                        </h:form>
+                    </p:panel>
+                </aside>
+
+                <main class="umts-main">
+                    <ui:insert name="bodyContent" />
+                </main>
+
+                <aside class="umts-aside-right">
+                    <p:panel header="Componentes del Sistema">
+                        <h:form id="informacionForm" style="width: 100%; margin: 0;">
+                            <p:panelMenu style="width: 100%" stateful="false">
+                                <p:submenu label="Fidelización - Pqrs" expanded="false">
+                                    <p:menuitem value="Envío Masivo Email" outcome="email" icon="ui-icon-mail-closed" />
+                                </p:submenu>
+                                <p:submenu label="Gestión de Rutas" expanded="false">
+                                    <p:menuitem value="Registrar Rutas" outcome="registro_Rutas" icon="ui-icon-disk" />
+                                    <p:menuitem value="Actualizar Rutas" outcome="editar_Rutas" icon="ui-icon-pencil" />
+                                    <p:menuitem value="Eliminar Rutas" outcome="eliminar_Rutas" icon="ui-icon-trash" />
+                                    <p:menuitem value="Consultar Rutas" outcome="consultar_Rutas" icon="ui-icon-search" />
+                                    <p:menuitem value="Registro Tecnicos" outcome="registro_Técnicos" icon="ui-icon-disk" />
+                                    <p:menuitem value="Actualizar Tecnicos" outcome="editar_Técnicos" icon="ui-icon-pencil" />
+                                    <p:menuitem value="Eliminar Tecnicos" outcome="eliminar_Técnicos" icon="ui-icon-trash" />
+                                    <p:menuitem value="Consultar Tecnicos" outcome="consultar_Técnicos" icon="ui-icon-search" />
+                                </p:submenu>
+                            </p:panelMenu>
+                        </h:form>
+                    </p:panel>
+                </aside>
+            </div>
+
+            <footer class="umts-footer">
                 <span>UM Technical Services — Fecha y hora: </span>
                 <span id="umts-clock"></span>
                 <script type="text/javascript">
@@ -173,123 +342,86 @@
                         setInterval(updateClock, 1000);
                     })();
                 </script>
-            </p:layoutUnit>
+            </footer>
+        </div>
 
-            <p:layoutUnit 
-                position="east" 
-                resizable="true"
-                header="Componentes del Sistema" 
-                size="208">
-                <h:form id="informacionForm">
-                    <p:panelMenu style="width: 196px"
-                                 stateful="false"> 
-                        <p:submenu label="Fidelización - Pqrs" 
-                                   styleClass="cierre-form-session"
-                                   expanded="false">
-                            <p:menuitem value="Envío Masivo Email" 
-                                        outcome="email" 
-                                        icon="ui-icon-mail-closed"
-                                        styleClass="cierre-form-session"/>
-                        </p:submenu>
-                        <p:submenu label="Gestión de Rutas" 
-                                   styleClass="cierre-form-session"
-                                   expanded="false">
-                            <p:menuitem value="Registrar Rutas" outcome="registro_Rutas" icon="ui-icon-disk" />
-                            <p:menuitem value="Actualizar Rutas" outcome="editar_Rutas" icon="ui-icon-pencil" />
-                            <p:menuitem value="Eliminar Rutas" outcome="eliminar_Rutas" icon="ui-icon-trash" />
-                            <p:menuitem value="Consultar Rutas" outcome="consultar_Rutas" icon="ui-icon-search"/>
-                            <p:menuitem value="Registro Tecnicos" outcome="registro_Técnicos" icon="ui-icon-disk" />
-                            <p:menuitem value="Actualizar Tecnicos" outcome="editar_Técnicos" icon="ui-icon-pencil" />
-                            <p:menuitem value="Eliminar Tecnicos" outcome="eliminar_Técnicos" icon="ui-icon-trash" />
-                            <p:menuitem value="Consultar Tecnicos" outcome="consultar_Técnicos" icon="ui-icon-search" 
-                                        styleClass="cierre-form-session"/>
-                        </p:submenu>
-                    </p:panelMenu>
-                </h:form>
-            </p:layoutUnit>
+        <!-- Menús laterales responsivos nativos de PrimeFaces 8 -->
+        <p:sidebar widgetVar="leftMenuSidebar" position="left" style="width: 280px;">
+            <h3 style="margin-top: 0;">Configuración Central</h3>
+            <h:form id="menuMobileFrm">
+                <p:panelMenu style="width: 100%" stateful="false">
+                    <p:submenu label="Estadísticas">
+                        <p:menuitem value="Tarifas por Servicio" outcome="grafica_servicio" icon="ui-icon-tag">
+                            <f:param name="tipo" value="tarifas"/>
+                        </p:menuitem>
+                        <p:menuitem value="Demanda por Servicio" outcome="grafica_servicio" icon="ui-icon-cart">
+                            <f:param name="tipo" value="demanda"/>
+                        </p:menuitem>
+                        <p:menuitem value="Estado de Órdenes" outcome="grafica_servicio" icon="ui-icon-clock">
+                            <f:param name="tipo" value="estados"/>
+                        </p:menuitem>
+                        <p:menuitem value="Calificaciones" outcome="grafica_servicio" icon="ui-icon-star">
+                            <f:param name="tipo" value="calificaciones"/>
+                        </p:menuitem>
+                        <p:menuitem value="Usuarios por Rol" outcome="grafica_servicio" icon="ui-icon-person">
+                            <f:param name="tipo" value="usuarios"/>
+                        </p:menuitem>
+                    </p:submenu>
+                    <p:submenu label="Maestro Usuarios">
+                        <p:menuitem value="Registrar" outcome="registro_usuario" icon="ui-icon-disk" />
+                        <p:menuitem value="Actualizar" outcome="editar_usuario" icon="ui-icon-pencil" />
+                        <p:menuitem value="Deshabilitar" outcome="eliminar_usuario" icon="ui-icon-cancel" />
+                        <p:menuitem value="Consultar" outcome="consultar_usuario" icon="ui-icon-search" />
+                    </p:submenu>
+                    <p:submenu label="Maestro Roles">
+                        <p:menuitem value="Registrar" outcome="registro_rol" icon="ui-icon-disk" />
+                        <p:menuitem value="Actualizar" outcome="editar_rol" icon="ui-icon-pencil" />
+                        <p:menuitem value="Eliminar / Deshabilitar" outcome="eliminar_rol" icon="ui-icon-trash" />
+                        <p:menuitem value="Consultar" outcome="consultar_rol" icon="ui-icon-search" />
+                    </p:submenu>
+                    <p:submenu label="Maestro Servicios">
+                        <p:menuitem value="Registrar" outcome="registro_servicio" icon="ui-icon-disk" />
+                        <p:menuitem value="Actualizar" outcome="editar_servicio" icon="ui-icon-pencil" />
+                        <p:menuitem value="Deshabilitar" outcome="deshabilitar_servicio" icon="ui-icon-cancel" />
+                        <p:menuitem value="Consultar" outcome="consultar_servicio" icon="ui-icon-search" />
+                    </p:submenu>
+                    <p:submenu label="Maestro de Calificaciones">
+                        <p:menuitem value="Registrar" outcome="registro_calificacion" icon="ui-icon-disk" />
+                        <p:menuitem value="Actualizar" outcome="editar_calificacion" icon="ui-icon-pencil" />
+                        <p:menuitem value="Eliminar" outcome="eliminar_calificacion" icon="ui-icon-trash" />
+                        <p:menuitem value="Consultar" outcome="consultar_calificacion" icon="ui-icon-search" />
+                    </p:submenu>
+                    <p:submenu label="Maestro Personas y Técnicos">
+                        <p:menuitem value="Consultar Técnicos" outcome="consultar_Técnicos" icon="ui-icon-person" />
+                        <p:menuitem value="Importar Técnicos" outcome="importar_tecnicos" icon="ui-icon-arrowthick-1-n" />
+                        <p:menuitem value="Subir Fotos Técnicos" outcome="ficha_tecnicos" icon="ui-icon-image" />
+                        <p:menuitem value="Registrar Persona" outcome="registro_personas" icon="ui-icon-disk" />
+                        <p:menuitem value="Actualizar Persona" outcome="editar_personas" icon="ui-icon-pencil" />
+                        <p:menuitem value="Consultar Personas" outcome="consultar_personas" icon="ui-icon-search" />
+                    </p:submenu>
+                </p:panelMenu>
+            </h:form>
+        </p:sidebar>
 
-
-            <p:layoutUnit 
-                position="west" 
-                resizable="true" 
-                header="Configuración Central" 
-                size="208">
-                <p:growl showDetail="true"/>
-                <h:form 
-                    id="menuFrm" 
-                    style="width: 100%; margin: 0;">
-                    <p:panelMenu 
-                        style="width: 196px" 
-                        stateful="false">
-                        <p:submenu label="Estadísticas" 
-                                   styleClass="cierre-form-session">
-                            <p:menuitem value="Tarifas por Servicio"
-                                        outcome="grafica_servicio"
-                                        icon="ui-icon-tag">
-                                <f:param name="tipo" value="tarifas"/>
-                            </p:menuitem>
-                            <p:menuitem value="Demanda por Servicio"
-                                        outcome="grafica_servicio"
-                                        icon="ui-icon-cart">
-                                <f:param name="tipo" value="demanda"/>
-                            </p:menuitem>
-                            <p:menuitem value="Estado de Órdenes"
-                                        outcome="grafica_servicio"
-                                        icon="ui-icon-clock">
-                                <f:param name="tipo" value="estados"/>
-                            </p:menuitem>
-                            <p:menuitem value="Calificaciones"
-                                        outcome="grafica_servicio"
-                                        icon="ui-icon-star">
-                                <f:param name="tipo" value="calificaciones"/>
-                            </p:menuitem>
-                            <p:menuitem value="Usuarios por Rol"
-                                        outcome="grafica_servicio"
-                                        icon="ui-icon-person">
-                                <f:param name="tipo" value="usuarios"/>
-                            </p:menuitem>
-                        </p:submenu>
-                        <p:submenu label="Maestro Usuarios">
-                            <p:menuitem value="Registrar" outcome="registro_usuario" icon="ui-icon-disk" />
-                            <p:menuitem value="Actualizar" outcome="editar_usuario" icon="ui-icon-pencil" />
-                            <p:menuitem value="Deshabilitar" outcome="eliminar_usuario" icon="ui-icon-cancel" />
-                            <p:menuitem value="Consultar" outcome="consultar_usuario" icon="ui-icon-search" />
-                        </p:submenu>
-                        <p:submenu label="Maestro Roles">
-                            <p:menuitem value="Registrar" outcome="registro_rol" icon="ui-icon-disk" />
-                            <p:menuitem value="Actualizar" outcome="editar_rol" icon="ui-icon-pencil" />
-                            <p:menuitem value="Eliminar / Deshabilitar" outcome="eliminar_rol" icon="ui-icon-trash" />
-                            <p:menuitem value="Consultar" outcome="consultar_rol" icon="ui-icon-search" />
-                        </p:submenu>
-                        <p:submenu label="Maestro Servicios">
-                            <p:menuitem value="Registrar" outcome="registro_servicio" icon="ui-icon-disk" />
-                            <p:menuitem value="Actualizar" outcome="editar_servicio" icon="ui-icon-pencil" />
-                            <p:menuitem value="Deshabilitar" outcome="deshabilitar_servicio" icon="ui-icon-cancel" />
-                            <p:menuitem value="Consultar" outcome="consultar_servicio" icon="ui-icon-search" />
-                        </p:submenu>
-                        <p:submenu label="Maestro de Calificaciones">
-                            <p:menuitem value="Registrar" outcome="registro_calificacion" icon="ui-icon-disk" />
-                            <p:menuitem value="Actualizar" outcome="editar_calificacion" icon="ui-icon-pencil" />
-                            <p:menuitem value="Eliminar" outcome="eliminar_calificacion" icon="ui-icon-trash" />
-                            <p:menuitem value="Consultar" outcome="consultar_calificacion" icon="ui-icon-search" />
-                        </p:submenu>
-                        <p:submenu label="Maestro Personas y Técnicos">
-                            <p:menuitem value="Consultar Técnicos" outcome="consultar_Técnicos" icon="ui-icon-person" />
-                            <p:menuitem value="Importar Técnicos" outcome="importar_tecnicos" icon="ui-icon-arrowthick-1-n" />
-                            <p:menuitem value="Subir Fotos Técnicos" outcome="ficha_tecnicos" icon="ui-icon-image" />
-                            <p:menuitem value="Registrar Persona" outcome="registro_personas" icon="ui-icon-disk" />
-                            <p:menuitem value="Actualizar Persona" outcome="editar_personas" icon="ui-icon-pencil" />
-                            <p:menuitem value="Consultar Personas" outcome="consultar_personas" icon="ui-icon-search" />
-                        </p:submenu>
-                    </p:panelMenu>    
-                </h:form>
-            </p:layoutUnit>
-            <p:layoutUnit position="center" 
-                          style="
-                          background: linear-gradient(#141e30, #243b55) !important;">
-                <ui:insert name="bodyContent" />
-            </p:layoutUnit>
-        </p:layout>
-
+        <p:sidebar widgetVar="rightMenuSidebar" position="right" style="width: 270px;">
+            <h3 style="margin-top: 0;">Componentes del Sistema</h3>
+            <h:form id="informacionMobileFrm">
+                <p:panelMenu style="width: 100%" stateful="false">
+                    <p:submenu label="Fidelización - Pqrs" expanded="false">
+                        <p:menuitem value="Envío Masivo Email" outcome="email" icon="ui-icon-mail-closed" />
+                    </p:submenu>
+                    <p:submenu label="Gestión de Rutas" expanded="false">
+                        <p:menuitem value="Registrar Rutas" outcome="registro_Rutas" icon="ui-icon-disk" />
+                        <p:menuitem value="Actualizar Rutas" outcome="editar_Rutas" icon="ui-icon-pencil" />
+                        <p:menuitem value="Eliminar Rutas" outcome="eliminar_Rutas" icon="ui-icon-trash" />
+                        <p:menuitem value="Consultar Rutas" outcome="consultar_Rutas" icon="ui-icon-search" />
+                        <p:menuitem value="Registro Tecnicos" outcome="registro_Técnicos" icon="ui-icon-disk" />
+                        <p:menuitem value="Actualizar Tecnicos" outcome="editar_Técnicos" icon="ui-icon-pencil" />
+                        <p:menuitem value="Eliminar Tecnicos" outcome="eliminar_Técnicos" icon="ui-icon-trash" />
+                        <p:menuitem value="Consultar Tecnicos" outcome="consultar_Técnicos" icon="ui-icon-search" />
+                    </p:submenu>
+                </p:panelMenu>
+            </h:form>
+        </p:sidebar>
     </h:body>
 </html>

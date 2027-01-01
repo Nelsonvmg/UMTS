@@ -38,7 +38,7 @@
                 <p:dataTable id="usuariosTable" var="usuario" value="#{usuariosController.listaUsuarios}"
                              emptyMessage="No se encontraron usuarios"
                              paginator="true" rows="10"
-                             styleClass="table-usuarios">
+                             styleClass="table-usuarios" reflow="true">
                     <p:column headerText="ID" style="width:60px;">
                         <h:outputText value="#{usuario.idUsuario}"/>
                     </p:column>

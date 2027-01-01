@@ -42,7 +42,7 @@
                 <!-- Tabla para listar roles -->
                 <p:dataTable id="rolesTable" var="rol" value="#{rolController.listaRolesActivos}" 
                              emptyMessage="No se encontraron roles"
-                             styleClass="table-roles">
+                             styleClass="table-roles" reflow="true">
                     <p:column headerText="Nombre del Rol">
                         #{rol.nombreRol}
                     </p:column>

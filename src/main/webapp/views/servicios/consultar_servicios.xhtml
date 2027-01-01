@@ -37,7 +37,7 @@
 
                 <p:dataTable id="serviciosTable" var="serv" value="#{serviciosController.listaServicios}"
                              emptyMessage="No se encontraron servicios"
-                             paginator="true" rows="10">
+                             paginator="true" rows="10" reflow="true">
                     <p:column headerText="ID" style="width:60px;">
                         <h:outputText value="#{serv.idServicio}"/>
                     </p:column>

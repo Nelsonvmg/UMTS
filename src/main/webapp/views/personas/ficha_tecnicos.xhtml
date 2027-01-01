@@ -21,7 +21,7 @@
             </p:fieldset>
         </h:form>
 
-        <p:dialog header="Subir Fotografía de Técnico" widgetVar="fileUploadDialog" modal="true" appendTo="@(body)" resizable="false" width="500">
+        <p:dialog header="Subir Fotografía de Técnico" widgetVar="fileUploadDialog" modal="true" appendTo="@(body)" resizable="false" width="500" responsive="true">
             <h:form id="fileUploadForm" enctype="multipart/form-data">
                 <p:outputLabel value="Persona seleccionada: #{personasBean.selectedPersona.nombres} #{personasBean.selectedPersona.apellidos}" style="font-weight:bold; display:block; margin-bottom:10px;"/>
                 <p:fileUpload listener="#{personasBean.uploadFile}"
@@ -49,7 +49,7 @@
                 <p:dataTable var="persona" value="#{personasBean.personasList}" id="personasTable"
                              editable="true" editMode="row"
                              rowKey="#{persona.idCliente}" emptyMessage="No se encontraron registros"
-                             paginator="true" rows="10">
+                             paginator="true" rows="10" reflow="true">
 
                     <p:column headerText="Nombres"><h:outputText value="#{persona.nombres}"/></p:column>
                     <p:column headerText="Apellidos"><h:outputText value="#{persona.apellidos}"/></p:column>

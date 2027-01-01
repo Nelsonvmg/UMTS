@@ -45,7 +45,7 @@
                              value="#{calificacionesController.listaCalificaciones}"
                              emptyMessage="No se encontraron calificaciones"
                              paginator="true"
-                             rows="10">
+                             rows="10" reflow="true">
                     <p:column headerText="ID" style="width:55px;">
                         <h:outputText value="#{calif.idFeedback}"/>
                     </p:column>
@@ -81,7 +81,7 @@
                   appendTo="@(body)"
                   resizable="false"
                   dynamic="true"
-                  width="540">
+                  width="540" responsive="true">
             <h:form id="editarCalifForm">
                 <p:messages id="editMsgs" closable="true" showDetail="true"/>
                 <p:panelGrid columns="2" style="width:100%;">

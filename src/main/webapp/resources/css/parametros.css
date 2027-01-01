@@ -8,16 +8,13 @@ body {
 }
 
 .cedulas-box {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 600px;
-    padding: 30px;
-    transform: translate(-50%, -50%);
-    background: #243b55;
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    margin: 12px 0;
+    padding: 16px;
     box-sizing: border-box;
-    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.6);
-    border-radius: 10px;
+    border-radius: 6px;
 }
 
 /*Inicio Brillo a botón*/

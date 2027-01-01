@@ -38,7 +38,7 @@
 
                 <p:dataTable id="tecnicosTable" var="persona" value="#{personasBean.tecnicosList}"
                              emptyMessage="No se encontraron técnicos registrados"
-                             paginator="true" rows="10">
+                             paginator="true" rows="10" reflow="true">
                     <p:column headerText="Foto" exportable="false" style="width:65px; text-align:center;">
                         <h:graphicImage value="#{persona.fotoUrl}" rendered="#{not empty persona.fotoUrl}" style="width:42px; height:42px; border-radius:50%; object-fit:cover;"/>
                         <h:outputText value="—" rendered="#{empty persona.fotoUrl}"/>

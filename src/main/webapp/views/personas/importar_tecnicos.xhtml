@@ -36,7 +36,7 @@
 
                 <p:dataTable id="importadosTable" var="p" value="#{importarController.importadosRecientes}"
                              rendered="#{not empty importarController.importadosRecientes}"
-                             style="margin-top:14px;">
+                             style="margin-top:14px;" reflow="true">
                     <f:facet name="header">Registros Importados en esta Sesión</f:facet>
                     <p:column headerText="Nombres"><h:outputText value="#{p.nombres}"/></p:column>
                     <p:column headerText="Apellidos"><h:outputText value="#{p.apellidos}"/></p:column>

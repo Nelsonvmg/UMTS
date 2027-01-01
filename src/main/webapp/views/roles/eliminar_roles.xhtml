@@ -29,7 +29,7 @@
 
                 <p:dataTable id="rolesTable" var="rol" value="#{rolController.listaRoles}"
                              emptyMessage="No se encontraron roles"
-                             styleClass="table-roles">
+                             styleClass="table-roles" reflow="true">
                     <p:column headerText="ID" style="width:60px;">
                         <h:outputText value="#{rol.idRol}"/>
                     </p:column>

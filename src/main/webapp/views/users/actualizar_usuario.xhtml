@@ -30,7 +30,7 @@
                 <p:dataTable id="usuariosTable" var="usuario" value="#{usuariosController.listaUsuarios}"
                              emptyMessage="No se encontraron usuarios"
                              paginator="true" rows="10"
-                             styleClass="table-usuarios">
+                             styleClass="table-usuarios" reflow="true">
                     <p:column headerText="ID" style="width:60px;">
                         <h:outputText value="#{usuario.idUsuario}"/>
                     </p:column>
@@ -56,7 +56,7 @@
             </p:fieldset>
         </h:form>
 
-        <p:dialog header="Editar Usuario" widgetVar="editarUsuarioDialog" modal="true" appendTo="@(body)" resizable="false" dynamic="true" width="520">
+        <p:dialog header="Editar Usuario" widgetVar="editarUsuarioDialog" modal="true" appendTo="@(body)" resizable="false" dynamic="true" width="520" responsive="true">
             <h:form id="editarUsuarioForm">
                 <p:messages id="editMsgs" closable="true" showDetail="true"/>
                 <p:panelGrid columns="2" style="width:100%;">
